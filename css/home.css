@@ -307,8 +307,18 @@ a.lang__option {
     max-width: none;
   }
 
+  /* Undertiteln står på en rad i Figma (även den tyska). Vår Indie Flower är något bredare,
+     så den tyska raden blir ~10 px bredare än boxen: den centreras och sticker ut lika mycket
+     åt båda håll i stället för att brytas. */
   .hero__text {
     width: calc(338 * var(--u));
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .hero .subtitle {
+    white-space: nowrap;
   }
 
   .hero .title {

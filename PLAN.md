@@ -85,7 +85,11 @@ Varje steg avslutas med en kontroll i webbläsaren mot Figma (402 och 1440 px) o
   - *Validering:* egna meddelanden under fälten (tomt fält, ogiltig e-post) med `aria-invalid` och `aria-describedby`. Fokus flyttas till första felet, och felet försvinner när man rättar. Texterna står i formulärets `data-msg-*`, så att varje språk har sina egna.
   - *Tack:* fälten döljs och ett tack visas i H3-stil. *Fel:* ett meddelande med e-postadressen som alternativ.
   - *Avvikelse:* meddelandefältets högerpadding på desktop är 40 i stället för 64, eftersom vår Indie Flower är lite bredare och platshållaren annars bröts på två rader (den står på en rad i Figma).
-- [ ] **12. Tyska versionen:** `/de/` med texterna från DE-framesen, `lang="de"`, språkväxlaren länkar rätt, rot-`index.html`.
+- [x] **12. Tyska versionen:** `/de/` med texterna från DE-framesen, `lang="de"`, språkväxlaren länkar rätt, rot-`index.html`.
+  - `de/index.html` är samma sida som `en/index.html` med tyska texter: rubriker, navigation, formulärets platshållare, etiketter, knapp ("senden"), fel- och tackmeddelanden, tabellrubriker, alt-texter och aria-etiketter ("Sprache", "Hauptmenü", "Schließen"). About me och ingressen är lorem ipsum som i Figma. **Ändringar i HTML:en måste göras på båda sidorna.**
+  - DE-framesen har samma layout som EN. Enda skillnaden är formulärfältens bredd (350/658), som redan fanns via `:lang(de)`.
+  - *Avvikelse/fix:* den tyska undertiteln på startsidan står på en rad i Figma men bröts hos oss (vår Indie Flower är lite bredare). På desktop bryts den inte längre och centreras: den är 341 px i en 338-box. Hero hamnar exakt som i Figma.
+  - Rot-`index.html` skickar till `/de/` om webbläsaren föredrar tyska, annars `/en/`. En `#hash` följer med. Utan JavaScript går den till `/en/`, och sidan har länkar till båda språken.
 - [ ] **13. Finjustering:** kontroll 320–2560 px, tillgänglighet (rubriker, alt-texter, etiketter, kontrast, tangentbord), favicon, meta-taggar.
 - [ ] **14. GitHub:** publicera repot via GitHub Desktop och ev. GitHub Pages.
 

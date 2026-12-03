@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>musik maus</title>
+  <link rel="alternate" hreflang="en" href="en/">
+  <link rel="alternate" hreflang="de" href="de/">
+  <link rel="alternate" hreflang="x-default" href="./">
+  <!-- Skickar vidare till /de/ om webbläsaren föredrar tyska, annars till /en/.
+       En #hash (t.ex. #prices) följer med, så att länkar till undersidor fungerar. -->
+  <script>
+    (function () {
+      var langs = navigator.languages || [navigator.language || ""];
+      var lang = "en";
+      for (var i = 0; i < langs.length; i++) {
+        var code = String(langs[i]).toLowerCase().slice(0, 2);
+        if (code === "de" || code === "en") { lang = code; break; }
+      }
+      location.replace(lang + "/" + location.hash);
+    })();
+  </script>
+  <noscript><meta http-equiv="refresh" content="0; url=en/"></noscript>
+  <style>
+    body { font-family: system-ui, sans-serif; margin: 2rem; }
+    a { color: inherit; }
+  </style>
+</head>
+<body>
+  <p><a href="en/">musik maus – English</a> · <a href="de/" lang="de">musik maus – Deutsch</a></p>
+</body>
+</html>
