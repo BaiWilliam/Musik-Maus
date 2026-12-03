@@ -63,7 +63,7 @@ Spelas en gång vid sidladdning.
 | Klotter ut (0 → 1000) | 59,1 → 88,5 % · `cubic-bezier(0.776, 0.011, 0.725, 1.002)` | 50,2 → 75,2 % |
 | Innehåll tonas in (opacity 0 → 1, ease-out) | 88,2 → 100 % | 75,2 → 85,2 % |
 
-Slutläge enligt animationen: klottret är **utanför skärmen** och innehållet syns. Figmas statiska frames visar klottret på plats. → Fråga att lösa i steg 5.
+Slutläge enligt animationen: klottret är **utanför skärmen** och innehållet syns. Figmas statiska frames visar klottret på plats. → Beslut i steg 5: klottret försvinner, som i animationen.
 
 ## Undersidor – desktop (1440×908)
 

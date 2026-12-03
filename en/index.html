@@ -11,6 +11,14 @@
   <link rel="stylesheet" href="../css/tokens.css">
   <link rel="stylesheet" href="../css/base.css">
   <link rel="stylesheet" href="../css/home.css">
+  <link rel="stylesheet" href="../css/motion.css">
+  <script>
+    /* Intro-animationen visas bara första gången per flik (inte efter språkbyte eller omladdning). */
+    try {
+      if (sessionStorage.getItem("mm-intro")) document.documentElement.classList.add("intro-seen");
+      sessionStorage.setItem("mm-intro", "1");
+    } catch (e) {}
+  </script>
 </head>
 <body>
   <!-- Bildkällor: <source> = desktop, <img> = mobil.

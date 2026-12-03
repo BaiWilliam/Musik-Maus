@@ -32,7 +32,8 @@ Alla mått, texter och filer per frame finns i [DESIGN.md](DESIGN.md).
 - **Startsidan på mobil är också en scen** (beslut i steg 4): framen 402×874 med `--u = min(100vw/402, max(100vh/874, 1.1px))`. Telefoner fyller alltid bredden och får scrolla lite om de är korta (320×568, 375×667). Större stående skärmar (iPad 768×1024) begränsas av höjden, och scenen centreras med klottret utstickande åt sidorna. Vid 402×874 stämmer allt med Figma på pixeln. Radhöjden för 16 px-texten är låst till Figmas 23 px.
 - **Brytpunkt** (beslut i steg 4): desktop när skärmen är **liggande (bredd ≥ höjd) och minst 500 px hög**, annars mobil: `(min-aspect-ratio: 1/1) and (min-height: 500px)`. Samma villkor står i `<source media>` för bilderna. Telefon liggande (844×390) får alltså mobillayouten och scrollar. Ett smalt och högt webbläsarfönster på datorn får också mobillayouten.
 - **Mobil- och desktopgrafik** väljs med `<picture>`: musen, klottret, avdelaren och ikonerna har egna mobilfiler.
-- **Animation:** byggs med ren CSS `@keyframes` med Figmas tider och easing-kurvor. Vid `prefers-reduced-motion` visas slutläget direkt.
+- **Animation:** ren CSS `@keyframes` (`css/motion.css`) med Figmas tider och easing-kurvor: 1,7 s på desktop och 2 s på mobil. Förflyttningen på 1000 px räknas i scenens `--u`. **Slutläge** (beslut i steg 5): klottret försvinner som i Figmas animation. Kvar syns bara språkväxlare, hero och navigation. Vid `prefers-reduced-motion` visas slutläget direkt.
+- **Introt visas en gång per flik** (beslut i steg 5, avvikelse från Figma): ett litet skript i `<head>` sparar i `sessionStorage` att introt har visats. Efter språkbyte eller omladdning visas sidan direkt, utan att innehållet är dolt i 1,5 s. Introt visas igen i en ny flik. Utan JavaScript visas introt varje gång.
 - **Förhandsgranskning:** samma lösning som portfolion: ruby-server mot en kopia i scratchpad. Konfigurationen `musikmaus` (port 8081) ligger i portfolions `.claude/launch.json` (gitignorerad), eftersom sessionen startar där.
 - **Textstorlekar:** skalar linjärt med `clamp()` från mobilvärdet vid 402 px till desktopvärdet vid 1440 px (kontrollerat: exakt 36/64, 32/48, 24/32, 16/24, 16/20 px). Indie Flower är latin-subset (räcker för engelska och tyska inkl. äöü ß €).
 
@@ -68,7 +69,7 @@ Varje steg avslutas med en kontroll i webbläsaren mot Figma (402 och 1440 px) o
 - [x] **2. Tokens och bas-CSS:** variabler från Figma, reset, `@font-face`, typografi, `clamp()`-skala, förhandsgranskning igång.
 - [x] **3. Startsida desktop (EN):** språkväxlare, mus med radio, titel och undertitel, fyra navigationsikoner, bakgrundsklotter – på 1440 px exakt som i Figma.
 - [x] **4. Startsida mobil + mellanlägen:** mobillayouten (402 px, 2×2-navigation), brytpunkt, ingen sidledsscroll 320–2560 px.
-- [ ] **5. Intro-animation:** klottret glider upp/ner, innehållet tonas in (1,7 s), `prefers-reduced-motion`.
+- [x] **5. Intro-animation:** klottret glider upp/ner, innehållet tonas in (1,7 s), `prefers-reduced-motion`.
 - [ ] **6. Overlay-system:** öppna/stänga, X, Esc, hash-adresser, bakåtknapp, fokushantering, scroll-lås.
 - [ ] **7. About me:** desktop + mobil.
 - [ ] **8. Prices:** desktop + mobil.
@@ -84,7 +85,6 @@ Varje steg avslutas med en kontroll i webbläsaren mot Figma (402 och 1440 px) o
 - Riktiga texter: About me och ingressen på Book a session är lorem ipsum på båda språken.
 - Telefonnumret +45 är ett danskt nummer – stämmer det?
 - Skicka-knappen saknas i Figma: hur ska den se ut?
-- Intro-animationen slutar med klottret utanför skärmen, men de statiska framesen visar det på plats. Vilket är rätt slutläge?
 - Formspree-konto och vilken e-post svaren ska gå till.
 - Hosting: GitHub Pages som portfolion, eller egen domän?
 - Hover-effekter på navigationsikonerna om Figma saknar dem.
