@@ -29,7 +29,8 @@ Alla mått, texter och filer per frame finns i [DESIGN.md](DESIGN.md).
 - **Grafik:** alla SVG:er laddas ner från Figma och används exakt som de är, på samma plats som i designen.
 - **Responsivt:** två designer (402 och 1440 px). Mellan dem skalar storlekar mjukt med `clamp()`. Brytpunkten där layouten byter från mobil till desktop bestäms i steg 4. Över 1440 px centreras innehållet.
 - **Animation:** byggs med ren CSS `@keyframes` med Figmas tider och easing-kurvor. Vid `prefers-reduced-motion` visas slutläget direkt.
-- **Förhandsgranskning:** samma lösning som portfolion: ruby-server mot en kopia i scratchpad (`.claude/launch.json`, gitignorerad).
+- **Förhandsgranskning:** samma lösning som portfolion: ruby-server mot en kopia i scratchpad. Konfigurationen `musikmaus` (port 8081) ligger i portfolions `.claude/launch.json` (gitignorerad), eftersom sessionen startar där.
+- **Textstorlekar:** skalar linjärt med `clamp()` från mobilvärdet vid 402 px till desktopvärdet vid 1440 px (kontrollerat: exakt 36/64, 32/48, 24/32, 16/24, 16/20 px). Indie Flower är latin-subset (räcker för engelska och tyska inkl. äöü ß €).
 
 ## Filstruktur
 
@@ -60,7 +61,7 @@ Varje steg avslutas med en kontroll i webbläsaren mot Figma (402 och 1440 px) o
 
 - [x] **0. Projektgrund:** mapp, git-repo, `.gitignore`, planen. *(Commit: planen.)*
 - [x] **1. Läs in designen:** hämta detaljer för alla 20 frames (mått, typsnitt, textinnehåll EN/DE), ladda ner alla SVG:er till `assets/img/`, notera hover-/fokuslägen om de finns.
-- [ ] **2. Tokens och bas-CSS:** variabler från Figma, reset, `@font-face`, typografi, `clamp()`-skala, förhandsgranskning igång.
+- [x] **2. Tokens och bas-CSS:** variabler från Figma, reset, `@font-face`, typografi, `clamp()`-skala, förhandsgranskning igång.
 - [ ] **3. Startsida desktop (EN):** språkväxlare, mus med radio, titel och undertitel, fyra navigationsikoner, bakgrundsklotter – på 1440 px exakt som i Figma.
 - [ ] **4. Startsida mobil + mellanlägen:** mobillayouten (402 px, 2×2-navigation), brytpunkt, ingen sidledsscroll 320–2560 px.
 - [ ] **5. Intro-animation:** klottret glider upp/ner, innehållet tonas in (1,7 s), `prefers-reduced-motion`.

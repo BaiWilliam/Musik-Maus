@@ -1,0 +1,36 @@
+/* Design tokens från Figma (se DESIGN.md).
+   Storlekar skalar linjärt mellan mobilframen (402 px) och desktopframen (1440 px):
+   clamp(mobil, intercept + lutning·vw, desktop). Exakta värden på 402 och 1440 px. */
+
+:root {
+  /* Färger */
+  --color-text: #000;
+  --color-text-active: #030303;
+  --color-text-muted: rgba(3, 3, 3, 0.6);
+  --color-bg: #fff;
+  --color-frame: #3b3b3b;
+  --color-divider: #070707;
+  --color-line: #000;
+
+  /* Typsnitt */
+  --font-hand: "Indie Flower", "Comic Sans MS", cursive;
+  --font-text: "Clash Grotesk", "Helvetica Neue", Arial, sans-serif;
+
+  /* Textstorlekar (mobil → desktop) */
+  --fs-title: clamp(2.25rem, 1.5723rem + 2.6975vw, 4rem);       /* 36 → 64 */
+  --fs-h2: clamp(2rem, 1.6127rem + 1.5414vw, 3rem);             /* 32 → 48 */
+  --fs-h3: clamp(1.5rem, 1.3064rem + 0.7707vw, 2rem);           /* 24 → 32 */
+  --fs-subtitle: clamp(1rem, 0.8064rem + 0.7707vw, 1.5rem);     /* 16 → 24 */
+  --fs-body: clamp(1rem, 0.9032rem + 0.3854vw, 1.25rem);        /* 16 → 20 */
+  --fs-field: 1rem;                                             /* 16 */
+
+  /* Undersidornas ram och luft */
+  --frame-border: 1px;          /* mobil 1 px, desktop 2 px (sätts i overlay.css) */
+  --page-padding: clamp(1.5rem, 0.5317rem + 3.8536vw, 4rem);    /* 24 → 64 */
+
+  /* Stängknapp */
+  --close-size: 48px;
+
+  /* Fält */
+  --field-radius: 14px;
+}
