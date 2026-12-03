@@ -77,7 +77,7 @@ Varje steg avslutas med en kontroll i webbläsaren mot Figma (402 och 1440 px) o
 - [x] **6. Overlay-system:** öppna/stänga, X, Esc, hash-adresser, bakåtknapp, fokushantering, scroll-lås.
 - [x] **7. About me:** desktop + mobil.
 - [x] **8. Prices:** desktop + mobil. Pristabellen är en riktig `<table>` som visas som CSS-grid (med `role`-attribut så att skärmläsare fortfarande läser den som tabell). Texten "30min" utan mellanslag är kvar som i Figma.
-- [ ] **9. Book a session:** text, e-postfält, textarea, metronom-teckningen – desktop + mobil.
+- [x] **9. Book a session:** text, e-postfält, textarea, metronom-teckningen – desktop + mobil. Fälten har dolda etiketter för skärmläsare (`visually-hidden`), platshållartexterna som i Figma. Fältstilarna ligger i `css/forms.css`. På desktop är fälten lika breda som platshållaren i Figma (EN 319/594, DE 350/658 via `:lang(de)`), på mobil är meddelandefältet 100 % brett. Ingen skicka-knapp än (steg 11).
 - [ ] **10. Contact:** telefon (`tel:`) och e-post (`mailto:`) med ikoner – desktop + mobil.
 - [ ] **11. Formulär:** skicka-knapp (saknas i Figma), Formspree-koppling (platshållare tills du har ett konto), validering, tack- och felmeddelande.
 - [ ] **12. Tyska versionen:** `/de/` med texterna från DE-framesen, `lang="de"`, språkväxlaren länkar rätt, rot-`index.html`.
