@@ -10,20 +10,22 @@ Responsiv sajt i ren HTML + CSS (plus en liten JS-fil för overlays och formulä
 | Språk | Engelska (EN) och tyska (DE), en frame per språk |
 | Desktop-frames | 1440 px breda (Home 1024 hög, undersidor 908 hög) |
 | Mobil-frames | 402 px breda (Home 874 hög, undersidor 812 hög) |
-| Typsnitt | Indie Flower Regular (rubriker, nav, språkväxlare). Brödtext och formulär: kontrolleras i steg 1 |
-| Textstorlekar (desktop) | Titel 64 px, nav 32 px, undertitel och språkväxlare 24 px |
+| Typsnitt | Indie Flower Regular (rubriker, nav, språkväxlare, fält) och Clash Grotesk Light (brödtext, priser, kontaktuppgifter) |
+| Textstorlekar (desktop / mobil) | Titel 64/36, H2 48/32, H3 + nav 32/24, undertitel + språkväxlare 24/16, brödtext 20/16, fält 16 px |
 | Färger | Text `#030303` / svart, inaktivt språk `rgba(3,3,3,0.6)`, bakgrund `#FFFFFF` |
 | Grid Home (desktop) | 6 kolumner × 3 rader, gap 88 px, padding 36/64/80/64 px |
 | Grafik | Handritade SVG:er: mus med radio, ikoner (tavla, kalender, mus med mynt, kuvert), klotter i bakgrunden, avdelare, metronom m.fl. |
-| Animation (Home) | Intro 1,7 s, en gång: bakgrundsklottret glider upp, står still, glider ner igen. Sedan tonas hero, navigation och språkväxlare in |
+| Animation (Home) | Intro 1,7 s (mobil 2 s), en gång: bakgrundsklottret glider upp, står still, glider ner igen. Sedan tonas hero, navigation och språkväxlare in |
+
+Alla mått, texter och filer per frame finns i [DESIGN.md](DESIGN.md).
 
 ## Beslut
 
 - **Mapp och repo:** egen mapp `Graphic Design Projects/Musik Maus` med eget git-repo. Commit efter planen och efter varje steg.
 - **Språk:** båda språken som separata sidor, `/en/` och `/de/`. Länkarna *deutsch / english* växlar mellan dem. `index.html` i roten skickar vidare till `/en/` (förslag: `/de/` om webbläsaren är tysk, kan ändras).
 - **Undersidor:** öppnas som **overlay ovanpå startsidan**, X stänger. Varje overlay får en egen adress (`#about`, `#book`, `#prices`, `#contact`) så att länkar går att dela och bakåtknappen fungerar. Esc stänger, fokus flyttas in i overlayen och tillbaka när den stängs. Utan JavaScript fungerar länkarna ändå som ankare.
-- **Formulär:** Book a session och Contact skickas via **Formspree** (eller liknande gratistjänst). Du skapar kontot själv; jag bygger formulären med en platshållare för adressen och visar ett tack-meddelande utan att sidan laddas om.
-- **Typsnitt:** Indie Flower **lagras på sajten** (woff2, fri licens OFL) i stället för att hämtas från Google. Det undviker GDPR-problemet med Google Fonts i Tyskland.
+- **Formulär:** bara Book a session har formulär (Contact visar telefon och e-post). Det skickas via **Formspree** (eller liknande gratistjänst). Du skapar kontot själv; jag bygger formulären med en platshållare för adressen och visar ett tack-meddelande utan att sidan laddas om.
+- **Typsnitt:** Indie Flower (OFL) och Clash Grotesk (Fontshare, ITF Free Font License) **lagras på sajten** som woff2 i stället för att hämtas från Google/Fontshare. Det undviker GDPR-problemet med externa typsnitt i Tyskland.
 - **Grafik:** alla SVG:er laddas ner från Figma och används exakt som de är, på samma plats som i designen.
 - **Responsivt:** två designer (402 och 1440 px). Mellan dem skalar storlekar mjukt med `clamp()`. Brytpunkten där layouten byter från mobil till desktop bestäms i steg 4. Över 1440 px centreras innehållet.
 - **Animation:** byggs med ren CSS `@keyframes` med Figmas tider och easing-kurvor. Vid `prefers-reduced-motion` visas slutläget direkt.
@@ -46,8 +48,10 @@ css/
 js/
   main.js             – overlays (öppna/stänga, hash, Esc, fokus) + formulär
 assets/
-  fonts/              – Indie Flower (+ ev. brödtextens typsnitt)
-  img/                – SVG:er från Figma
+  fonts/              – Indie Flower, Clash Grotesk Light
+  img/home/           – mus, klotter, avdelare
+  img/icons/          – nav-ikoner (desktop + mobil), stäng, telefon, e-post
+  img/pages/          – undersidornas illustrationer
 ```
 
 ## Steg
@@ -55,7 +59,7 @@ assets/
 Varje steg avslutas med en kontroll i webbläsaren mot Figma (402 och 1440 px) och en commit.
 
 - [x] **0. Projektgrund:** mapp, git-repo, `.gitignore`, planen. *(Commit: planen.)*
-- [ ] **1. Läs in designen:** hämta detaljer för alla 20 frames (mått, typsnitt, textinnehåll EN/DE), ladda ner alla SVG:er till `assets/img/`, notera hover-/fokuslägen om de finns.
+- [x] **1. Läs in designen:** hämta detaljer för alla 20 frames (mått, typsnitt, textinnehåll EN/DE), ladda ner alla SVG:er till `assets/img/`, notera hover-/fokuslägen om de finns.
 - [ ] **2. Tokens och bas-CSS:** variabler från Figma, reset, `@font-face`, typografi, `clamp()`-skala, förhandsgranskning igång.
 - [ ] **3. Startsida desktop (EN):** språkväxlare, mus med radio, titel och undertitel, fyra navigationsikoner, bakgrundsklotter – på 1440 px exakt som i Figma.
 - [ ] **4. Startsida mobil + mellanlägen:** mobillayouten (402 px, 2×2-navigation), brytpunkt, ingen sidledsscroll 320–2560 px.
@@ -64,15 +68,18 @@ Varje steg avslutas med en kontroll i webbläsaren mot Figma (402 och 1440 px) o
 - [ ] **7. About me:** desktop + mobil.
 - [ ] **8. Prices:** desktop + mobil.
 - [ ] **9. Book a session:** text, e-postfält, textarea, metronom-teckningen – desktop + mobil.
-- [ ] **10. Contact:** desktop + mobil.
-- [ ] **11. Formulär:** Formspree-koppling (platshållare tills du har ett konto), validering, tack- och felmeddelande.
+- [ ] **10. Contact:** telefon (`tel:`) och e-post (`mailto:`) med ikoner – desktop + mobil.
+- [ ] **11. Formulär:** skicka-knapp (saknas i Figma), Formspree-koppling (platshållare tills du har ett konto), validering, tack- och felmeddelande.
 - [ ] **12. Tyska versionen:** `/de/` med texterna från DE-framesen, `lang="de"`, språkväxlaren länkar rätt, rot-`index.html`.
 - [ ] **13. Finjustering:** kontroll 320–2560 px, tillgänglighet (rubriker, alt-texter, etiketter, kontrast, tangentbord), favicon, meta-taggar.
 - [ ] **14. GitHub:** publicera repot via GitHub Desktop och ev. GitHub Pages.
 
 ## Öppna frågor för senare
 
-- Riktiga texter (Book a session har lorem ipsum i Figma) – kontrolleras i steg 1.
+- Riktiga texter: About me och ingressen på Book a session är lorem ipsum på båda språken.
+- Telefonnumret +45 är ett danskt nummer – stämmer det?
+- Skicka-knappen saknas i Figma: hur ska den se ut?
+- Intro-animationen slutar med klottret utanför skärmen, men de statiska framesen visar det på plats. Vilket är rätt slutläge?
 - Formspree-konto och vilken e-post svaren ska gå till.
 - Hosting: GitHub Pages som portfolion, eller egen domän?
 - Hover-effekter på navigationsikonerna om Figma saknar dem.
