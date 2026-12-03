@@ -10,11 +10,58 @@
   <link rel="preload" href="../assets/fonts/indie-flower-400.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="../css/tokens.css">
   <link rel="stylesheet" href="../css/base.css">
+  <link rel="stylesheet" href="../css/home.css">
 </head>
 <body>
-  <main>
-    <h1 class="title">musik maus</h1>
-    <p class="subtitle">Music lessons online and in Berlin</p>
-  </main>
+  <div class="home">
+    <div class="home__stage">
+
+      <nav class="lang" aria-label="Language">
+        <a class="lang__option" href="../de/" hreflang="de" lang="de">deutsch</a>
+        <span class="lang__divider" aria-hidden="true">
+          <img src="../assets/img/home/divider.svg" alt="" width="46" height="2">
+        </span>
+        <span class="lang__option lang__option--current" aria-current="true">english</span>
+      </nav>
+
+      <header class="hero">
+        <img class="hero__mouse" src="../assets/img/home/mouse-radio.svg" alt="" width="384" height="290">
+        <div class="hero__text">
+          <h1 class="title">musik maus</h1>
+          <p class="subtitle">Music lessons online and in Berlin</p>
+        </div>
+      </header>
+
+      <nav class="menu" aria-label="Main">
+        <a class="menu__item menu__item--about" href="#about">
+          <span class="menu__icon">
+            <img src="../assets/img/icons/about.svg" alt="" width="151" height="137">
+          </span>
+          <span class="menu__label">about me</span>
+        </a>
+        <a class="menu__item menu__item--book" href="#book">
+          <span class="menu__icon">
+            <img src="../assets/img/icons/book.svg" alt="" width="171" height="120">
+          </span>
+          <span class="menu__label">book a session</span>
+        </a>
+        <a class="menu__item menu__item--prices" href="#prices">
+          <span class="menu__icon">
+            <img src="../assets/img/icons/prices.svg" alt="" width="116" height="145">
+          </span>
+          <span class="menu__label">prices</span>
+        </a>
+        <a class="menu__item menu__item--contact" href="#contact">
+          <span class="menu__icon">
+            <img src="../assets/img/icons/contact.svg" alt="" width="131" height="137">
+          </span>
+          <span class="menu__label">contact</span>
+        </a>
+      </nav>
+
+      <img class="doodles" src="../assets/img/home/doodles.svg" alt="" aria-hidden="true" width="1444" height="1035">
+
+    </div>
+  </div>
 </body>
 </html>

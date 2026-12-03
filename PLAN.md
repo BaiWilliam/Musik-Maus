@@ -27,7 +27,8 @@ Alla mått, texter och filer per frame finns i [DESIGN.md](DESIGN.md).
 - **Formulär:** bara Book a session har formulär (Contact visar telefon och e-post). Det skickas via **Formspree** (eller liknande gratistjänst). Du skapar kontot själv; jag bygger formulären med en platshållare för adressen och visar ett tack-meddelande utan att sidan laddas om.
 - **Typsnitt:** Indie Flower (OFL) och Clash Grotesk (Fontshare, ITF Free Font License) **lagras på sajten** som woff2 i stället för att hämtas från Google/Fontshare. Det undviker GDPR-problemet med externa typsnitt i Tyskland.
 - **Grafik:** alla SVG:er laddas ner från Figma och används exakt som de är, på samma plats som i designen.
-- **Responsivt:** två designer (402 och 1440 px). Mellan dem skalar storlekar mjukt med `clamp()`. Brytpunkten där layouten byter från mobil till desktop bestäms i steg 4. Över 1440 px centreras innehållet.
+- **Responsivt:** två designer (402 och 1440 px). Mellan dem skalar storlekar mjukt med `clamp()`. Brytpunkten där layouten byter från mobil till desktop bestäms i steg 4.
+- **Startsidan på desktop är en skalad ”scen”** (beslut i steg 3): hela Figma-framen 1440×1024 byggs med Figmas grid, och alla mått räknas i `--u = min(100vw/1440, 100vh/1024)`. Scenen fyller alltid skärmen på bredden eller höjden och centreras. Musen står då alltid kvar på klottrets båge och navigationen syns utan scroll. Vid 1440×1024 stämmer hero och navigation på pixeln med Figma. Avvikelse: språkväxlaren är 5 px smalare (254 mot 260 px), eftersom Indie Flower-versionen från Google har något smalare tecken än den i Figma. Scenen skalas även upp över 1440 px (t.ex. ×1,05 på 1920×1080). Desktoplayouten gäller tills vidare från 1024 px. Den slutliga brytpunkten bestäms i steg 4.
 - **Animation:** byggs med ren CSS `@keyframes` med Figmas tider och easing-kurvor. Vid `prefers-reduced-motion` visas slutläget direkt.
 - **Förhandsgranskning:** samma lösning som portfolion: ruby-server mot en kopia i scratchpad. Konfigurationen `musikmaus` (port 8081) ligger i portfolions `.claude/launch.json` (gitignorerad), eftersom sessionen startar där.
 - **Textstorlekar:** skalar linjärt med `clamp()` från mobilvärdet vid 402 px till desktopvärdet vid 1440 px (kontrollerat: exakt 36/64, 32/48, 24/32, 16/24, 16/20 px). Indie Flower är latin-subset (räcker för engelska och tyska inkl. äöü ß €).
@@ -62,7 +63,7 @@ Varje steg avslutas med en kontroll i webbläsaren mot Figma (402 och 1440 px) o
 - [x] **0. Projektgrund:** mapp, git-repo, `.gitignore`, planen. *(Commit: planen.)*
 - [x] **1. Läs in designen:** hämta detaljer för alla 20 frames (mått, typsnitt, textinnehåll EN/DE), ladda ner alla SVG:er till `assets/img/`, notera hover-/fokuslägen om de finns.
 - [x] **2. Tokens och bas-CSS:** variabler från Figma, reset, `@font-face`, typografi, `clamp()`-skala, förhandsgranskning igång.
-- [ ] **3. Startsida desktop (EN):** språkväxlare, mus med radio, titel och undertitel, fyra navigationsikoner, bakgrundsklotter – på 1440 px exakt som i Figma.
+- [x] **3. Startsida desktop (EN):** språkväxlare, mus med radio, titel och undertitel, fyra navigationsikoner, bakgrundsklotter – på 1440 px exakt som i Figma.
 - [ ] **4. Startsida mobil + mellanlägen:** mobillayouten (402 px, 2×2-navigation), brytpunkt, ingen sidledsscroll 320–2560 px.
 - [ ] **5. Intro-animation:** klottret glider upp/ner, innehållet tonas in (1,7 s), `prefers-reduced-motion`.
 - [ ] **6. Overlay-system:** öppna/stänga, X, Esc, hash-adresser, bakåtknapp, fokushantering, scroll-lås.
