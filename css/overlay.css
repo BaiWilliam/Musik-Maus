@@ -1,0 +1,120 @@
+/* Undersidor som overlay ovanpå startsidan
+   ========================================
+   Varje undersida täcker hela skärmen, som framen i Figma (desktop 1440×908, mobil 402×812):
+   vit bakgrund, ram i #3B3B3B, stängknapp (X) och innehåll. Sidan scrollar inuti overlayen
+   om innehållet inte får plats.
+
+   Öppna/stänga:
+   - Med JavaScript (html.js): klassen .is-open sätts av js/main.js utifrån adressens #hash.
+   - Utan JavaScript: :target visar overlayen, och X (href="#") stänger den.
+
+   Samma brytpunkt som startsidan (se home.css): desktop = liggande skärm, minst 500 px hög. */
+
+.overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  background: var(--color-bg);
+}
+
+html:not(.js) .overlay:target,
+.js .overlay.is-open {
+  display: block;
+}
+
+/* Fokus hamnar på själva overlayen när den öppnas (för skärmläsare) – ingen ram runt hela sidan */
+.overlay:focus {
+  outline: none;
+}
+
+/* Lås startsidan bakom overlayen */
+.overlay-open,
+.overlay-open body {
+  overflow: hidden;
+}
+
+.overlay__frame {
+  position: relative;
+  min-height: 100%;
+  overflow: hidden;
+  padding: var(--page-padding);
+}
+
+/* Ramen ritas ovanpå allt och påverkar inte padding – som en stroke i Figma */
+.overlay__frame::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  border: var(--frame-border) solid var(--color-frame);
+  pointer-events: none;
+}
+
+.overlay__close {
+  position: relative;
+  z-index: 1;
+  display: block;
+  flex: none;
+  width: var(--close-size);
+  height: var(--close-size);
+}
+
+.overlay__close img {
+  width: 100%;
+  height: 100%;
+}
+
+.overlay__content {
+  position: relative;
+  z-index: 1;
+}
+
+.overlay__title {
+  font-size: var(--fs-h2);
+}
+
+/* ---------- Mobil (402×812) ---------- */
+
+@media not all and (min-aspect-ratio: 1/1) and (min-height: 500px) {
+  .overlay__frame {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: auto 1fr;
+    align-content: start;
+    column-gap: 10px;
+    row-gap: 16px;
+  }
+
+  .overlay__close {
+    grid-column: 2;
+    grid-row: 1;
+    justify-self: end;
+  }
+
+  .overlay__content {
+    grid-column: 1 / -1;
+    grid-row: 2;
+  }
+}
+
+/* ---------- Desktop (1440×908) ---------- */
+
+@media (min-aspect-ratio: 1/1) and (min-height: 500px) {
+  .overlay {
+    --frame-border: 2px;
+  }
+
+  .overlay__frame {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+  }
+
+  .overlay__close {
+    order: 2;
+  }
+}

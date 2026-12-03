@@ -24,6 +24,8 @@ Alla mått, texter och filer per frame finns i [DESIGN.md](DESIGN.md).
 - **Mapp och repo:** egen mapp `Graphic Design Projects/Musik Maus` med eget git-repo. Commit efter planen och efter varje steg.
 - **Språk:** båda språken som separata sidor, `/en/` och `/de/`. Länkarna *deutsch / english* växlar mellan dem. `index.html` i roten skickar vidare till `/en/` (förslag: `/de/` om webbläsaren är tysk, kan ändras).
 - **Undersidor:** öppnas som **overlay ovanpå startsidan**, X stänger. Varje overlay får en egen adress (`#about`, `#book`, `#prices`, `#contact`) så att länkar går att dela och bakåtknappen fungerar. Esc stänger, fokus flyttas in i overlayen och tillbaka när den stängs. Utan JavaScript fungerar länkarna ändå som ankare.
+  - *Byggt i steg 6:* overlayen täcker hela skärmen (`position: fixed`) och scrollar själv om innehållet är långt. Startsidan bakom blir `inert` och scrollen låses. Har overlayen öppnats med en länk går X/Esc tillbaka i historiken. Om sidan laddades direkt med `#prices` tas `#hash` bort utan ny historikpost. Utan JavaScript styr `:target`.
+  - *Ramen* (#3B3B3B, 2 px desktop / 1 px mobil) ritas som ett eget lager ovanpå allt och påverkar inte padding, som en stroke i Figma. Stängknapp och rubrik hamnar då exakt som i Figma (desktop 1328/64 och 64/64, mobil 330/24 och 24/88).
 - **Formulär:** bara Book a session har formulär (Contact visar telefon och e-post). Det skickas via **Formspree** (eller liknande gratistjänst). Du skapar kontot själv; jag bygger formulären med en platshållare för adressen och visar ett tack-meddelande utan att sidan laddas om.
 - **Typsnitt:** Indie Flower (OFL) och Clash Grotesk (Fontshare, ITF Free Font License) **lagras på sajten** som woff2 i stället för att hämtas från Google/Fontshare. Det undviker GDPR-problemet med externa typsnitt i Tyskland.
 - **Grafik:** alla SVG:er laddas ner från Figma och används exakt som de är, på samma plats som i designen.
@@ -70,7 +72,7 @@ Varje steg avslutas med en kontroll i webbläsaren mot Figma (402 och 1440 px) o
 - [x] **3. Startsida desktop (EN):** språkväxlare, mus med radio, titel och undertitel, fyra navigationsikoner, bakgrundsklotter – på 1440 px exakt som i Figma.
 - [x] **4. Startsida mobil + mellanlägen:** mobillayouten (402 px, 2×2-navigation), brytpunkt, ingen sidledsscroll 320–2560 px.
 - [x] **5. Intro-animation:** klottret glider upp/ner, innehållet tonas in (1,7 s), `prefers-reduced-motion`.
-- [ ] **6. Overlay-system:** öppna/stänga, X, Esc, hash-adresser, bakåtknapp, fokushantering, scroll-lås.
+- [x] **6. Overlay-system:** öppna/stänga, X, Esc, hash-adresser, bakåtknapp, fokushantering, scroll-lås.
 - [ ] **7. About me:** desktop + mobil.
 - [ ] **8. Prices:** desktop + mobil.
 - [ ] **9. Book a session:** text, e-postfält, textarea, metronom-teckningen – desktop + mobil.

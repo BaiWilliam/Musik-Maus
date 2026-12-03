@@ -12,13 +12,16 @@
   <link rel="stylesheet" href="../css/base.css">
   <link rel="stylesheet" href="../css/home.css">
   <link rel="stylesheet" href="../css/motion.css">
+  <link rel="stylesheet" href="../css/overlay.css">
   <script>
+    document.documentElement.classList.add("js");
     /* Intro-animationen visas bara första gången per flik (inte efter språkbyte eller omladdning). */
     try {
       if (sessionStorage.getItem("mm-intro")) document.documentElement.classList.add("intro-seen");
       sessionStorage.setItem("mm-intro", "1");
     } catch (e) {}
   </script>
+  <script src="../js/main.js" defer></script>
 </head>
 <body>
   <!-- Bildkällor: <source> = desktop, <img> = mobil.
@@ -94,5 +97,51 @@
 
     </div>
   </div>
+
+  <!-- Undersidor (overlays). Öppnas via #about, #book, #prices, #contact. -->
+
+  <section class="overlay overlay--about" id="about" role="dialog" aria-modal="true" aria-labelledby="about-title" tabindex="-1">
+    <div class="overlay__frame">
+      <a class="overlay__close" href="#" aria-label="Close">
+        <img src="../assets/img/icons/close.svg" alt="" width="48" height="48">
+      </a>
+      <div class="overlay__content">
+        <h2 class="overlay__title" id="about-title">about me</h2>
+      </div>
+    </div>
+  </section>
+
+  <section class="overlay overlay--book" id="book" role="dialog" aria-modal="true" aria-labelledby="book-title" tabindex="-1">
+    <div class="overlay__frame">
+      <a class="overlay__close" href="#" aria-label="Close">
+        <img src="../assets/img/icons/close.svg" alt="" width="48" height="48">
+      </a>
+      <div class="overlay__content">
+        <h2 class="overlay__title" id="book-title">book a session</h2>
+      </div>
+    </div>
+  </section>
+
+  <section class="overlay overlay--prices" id="prices" role="dialog" aria-modal="true" aria-labelledby="prices-title" tabindex="-1">
+    <div class="overlay__frame">
+      <a class="overlay__close" href="#" aria-label="Close">
+        <img src="../assets/img/icons/close.svg" alt="" width="48" height="48">
+      </a>
+      <div class="overlay__content">
+        <h2 class="overlay__title" id="prices-title">prices</h2>
+      </div>
+    </div>
+  </section>
+
+  <section class="overlay overlay--contact" id="contact" role="dialog" aria-modal="true" aria-labelledby="contact-title" tabindex="-1">
+    <div class="overlay__frame">
+      <a class="overlay__close" href="#" aria-label="Close">
+        <img src="../assets/img/icons/close.svg" alt="" width="48" height="48">
+      </a>
+      <div class="overlay__content">
+        <h2 class="overlay__title" id="contact-title">contact</h2>
+      </div>
+    </div>
+  </section>
 </body>
 </html>
