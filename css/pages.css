@@ -1,0 +1,58 @@
+/* Innehållet i undersidorna. Mått i --u (se overlay.css). */
+
+/* ===================== About me ===================== */
+
+.overlay--about .overlay__content {
+  display: flex;
+  flex-direction: column;
+  gap: calc(36 * var(--u));
+}
+
+.overlay--about .overlay__body {
+  display: flex;
+  flex-direction: column;
+  gap: calc(24 * var(--u));
+}
+
+/* Teckning: piano och mus, roterad −17,29° */
+.overlay--about .overlay__art img {
+  transform: rotate(-17.29deg);
+}
+
+@media not all and (min-aspect-ratio: 1/1) and (min-height: 500px) {
+  /* Mobil: teckningen börjar 16 px under texten och når ramens nederkant (812) */
+  .overlay--about .overlay__art-slot {
+    min-height: calc(217 * var(--u));
+  }
+
+  /* Figma: box left −150,5 / top 447,5 i framen = −174,5 / −123,5 från platsen (24, 571) */
+  .overlay--about .overlay__art {
+    left: calc(-174.5 * var(--u));
+    top: calc(-123.5 * var(--u));
+    width: calc(702.667 * var(--u));
+    height: calc(522.472 * var(--u));
+  }
+
+  .overlay--about .overlay__art img {
+    width: calc(626.273 * var(--u));
+    height: calc(352.279 * var(--u));
+  }
+}
+
+@media (min-aspect-ratio: 1/1) and (min-height: 500px) {
+  .overlay--about .overlay__content {
+    width: calc(589 * var(--u));
+  }
+
+  .overlay--about .overlay__art {
+    left: calc(-98 * var(--u));
+    top: calc(-351 * var(--u));
+    width: calc(2394.354 * var(--u));
+    height: calc(1780.336 * var(--u));
+  }
+
+  .overlay--about .overlay__art img {
+    width: calc(2134.04 * var(--u));
+    height: calc(1200.398 * var(--u));
+  }
+}

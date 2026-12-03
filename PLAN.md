@@ -25,6 +25,8 @@ Alla mått, texter och filer per frame finns i [DESIGN.md](DESIGN.md).
 - **Språk:** båda språken som separata sidor, `/en/` och `/de/`. Länkarna *deutsch / english* växlar mellan dem. `index.html` i roten skickar vidare till `/en/` (förslag: `/de/` om webbläsaren är tysk, kan ändras).
 - **Undersidor:** öppnas som **overlay ovanpå startsidan**, X stänger. Varje overlay får en egen adress (`#about`, `#book`, `#prices`, `#contact`) så att länkar går att dela och bakåtknappen fungerar. Esc stänger, fokus flyttas in i overlayen och tillbaka när den stängs. Utan JavaScript fungerar länkarna ändå som ankare.
   - *Byggt i steg 6:* overlayen täcker hela skärmen (`position: fixed`) och scrollar själv om innehållet är långt. Startsidan bakom blir `inert` och scrollen låses. Har overlayen öppnats med en länk går X/Esc tillbaka i historiken. Om sidan laddades direkt med `#prices` tas `#hash` bort utan ny historikpost. Utan JavaScript styr `:target`.
+  - *Skalning* (beslut i steg 7): undersidorna räknar också alla mått i `--u`, som startsidan. Desktop: `min(100vw/1440, 100vh/908)`. Mobil: `min(100vw/402, max(100vh/812, 1.1px))`. Text och teckning behåller då samma förhållande som i Figma på alla skärmar. Radhöjder som i Figma: Clash Grotesk 1,25 och Indie Flower avrundat till hel px (47/70).
+  - *Teckningarna* är Figmas stora PNG:er, roterade som i Figma och beskurna av ramen. Desktop: placerade relativt ramen. Mobil: de hänger på en rad efter innehållet, så att längre text skjuter ner teckningen i stället för att hamna under den. Vid 402×812 hamnar de exakt som i Figma.
   - *Ramen* (#3B3B3B, 2 px desktop / 1 px mobil) ritas som ett eget lager ovanpå allt och påverkar inte padding, som en stroke i Figma. Stängknapp och rubrik hamnar då exakt som i Figma (desktop 1328/64 och 64/64, mobil 330/24 och 24/88).
 - **Formulär:** bara Book a session har formulär (Contact visar telefon och e-post). Det skickas via **Formspree** (eller liknande gratistjänst). Du skapar kontot själv; jag bygger formulären med en platshållare för adressen och visar ett tack-meddelande utan att sidan laddas om.
 - **Typsnitt:** Indie Flower (OFL) och Clash Grotesk (Fontshare, ITF Free Font License) **lagras på sajten** som woff2 i stället för att hämtas från Google/Fontshare. Det undviker GDPR-problemet med externa typsnitt i Tyskland.
@@ -73,7 +75,7 @@ Varje steg avslutas med en kontroll i webbläsaren mot Figma (402 och 1440 px) o
 - [x] **4. Startsida mobil + mellanlägen:** mobillayouten (402 px, 2×2-navigation), brytpunkt, ingen sidledsscroll 320–2560 px.
 - [x] **5. Intro-animation:** klottret glider upp/ner, innehållet tonas in (1,7 s), `prefers-reduced-motion`.
 - [x] **6. Overlay-system:** öppna/stänga, X, Esc, hash-adresser, bakåtknapp, fokushantering, scroll-lås.
-- [ ] **7. About me:** desktop + mobil.
+- [x] **7. About me:** desktop + mobil.
 - [ ] **8. Prices:** desktop + mobil.
 - [ ] **9. Book a session:** text, e-postfält, textarea, metronom-teckningen – desktop + mobil.
 - [ ] **10. Contact:** telefon (`tel:`) och e-post (`mailto:`) med ikoner – desktop + mobil.

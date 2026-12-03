@@ -1,14 +1,19 @@
 /* Undersidor som overlay ovanpå startsidan
    ========================================
    Varje undersida täcker hela skärmen, som framen i Figma (desktop 1440×908, mobil 402×812):
-   vit bakgrund, ram i #3B3B3B, stängknapp (X) och innehåll. Sidan scrollar inuti overlayen
-   om innehållet inte får plats.
+   vit bakgrund, ram i #3B3B3B, stängknapp (X), innehåll och en stor teckning som beskärs av ramen.
+   Overlayen scrollar själv om innehållet inte får plats.
+
+   Alla mått räknas i --u (1 --u = 1 px i Figma), på samma sätt som startsidan (se home.css).
+   Då behåller text och teckning samma förhållande till varandra på alla skärmar.
+     Desktop: --u = min(100vw/1440, 100vh/908)
+     Mobil:   --u = min(100vw/402, max(100vh/812, 1.1px))  (telefoner fyller alltid bredden)
 
    Öppna/stänga:
    - Med JavaScript (html.js): klassen .is-open sätts av js/main.js utifrån adressens #hash.
    - Utan JavaScript: :target visar overlayen, och X (href="#") stänger den.
 
-   Samma brytpunkt som startsidan (se home.css): desktop = liggande skärm, minst 500 px hög. */
+   Samma brytpunkt som startsidan: desktop = liggande skärm, minst 500 px hög. */
 
 .overlay {
   display: none;
@@ -41,7 +46,7 @@ html:not(.js) .overlay:target,
   position: relative;
   min-height: 100%;
   overflow: hidden;
-  padding: var(--page-padding);
+  padding: calc(var(--pad) * var(--u));
 }
 
 /* Ramen ritas ovanpå allt och påverkar inte padding – som en stroke i Figma */
@@ -59,8 +64,8 @@ html:not(.js) .overlay:target,
   z-index: 1;
   display: block;
   flex: none;
-  width: var(--close-size);
-  height: var(--close-size);
+  width: calc(48 * var(--u));
+  height: calc(48 * var(--u));
 }
 
 .overlay__close img {
@@ -73,20 +78,58 @@ html:not(.js) .overlay:target,
   z-index: 1;
 }
 
+/* Radhöjder som i Figma: Indie Flower ≈ 1,458 avrundat till hel px, Clash Grotesk 1,25 */
 .overlay__title {
-  font-size: var(--fs-h2);
+  font-size: calc(var(--fs-h2-u) * var(--u));
+  line-height: calc(var(--lh-h2-u) * var(--u));
+}
+
+.overlay__subtitle {
+  font-size: calc(var(--fs-h3-u) * var(--u));
+  line-height: calc(var(--lh-h3-u) * var(--u));
+}
+
+.overlay__text {
+  font-size: calc(var(--fs-text-u) * var(--u));
+  line-height: 1.25;
+}
+
+/* Stora teckningar: placeras per sida i pages.css. Boxen är teckningens yttre mått efter
+   rotation (som i Figma), bilden centreras i den och roteras. */
+.overlay__art {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+}
+
+.overlay__art img {
+  flex: none;
+  max-width: none;
 }
 
 /* ---------- Mobil (402×812) ---------- */
 
 @media not all and (min-aspect-ratio: 1/1) and (min-height: 500px) {
+  .overlay {
+    --u: min(100vw / 402, max(100vh / 812, 1.1px));
+    --frame-border: 1px;
+    --pad: 24;
+    --fs-h2-u: 32;
+    --lh-h2-u: 47;
+    --fs-h3-u: 24;
+    --lh-h3-u: 35;
+    --fs-text-u: 16;
+  }
+
   .overlay__frame {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    grid-template-rows: auto 1fr;
+    grid-template-rows: auto auto 1fr;
     align-content: start;
-    column-gap: 10px;
-    row-gap: 16px;
+    column-gap: calc(10 * var(--u));
+    row-gap: calc(16 * var(--u));
   }
 
   .overlay__close {
@@ -99,13 +142,35 @@ html:not(.js) .overlay:target,
     grid-column: 1 / -1;
     grid-row: 2;
   }
+
+  /* Teckningen hänger efter innehållet på mobil, så att längre text aldrig hamnar
+     under den. Platsen (.overlay__art-slot) är en rad i griden; teckningen placeras
+     relativt den (se pages.css). */
+  .overlay__art-slot {
+    position: relative;
+    grid-column: 1 / -1;
+    grid-row: 3;
+  }
 }
 
 /* ---------- Desktop (1440×908) ---------- */
 
 @media (min-aspect-ratio: 1/1) and (min-height: 500px) {
   .overlay {
+    --u: min(100vw / 1440, 100vh / 908);
     --frame-border: 2px;
+    --pad: 64;
+    --fs-h2-u: 48;
+    --lh-h2-u: 70;
+    --fs-h3-u: 32;
+    --lh-h3-u: 47;
+    --fs-text-u: 20;
+  }
+
+  @supports (height: 100svh) {
+    .overlay {
+      --u: min(100vw / 1440, 100svh / 908);
+    }
   }
 
   .overlay__frame {
@@ -116,5 +181,10 @@ html:not(.js) .overlay:target,
 
   .overlay__close {
     order: 2;
+  }
+
+  /* På desktop placeras teckningen relativt hela ramen */
+  .overlay__art-slot {
+    display: contents;
   }
 }
