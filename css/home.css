@@ -1,10 +1,245 @@
-/* Startsidan.
-   Desktop: Figmas frame (1440×1024) byggs som en ”scen” där alla mått räknas i --u.
-   --u = 1 px på en skärm som är exakt 1440×1024. Annars skalas hela scenen så att den
-   får plats både på bredden och höjden, och centreras. Då ligger musen alltid kvar på
-   klottrets båge och navigationen syns alltid utan scroll. */
+/* Startsidan
+   ==========
+   Både mobil och desktop byggs som en ”scen” med Figma-framens mått, där alla mått
+   räknas i --u (1 --u = 1 px i Figma). Då ligger musen och navigationen alltid rätt
+   i förhållande till bakgrundsklottret.
 
-@media (min-width: 1024px) {
+   Desktop (liggande skärm, minst 500 px hög): framen 1440×1024.
+     --u = min(100vw/1440, 100vh/1024): scenen fyller skärmen på bredden eller höjden,
+     centreras och behöver aldrig scrollas.
+   Mobil (stående skärm eller lägre än 500 px): framen 402×874.
+     --u = 100vw/402 på telefoner (sidan får scrolla lite på korta telefoner).
+     På större stående skärmar (surfplattor) begränsas scenen av höjden (dock minst
+     1,1 px per --u) och centreras. Klottret får då sticka ut åt sidorna, som i Figma.
+
+   VIKTIGT: desktop-villkoret finns också i <source media="…"> i en/index.html och de/index.html. */
+
+/* Gemensamt */
+
+.home picture {
+  display: contents;
+}
+
+/* Annars blir <source> ett tomt flex-element (och får gap) när <picture> är ”contents” */
+.home source {
+  display: none;
+}
+
+.home__stage {
+  position: relative;
+}
+
+.lang {
+  display: flex;
+  align-items: center;
+}
+
+.lang__option {
+  font-family: var(--font-hand);
+  white-space: nowrap;
+}
+
+a.lang__option {
+  color: var(--color-text-muted);
+}
+
+.lang__option--current {
+  color: var(--color-text-active);
+}
+
+.lang__divider {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 0;
+}
+
+.lang__divider img {
+  flex: none;
+  max-width: none;
+  transform: rotate(-90deg);
+}
+
+.hero {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.hero__text {
+  text-align: center;
+}
+
+.menu__icon {
+  display: block;
+}
+
+.menu__icon img {
+  max-width: none;
+}
+
+.menu__label {
+  width: 100%;
+  font-family: var(--font-hand);
+  text-align: center;
+  white-space: nowrap;
+}
+
+/* Klottret ligger överst som i Figma, men släpper igenom klick */
+.doodles {
+  position: absolute;
+  max-width: none;
+  pointer-events: none;
+}
+
+/* ---------- Mobil (402×874) ---------- */
+
+@media not all and (min-aspect-ratio: 1/1) and (min-height: 500px) {
+  /* Golvet 1.1px gör att alla telefoner (upp till ~440 px breda) alltid fyller bredden.
+     100vh (inte dvh) så att scenen inte ändrar storlek när adressfältet visas/döljs. */
+  .home {
+    --u: min(100vw / 402, max(100vh / 874, 1.1px));
+    display: flex;
+    justify-content: center;
+    overflow: hidden;
+  }
+
+  .home__stage {
+    width: calc(402 * var(--u));
+    min-height: calc(874 * var(--u));
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: auto auto auto 1fr;
+    column-gap: calc(10 * var(--u));
+    row-gap: calc(24 * var(--u));
+  }
+
+  /* Språkväxlare */
+
+  .lang {
+    grid-column: 2;
+    grid-row: 1;
+    justify-content: space-between;
+    padding: 0 calc(12 * var(--u));
+  }
+
+  /* Radhöjd 23 som i Figma (webbläsarens ”normal” ger 23,5 för Indie Flower 16 px) */
+  .lang__option {
+    padding: calc(16 * var(--u));
+    font-size: calc(16 * var(--u));
+    line-height: calc(23 * var(--u));
+  }
+
+  .lang__divider {
+    height: calc(24 * var(--u));
+  }
+
+  .lang__divider img {
+    width: calc(24 * var(--u));
+    height: calc(1 * var(--u));
+  }
+
+  /* Hero */
+
+  .hero {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    padding: calc(56 * var(--u));
+    gap: calc(8 * var(--u));
+  }
+
+  .hero__mouse {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1101 / 815;
+  }
+
+  .hero__text {
+    width: 100%;
+  }
+
+  .hero .title {
+    font-size: calc(36 * var(--u));
+  }
+
+  .hero .subtitle {
+    font-size: calc(16 * var(--u));
+    line-height: calc(23 * var(--u));
+    white-space: nowrap;
+  }
+
+  /* Navigation: 2×2 */
+
+  .menu {
+    grid-column: 1 / -1;
+    grid-row: 3;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: calc(24 * var(--u));
+  }
+
+  .menu__item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .menu__label {
+    font-size: calc(24 * var(--u));
+  }
+
+  /* SVG:erna är 0,25 px större än sin ruta åt alla håll (linjerna går utanför) */
+  .menu__item--about {
+    gap: calc(15 * var(--u));
+  }
+
+  .menu__item--about img {
+    width: calc(116.5 * var(--u));
+    height: calc(106.5 * var(--u));
+    margin: calc(-0.25 * var(--u));
+  }
+
+  .menu__item--book {
+    gap: calc(6 * var(--u));
+  }
+
+  .menu__item--book img {
+    width: calc(137 * var(--u));
+    height: calc(102 * var(--u));
+  }
+
+  .menu__item--prices {
+    gap: calc(7 * var(--u));
+  }
+
+  .menu__item--prices img {
+    width: calc(86.5 * var(--u));
+    height: calc(108.5 * var(--u));
+    margin: calc(-0.25 * var(--u));
+  }
+
+  .menu__item--contact {
+    gap: calc(15 * var(--u));
+  }
+
+  .menu__item--contact img {
+    width: calc(100.552 * var(--u));
+    height: calc(104.5 * var(--u));
+    margin: calc(-0.25 * var(--u)) calc(-0.3 * var(--u)) calc(-0.25 * var(--u)) calc(-0.25 * var(--u));
+  }
+
+  .doodles {
+    left: calc(-227 * var(--u));
+    top: calc(308 * var(--u));
+    width: calc(790 * var(--u));
+    height: calc(566 * var(--u));
+  }
+}
+
+/* ---------- Desktop (1440×1024) ---------- */
+
+@media (min-aspect-ratio: 1/1) and (min-height: 500px) {
   .home {
     --u: min(100vw / 1440, 100vh / 1024);
     display: grid;
@@ -13,15 +248,15 @@
     overflow: hidden;
   }
 
-  @supports (height: 100dvh) {
+  /* svh = synlig höjd när webbläsarens verktygsfält visas, så att scenen alltid får plats */
+  @supports (height: 100svh) {
     .home {
-      --u: min(100vw / 1440, 100dvh / 1024);
-      min-height: 100dvh;
+      --u: min(100vw / 1440, 100svh / 1024);
+      min-height: 100svh;
     }
   }
 
   .home__stage {
-    position: relative;
     width: calc(1440 * var(--u));
     height: calc(1024 * var(--u));
     display: grid;
@@ -39,32 +274,21 @@
     grid-row: 1;
     justify-self: end;
     align-self: start;
-    display: flex;
-    align-items: center;
     gap: calc(25 * var(--u));
   }
 
   .lang__option {
     padding: calc(16 * var(--u));
-    font-family: var(--font-hand);
     font-size: calc(24 * var(--u));
-    white-space: nowrap;
   }
 
   .lang__divider {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    width: 0;
     height: calc(46 * var(--u));
   }
 
   .lang__divider img {
-    flex: none;
     width: calc(46 * var(--u));
     height: calc(2 * var(--u));
-    max-width: none;
-    transform: rotate(-90deg);
   }
 
   /* Hero */
@@ -74,9 +298,6 @@
     grid-row: 2;
     align-self: end;
     width: calc(384 * var(--u));
-    display: flex;
-    flex-direction: column;
-    align-items: center;
     gap: calc(16 * var(--u));
   }
 
@@ -88,7 +309,6 @@
 
   .hero__text {
     width: calc(338 * var(--u));
-    text-align: center;
   }
 
   .hero .title {
@@ -99,7 +319,7 @@
     font-size: calc(24 * var(--u));
   }
 
-  /* Navigation */
+  /* Navigation: en rad */
 
   .menu {
     grid-column: 1 / -1;
@@ -118,23 +338,14 @@
     height: calc(205 * var(--u));
   }
 
-  .menu__icon {
-    display: block;
-  }
-
   /* SVG:erna är 0,5 px större än sin ruta åt alla håll (linjerna går utanför) */
   .menu__icon img {
-    max-width: none;
     margin: calc(-0.5 * var(--u));
   }
 
   .menu__label {
     flex: 1 0 0;
-    width: 100%;
-    font-family: var(--font-hand);
     font-size: calc(32 * var(--u));
-    text-align: center;
-    white-space: nowrap;
   }
 
   .menu__item--about {
@@ -181,15 +392,10 @@
     height: calc(137 * var(--u));
   }
 
-  /* Bakgrundsklotter – ligger överst som i Figma, men släpper igenom klick */
-
   .doodles {
-    position: absolute;
     left: calc(-32 * var(--u));
     top: calc(28 * var(--u));
     width: calc(1443.88 * var(--u));
     height: calc(1034.95 * var(--u));
-    max-width: none;
-    pointer-events: none;
   }
 }
