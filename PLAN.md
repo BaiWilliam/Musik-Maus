@@ -90,8 +90,15 @@ Varje steg avslutas med en kontroll i webbläsaren mot Figma (402 och 1440 px) o
   - DE-framesen har samma layout som EN. Enda skillnaden är formulärfältens bredd (350/658), som redan fanns via `:lang(de)`.
   - *Avvikelse/fix:* den tyska undertiteln på startsidan står på en rad i Figma men bröts hos oss (vår Indie Flower är lite bredare). På desktop bryts den inte längre och centreras: den är 341 px i en 338-box. Hero hamnar exakt som i Figma.
   - Rot-`index.html` skickar till `/de/` om webbläsaren föredrar tyska, annars `/en/`. En `#hash` följer med. Utan JavaScript går den till `/en/`, och sidan har länkar till båda språken.
-- [ ] **13. Finjustering:** kontroll 320–2560 px, tillgänglighet (rubriker, alt-texter, etiketter, kontrast, tangentbord), favicon, meta-taggar.
-- [ ] **14. GitHub:** publicera repot via GitHub Desktop och ev. GitHub Pages.
+- [x] **13. Finjustering:** kontroll 320–2560 px, tillgänglighet (rubriker, alt-texter, etiketter, kontrast, tangentbord), favicon, meta-taggar.
+  - *Kontroll* av startsidan och alla fyra undersidor på EN och DE vid 320×568, 375×667, 844×390, 768×1024, 1024×768, 1280×800, 1920×1080 och 2560×1440. Ingen sidledsscroll och inget som överlappar. Vid 1440×908 / 402×812 stämmer allt fortfarande med Figma.
+  - *Minsta textstorlek:* brödtext, felmeddelanden och tack/fel högst upp aldrig under 14 px. Fälten är aldrig under 16 px, eftersom iPhone annars zoomar in när man skriver. Det påverkar bara små skärmar (under ~402 px bred mobil och desktop under ~1440×908), aldrig Figma-storlekarna.
+  - *Radlängd:* på breda mobillägen (telefon liggande, surfplatta) är undersidornas innehåll högst 560 --u brett, så att raderna inte blir över 90 tecken.
+  - *Hover/fokus* (saknas i Figma): navigationsikonen lyfter och lutar lite, inaktivt språk blir svart, stängkrysset vrids ett kvarts varv. Hover bara på enheter med mus. Med tangentbordet får samma element en fokusram.
+  - *Tillgänglighet:* rubrikordning h1 → h2 → h3. Dekorativa bilder har tom alt. Ikoner som bär betydelse har alt (Phone/Email). Fälten har etiketter och felen kopplas med `aria-describedby`. Pilen framför felmeddelanden läses inte upp. Kontrast: inaktivt språk 5,6:1, övrig text svart på vitt. Tangentbord: Tab, Enter, Esc och fokus tillbaka är testat. Fliktiteln visar öppen undersida ("prices – musik maus").
+  - *Favicon:* musens huvud från hero-teckningen med tjockare linjer, `assets/favicon/` (SVG + 32 px PNG + 180 px apple-touch-icon).
+  - *Meta:* beskrivning, `theme-color`, Open Graph (titel, beskrivning, språk) och `twitter:card` på båda språken. **`og:image`, `canonical` och absoluta hreflang-adresser kräver sajtens slutliga adress: läggs till i steg 14.**
+- [ ] **14. GitHub:** publicera repot via GitHub Desktop och ev. GitHub Pages. Lägg sedan till `og:image`, `canonical` och absoluta hreflang-adresser när adressen är känd.
 
 ## Öppna frågor för senare
 
@@ -101,4 +108,3 @@ Varje steg avslutas med en kontroll i webbläsaren mot Figma (402 och 1440 px) o
 - Skicka-knappen saknas i Figma: nu "send" i meddelandefältets hörn (steg 11) – okej så?
 - Formspree-konto: byt `YOUR_FORM_ID` i formulärets action när kontot finns.
 - Hosting: GitHub Pages som portfolion, eller egen domän?
-- Hover-effekter på navigationsikonerna om Figma saknar dem.

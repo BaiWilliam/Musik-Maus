@@ -71,6 +71,18 @@ html:not(.js) .overlay:target,
 .overlay__close img {
   width: 100%;
   height: 100%;
+  transition: transform 0.2s ease;
+}
+
+/* Hover/fokus saknas i Figma: krysset vrids ett kvarts varv */
+.overlay__close:focus-visible img {
+  transform: rotate(90deg);
+}
+
+@media (hover: hover) {
+  .overlay__close:hover img {
+    transform: rotate(90deg);
+  }
 }
 
 .overlay__content {
@@ -89,8 +101,10 @@ html:not(.js) .overlay:target,
   line-height: calc(var(--lh-h3-u) * var(--u));
 }
 
+/* Brödtexten blir aldrig mindre än 14 px (påverkar bara skärmar smalare än ~350 px
+   och desktop under ~1260×880, där den skalade texten annars blir för liten att läsa) */
 .overlay__text {
-  font-size: calc(var(--fs-text-u) * var(--u));
+  font-size: max(14px, calc(var(--fs-text-u) * var(--u)));
   line-height: 1.25;
 }
 
@@ -147,9 +161,12 @@ html:not(.js) .overlay:target,
     justify-self: end;
   }
 
+  /* max-width: på breda mobillägen (telefon liggande, surfplatta) blir raderna annars
+     över 90 tecken långa. Vid 402 px påverkas inget (354 < 560). */
   .overlay__content {
     grid-column: 1 / -1;
     grid-row: 2;
+    max-width: calc(560 * var(--u));
   }
 
   /* Teckningen hänger efter innehållet på mobil, så att längre text aldrig hamnar

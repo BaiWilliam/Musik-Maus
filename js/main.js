@@ -13,6 +13,8 @@
   var current = null;
   /* true när overlayen öppnades med en länk på sidan: då går ”stäng” tillbaka i historiken */
   var openedFromPage = false;
+  /* Fliktiteln visar undersidan medan den är öppen, t.ex. "prices – musik maus" */
+  var baseTitle = document.title;
 
   Array.prototype.forEach.call(document.querySelectorAll(".overlay"), function (el) {
     overlays[el.id] = el;
@@ -32,6 +34,8 @@
 
     current = el;
     el.classList.add("is-open");
+    var heading = el.querySelector(".overlay__title");
+    if (heading) document.title = heading.textContent.trim() + " – musik maus";
     el.scrollTop = 0;
     root.classList.add("overlay-open");
     setBackgroundInert(true);
@@ -44,6 +48,7 @@
 
     current.classList.remove("is-open");
     current = null;
+    document.title = baseTitle;
     root.classList.remove("overlay-open");
     setBackgroundInert(false);
 

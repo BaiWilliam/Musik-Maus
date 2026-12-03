@@ -10,8 +10,9 @@
   background: transparent;
   color: var(--color-text);
   font-family: var(--font-hand);
-  font-size: calc(16 * var(--u));
-  line-height: calc(23 * var(--u));
+  /* Minst 16 px: mindre text i fält får iPhone att zooma in sidan när man skriver */
+  font-size: max(16px, calc(16 * var(--u)));
+  line-height: max(23px, calc(23 * var(--u)));
   padding: calc(5 * var(--u)) calc(64 * var(--u)) calc(5 * var(--u)) calc(10 * var(--u));
   appearance: none;
 }
@@ -25,7 +26,7 @@
 .field--email {
   width: calc(var(--email-w) * var(--u));
   max-width: 100%;
-  height: calc(35 * var(--u));
+  height: calc(10 * var(--u) + 2px + max(23px, calc(23 * var(--u))));  /* 35 vid 1 --u */
   padding-right: calc(10 * var(--u));
 }
 
@@ -84,18 +85,19 @@
   margin-top: calc(-10 * var(--u));
   font-family: var(--font-text);
   font-weight: 300;
-  font-size: calc(16 * var(--u));
-  line-height: calc(20 * var(--u));
+  font-size: max(14px, calc(16 * var(--u)));
+  line-height: 1.25;
 }
 
 .field-error::before {
-  content: "↑ ";
+  content: "↑\00a0";
+  content: "↑\00a0" / "";  /* pilen läses inte upp av skärmläsare */
 }
 
 .book-form__status {
   font-family: var(--font-text);
   font-weight: 300;
-  font-size: calc(var(--fs-text-u) * var(--u));
+  font-size: max(14px, calc(var(--fs-text-u) * var(--u)));
   line-height: 1.25;
 }
 
