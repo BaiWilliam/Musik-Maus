@@ -79,7 +79,12 @@ Varje steg avslutas med en kontroll i webbläsaren mot Figma (402 och 1440 px) o
 - [x] **8. Prices:** desktop + mobil. Pristabellen är en riktig `<table>` som visas som CSS-grid (med `role`-attribut så att skärmläsare fortfarande läser den som tabell). Texten "30min" utan mellanslag är kvar som i Figma.
 - [x] **9. Book a session:** text, e-postfält, textarea, metronom-teckningen – desktop + mobil. Fälten har dolda etiketter för skärmläsare (`visually-hidden`), platshållartexterna som i Figma. Fältstilarna ligger i `css/forms.css`. På desktop är fälten lika breda som platshållaren i Figma (EN 319/594, DE 350/658 via `:lang(de)`), på mobil är meddelandefältet 100 % brett. Ingen skicka-knapp än (steg 11).
 - [x] **10. Contact:** telefon (`tel:`) och e-post (`mailto:`) med ikoner – desktop + mobil. Varje rad är en hel länk (ikon + text). Ikonerna har alt-texten "Phone"/"Email" så att skärmläsare säger vad det är. Understrykning vid hover (saknas i Figma). Mikrofonteckningen har en egen mobilfil som väljs med `<picture>`.
-- [ ] **11. Formulär:** skicka-knapp (saknas i Figma), Formspree-koppling (platshållare tills du har ett konto), validering, tack- och felmeddelande.
+- [x] **11. Formulär:** skicka-knapp (saknas i Figma), Formspree-koppling (platshållare tills du har ett konto), validering, tack- och felmeddelande.
+  - *Skicka-knappen* ("send") ligger i meddelandefältets tomma nedre högra hörn, i fältens stil (ram, hörnradie 14, Indie Flower). Den blir svart vid hover/fokus. Då ändras inget i Figmas layout.
+  - *Formspree:* `action="https://formspree.io/f/YOUR_FORM_ID"` i `en/index.html` (och `de/index.html`). **Byt `YOUR_FORM_ID`** mot id:t från formspree.io. Tills dess visas felmeddelandet när man skickar. Med JavaScript skickas formuläret med `fetch` utan omladdning. Utan JavaScript skickas det vanligt och Formspree visar sin tack-sida. Ämnesrad via `_subject` och en dold spamfälla (`_gotcha`).
+  - *Validering:* egna meddelanden under fälten (tomt fält, ogiltig e-post) med `aria-invalid` och `aria-describedby`. Fokus flyttas till första felet, och felet försvinner när man rättar. Texterna står i formulärets `data-msg-*`, så att varje språk har sina egna.
+  - *Tack:* fälten döljs och ett tack visas i H3-stil. *Fel:* ett meddelande med e-postadressen som alternativ.
+  - *Avvikelse:* meddelandefältets högerpadding på desktop är 40 i stället för 64, eftersom vår Indie Flower är lite bredare och platshållaren annars bröts på två rader (den står på en rad i Figma).
 - [ ] **12. Tyska versionen:** `/de/` med texterna från DE-framesen, `lang="de"`, språkväxlaren länkar rätt, rot-`index.html`.
 - [ ] **13. Finjustering:** kontroll 320–2560 px, tillgänglighet (rubriker, alt-texter, etiketter, kontrast, tangentbord), favicon, meta-taggar.
 - [ ] **14. GitHub:** publicera repot via GitHub Desktop och ev. GitHub Pages.
@@ -89,7 +94,7 @@ Varje steg avslutas med en kontroll i webbläsaren mot Figma (402 och 1440 px) o
 - Riktiga texter: About me och ingressen på Book a session är lorem ipsum på båda språken.
 - Telefonnumret +45 är ett danskt nummer – stämmer det?
 - Prislistan: "30min" saknar mellanslag (de andra är "45 min", "60 min") – stavfel i Figma?
-- Skicka-knappen saknas i Figma: hur ska den se ut?
-- Formspree-konto och vilken e-post svaren ska gå till.
+- Skicka-knappen saknas i Figma: nu "send" i meddelandefältets hörn (steg 11) – okej så?
+- Formspree-konto: byt `YOUR_FORM_ID` i formulärets action när kontot finns.
 - Hosting: GitHub Pages som portfolion, eller egen domän?
 - Hover-effekter på navigationsikonerna om Figma saknar dem.

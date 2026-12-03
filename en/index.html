@@ -132,13 +132,32 @@
           <h2 class="overlay__title" id="book-title">book a session</h2>
           <p class="overlay__text">Lorem ipsum dolor sit amet consectetur. Molestie id tortor pretium sed cursus feugiat eu. Sed sem consequat duis nullam leo.</p>
         </div>
-        <form class="book-form" aria-labelledby="book-form-title">
+        <!-- Formspree: byt YOUR_FORM_ID mot formulärets id från formspree.io (samma id på /de/) -->
+        <form class="book-form" action="https://formspree.io/f/YOUR_FORM_ID" method="POST" aria-labelledby="book-form-title"
+              data-msg-email-missing="Please enter your email address."
+              data-msg-email-invalid="Please enter a valid email address, e.g. name@example.com."
+              data-msg-message-missing="Please tell me a little about what you want to learn."
+              data-msg-sending="sending…">
           <h3 class="overlay__subtitle" id="book-form-title">email me</h3>
           <div class="book-form__fields">
+            <input type="hidden" name="_subject" value="New request from musikmaus (EN)">
+            <!-- Fälla för spam-robotar: dold för människor, Formspree kastar meddelanden där den är ifylld -->
+            <input class="book-form__trap" type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true">
             <label class="visually-hidden" for="book-email">Your email address</label>
             <input class="field field--email" id="book-email" name="email" type="email" autocomplete="email" placeholder="enter your email" required>
-            <label class="visually-hidden" for="book-message">Your message</label>
-            <textarea class="field field--message" id="book-message" name="message" placeholder="Describe what you want to learn, your current level and when you are available." required></textarea>
+            <p class="field-error" id="book-email-error" hidden></p>
+            <div class="book-form__message">
+              <label class="visually-hidden" for="book-message">Your message</label>
+              <textarea class="field field--message" id="book-message" name="message" placeholder="Describe what you want to learn, your current level and when you are available." required></textarea>
+              <button class="form-button" type="submit">send</button>
+            </div>
+            <p class="field-error" id="book-message-error" hidden></p>
+          </div>
+          <div class="book-form__status book-form__status--success" tabindex="-1" hidden>
+            <p>Thank you! Your message has been sent. I will get back to you soon.</p>
+          </div>
+          <div class="book-form__status book-form__status--error" tabindex="-1" hidden>
+            <p>Sorry, something went wrong and your message was not sent. Please try again, or email me at <a href="mailto:musikmaus@gmail.com">musikmaus@gmail.com</a>.</p>
           </div>
         </form>
       </div>

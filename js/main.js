@@ -102,3 +102,102 @@
   window.addEventListener("hashchange", sync);
   sync();
 })();
+
+/* Formuläret på Book a session
+   - Skickas till Formspree med fetch, så att sidan inte laddas om. Utan JavaScript
+     skickas det som vanligt och Formspree visar sin egen tack-sida.
+   - Egen validering med tydliga meddelanden under fälten (texterna står i formulärets
+     data-msg-*-attribut, så att varje språksida har sina egna).
+   - Lyckas det döljs fälten och ett tack visas; annars visas ett felmeddelande med e-postadressen. */
+
+(function () {
+  "use strict";
+
+  Array.prototype.forEach.call(document.querySelectorAll(".book-form"), setup);
+
+  function setup(form) {
+    var email = form.elements.email;
+    var message = form.elements.message;
+    var button = form.querySelector(".form-button");
+    var buttonText = button.textContent;
+    var fields = form.querySelector(".book-form__fields");
+    var success = form.querySelector(".book-form__status--success");
+    var failure = form.querySelector(".book-form__status--error");
+
+    form.noValidate = true;
+
+    function problem(input) {
+      if (!input.value.trim()) {
+        return input === email ? form.dataset.msgEmailMissing : form.dataset.msgMessageMissing;
+      }
+      if (input.validity.typeMismatch) return form.dataset.msgEmailInvalid;
+      return "";
+    }
+
+    function check(input) {
+      var text = problem(input);
+      var error = document.getElementById(input.id + "-error");
+      error.textContent = text;
+      error.hidden = !text;
+      if (text) {
+        input.setAttribute("aria-invalid", "true");
+        input.setAttribute("aria-describedby", error.id);
+      } else {
+        input.removeAttribute("aria-invalid");
+        input.removeAttribute("aria-describedby");
+      }
+      return !text;
+    }
+
+    /* Ett fält som har fått ett fel kontrolleras igen medan man skriver */
+    [email, message].forEach(function (input) {
+      input.addEventListener("input", function () {
+        if (input.hasAttribute("aria-invalid")) check(input);
+      });
+    });
+
+    function showFailure() {
+      failure.hidden = false;
+      failure.focus();
+    }
+
+    form.addEventListener("submit", function (event) {
+      event.preventDefault();
+      failure.hidden = true;
+
+      var emailOk = check(email);
+      var messageOk = check(message);
+      if (!emailOk || !messageOk) {
+        (emailOk ? message : email).focus();
+        return;
+      }
+
+      if (form.action.indexOf("YOUR_FORM_ID") !== -1) {
+        console.warn("Formspree är inte inställt: byt YOUR_FORM_ID i formulärets action.");
+        showFailure();
+        return;
+      }
+
+      button.disabled = true;
+      button.textContent = form.dataset.msgSending;
+
+      fetch(form.action, {
+        method: "POST",
+        body: new FormData(form),
+        headers: { Accept: "application/json" }
+      })
+        .then(function (response) {
+          if (!response.ok) throw new Error("HTTP " + response.status);
+          form.reset();
+          fields.hidden = true;
+          success.hidden = false;
+          success.focus();
+        })
+        .catch(showFailure)
+        .then(function () {
+          button.disabled = false;
+          button.textContent = buttonText;
+        });
+    });
+  }
+})();

@@ -223,7 +223,7 @@
     gap: calc(36 * var(--u));
   }
 
-  .overlay--book .field--message {
+  .overlay--book .book-form__message {
     width: 100%;
   }
 
@@ -253,6 +253,12 @@
 
   .book__header {
     width: calc(489 * var(--u));
+  }
+
+  /* Platshållaren står på en rad i Figma. Vår Indie Flower är lite bredare (532 mot 518 px),
+     så högerpaddingen är 40 i stället för 64 för att den ska få plats. */
+  .overlay--book .field--message {
+    padding-right: calc(40 * var(--u));
   }
 
   .overlay--book .overlay__art {

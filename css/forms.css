@@ -1,6 +1,7 @@
-/* Formulärfält (Book a session). Mått i --u (se overlay.css).
+/* Formulär (Book a session). Mått i --u (se overlay.css).
    Figma: 1 px svart ram, hörnradie 14, ingen fyllning, Indie Flower 16 px (radhöjd 23),
-   svart platshållartext, padding 5 / 10 till texten. */
+   svart platshållartext, padding 5 / 10 till texten.
+   Skicka-knappen, felmeddelanden och tack-meddelandet finns inte i Figma: de följer fältens stil. */
 
 .field {
   display: block;
@@ -28,10 +29,102 @@
   padding-right: calc(10 * var(--u));
 }
 
-/* Meddelande: platshållaren överst, tomt utrymme under (Figma: padding-bottom 120) */
-.field--message {
+/* Meddelande: platshållaren överst, tomt utrymme under (Figma: padding-bottom 120).
+   Skicka-knappen ligger i det tomma utrymmet nere till höger, så att layouten är som i Figma.
+   Padding nedtill håller skriven text fri från knappen när fältet scrollar. */
+.book-form__message {
+  position: relative;
   width: calc(var(--message-w) * var(--u));
   max-width: 100%;
+}
+
+.field--message {
+  width: 100%;
   height: calc(var(--message-h) * var(--u));
+  padding-bottom: calc(48 * var(--u));
   resize: none;
+}
+
+/* ---------- Skicka-knapp ---------- */
+
+.form-button {
+  position: absolute;
+  right: calc(10 * var(--u));
+  bottom: calc(10 * var(--u));
+  height: calc(31 * var(--u));
+  padding: 0 calc(18 * var(--u));
+  border: 1px solid var(--color-line);
+  border-radius: calc(14 * var(--u));
+  background: var(--color-bg);
+  color: var(--color-text);
+  font-family: var(--font-hand);
+  font-size: calc(16 * var(--u));
+  line-height: calc(23 * var(--u));
+  transition: background-color 0.15s, color 0.15s;
+}
+
+.form-button:hover,
+.form-button:focus-visible {
+  background: var(--color-text);
+  color: var(--color-bg);
+}
+
+.form-button:focus-visible {
+  border-radius: calc(14 * var(--u));
+}
+
+.form-button:disabled {
+  cursor: progress;
+  opacity: 0.6;
+}
+
+/* ---------- Meddelanden ---------- */
+
+.field-error {
+  margin-top: calc(-10 * var(--u));
+  font-family: var(--font-text);
+  font-weight: 300;
+  font-size: calc(16 * var(--u));
+  line-height: calc(20 * var(--u));
+}
+
+.field-error::before {
+  content: "↑ ";
+}
+
+.book-form__status {
+  font-family: var(--font-text);
+  font-weight: 300;
+  font-size: calc(var(--fs-text-u) * var(--u));
+  line-height: 1.25;
+}
+
+.book-form__status:focus {
+  outline: none;
+}
+
+.book-form__status a {
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+  text-decoration-thickness: 1px;
+}
+
+.book-form__status--success {
+  font-family: var(--font-hand);
+  font-size: calc(var(--fs-h3-u) * var(--u));
+  line-height: calc(var(--lh-h3-u) * var(--u));
+}
+
+/* Fälla för spam-robotar */
+.book-form__trap {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+}
+
+/* hidden ska vinna över display: flex på fältgruppen */
+.book-form [hidden] {
+  display: none;
 }
