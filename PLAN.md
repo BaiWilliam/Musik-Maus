@@ -76,7 +76,7 @@ Varje steg avslutas med en kontroll i webbläsaren mot Figma (402 och 1440 px) o
 - [x] **5. Intro-animation:** klottret glider upp/ner, innehållet tonas in (1,7 s), `prefers-reduced-motion`.
 - [x] **6. Overlay-system:** öppna/stänga, X, Esc, hash-adresser, bakåtknapp, fokushantering, scroll-lås.
 - [x] **7. About me:** desktop + mobil.
-- [ ] **8. Prices:** desktop + mobil.
+- [x] **8. Prices:** desktop + mobil. Pristabellen är en riktig `<table>` som visas som CSS-grid (med `role`-attribut så att skärmläsare fortfarande läser den som tabell). Texten "30min" utan mellanslag är kvar som i Figma.
 - [ ] **9. Book a session:** text, e-postfält, textarea, metronom-teckningen – desktop + mobil.
 - [ ] **10. Contact:** telefon (`tel:`) och e-post (`mailto:`) med ikoner – desktop + mobil.
 - [ ] **11. Formulär:** skicka-knapp (saknas i Figma), Formspree-koppling (platshållare tills du har ett konto), validering, tack- och felmeddelande.
@@ -88,6 +88,7 @@ Varje steg avslutas med en kontroll i webbläsaren mot Figma (402 och 1440 px) o
 
 - Riktiga texter: About me och ingressen på Book a session är lorem ipsum på båda språken.
 - Telefonnumret +45 är ett danskt nummer – stämmer det?
+- Prislistan: "30min" saknar mellanslag (de andra är "45 min", "60 min") – stavfel i Figma?
 - Skicka-knappen saknas i Figma: hur ska den se ut?
 - Formspree-konto och vilken e-post svaren ska gå till.
 - Hosting: GitHub Pages som portfolion, eller egen domän?

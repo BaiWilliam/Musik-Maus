@@ -56,3 +56,119 @@
     height: calc(1200.398 * var(--u));
   }
 }
+
+/* ===================== Prices ===================== */
+
+.overlay--prices .overlay__content {
+  display: flex;
+  flex-direction: column;
+}
+
+.price-list {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.overlay--prices .overlay__subtitle {
+  white-space: nowrap;
+}
+
+/* Pristabellen: två kolumner (fit-content), 120 px mellan, 48 px in från kanten.
+   Rubrikraden spänner över båda kolumnerna med en linje under. */
+.price-table {
+  display: grid;
+  grid-template-columns: auto auto;
+  column-gap: calc(120 * var(--u));
+  row-gap: calc(24 * var(--u));
+  padding: 0 calc(48 * var(--u));
+  border-collapse: separate;
+  border-spacing: 0;
+}
+
+.price-table thead,
+.price-table tbody,
+.price-table tbody tr {
+  display: contents;
+}
+
+.price-table thead tr {
+  grid-column: 1 / -1;
+  display: flex;
+  justify-content: space-between;
+  padding: calc(8 * var(--u)) 0;
+  border-bottom: var(--table-line) solid var(--color-line);
+  white-space: nowrap;
+}
+
+.price-table th,
+.price-table td {
+  padding: 0;
+  font-weight: inherit;
+  text-align: left;
+  white-space: nowrap;
+}
+
+/* Teckning: ost på en gaffel – spegelvänd och roterad −164,16° */
+.overlay--prices .overlay__art img {
+  transform: rotate(-164.16deg) scaleY(-1);
+}
+
+@media not all and (min-aspect-ratio: 1/1) and (min-height: 500px) {
+  .overlay--prices {
+    --table-line: 0.5px;
+  }
+
+  .overlay--prices .overlay__content {
+    gap: calc(36 * var(--u));
+  }
+
+  .price-list {
+    gap: calc(24 * var(--u));
+  }
+
+  /* Mobil: teckningen börjar 16 px under innehållet (som slutar på 398,5) och når ramens nederkant */
+  .overlay--prices .overlay__art-slot {
+    min-height: calc(373.5 * var(--u));
+  }
+
+  /* Figma: box left −246,5 / top 372,5 i framen = −270,5 / −42 från platsen (24, 414,5) */
+  .overlay--prices .overlay__art {
+    left: calc(-270.5 * var(--u));
+    top: calc(-42 * var(--u));
+    width: calc(972.573 * var(--u));
+    height: calc(709.701 * var(--u));
+  }
+
+  .overlay--prices .overlay__art img {
+    width: calc(871.839 * var(--u));
+    height: calc(490.409 * var(--u));
+  }
+}
+
+@media (min-aspect-ratio: 1/1) and (min-height: 500px) {
+  .overlay--prices {
+    --table-line: 1px;
+  }
+
+  .overlay--prices .overlay__content {
+    width: calc(490 * var(--u));
+    gap: calc(64 * var(--u));
+  }
+
+  .price-list {
+    gap: calc(18 * var(--u));
+  }
+
+  .overlay--prices .overlay__art {
+    left: calc(-332 * var(--u));
+    top: calc(-293 * var(--u));
+    width: calc(2723.595 * var(--u));
+    height: calc(1987.449 * var(--u));
+  }
+
+  .overlay--prices .overlay__art img {
+    width: calc(2441.5 * var(--u));
+    height: calc(1373.344 * var(--u));
+  }
+}

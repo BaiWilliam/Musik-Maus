@@ -139,6 +139,28 @@
       </a>
       <div class="overlay__content">
         <h2 class="overlay__title" id="prices-title">prices</h2>
+        <div class="price-list">
+          <h3 class="overlay__subtitle" id="prices-piano">piano and singing</h3>
+          <!-- Tabellen visas som CSS-grid; role-attributen behåller tabellsemantiken för skärmläsare -->
+          <table class="price-table overlay__text" role="table" aria-labelledby="prices-piano">
+            <thead role="rowgroup">
+              <tr role="row">
+                <th role="columnheader" scope="col">Length</th>
+                <th role="columnheader" scope="col">Price</th>
+              </tr>
+            </thead>
+            <tbody role="rowgroup">
+              <tr role="row"><td role="cell">30min</td><td role="cell">25€</td></tr>
+              <tr role="row"><td role="cell">45 min</td><td role="cell">45€</td></tr>
+              <tr role="row"><td role="cell">60 min</td><td role="cell">55€</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <div class="overlay__art-slot" aria-hidden="true">
+        <div class="overlay__art">
+          <img src="../assets/img/pages/prices.png" alt="" width="1920" height="1080" loading="lazy" decoding="async">
+        </div>
       </div>
     </div>
   </section>
