@@ -109,6 +109,15 @@ html:not(.js) .overlay:target,
   max-width: none;
 }
 
+/* Teckningar med egen mobilfil ligger i <picture>: bara <img> ska vara en box */
+.overlay__art picture {
+  display: contents;
+}
+
+.overlay__art source {
+  display: none;
+}
+
 /* ---------- Mobil (402×812) ---------- */
 
 @media not all and (min-aspect-ratio: 1/1) and (min-height: 500px) {

@@ -267,3 +267,93 @@
     height: calc(1424 * var(--u));
   }
 }
+
+/* ===================== Contact ===================== */
+
+.overlay--contact .overlay__content,
+.contact-list {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: calc(36 * var(--u));
+}
+
+/* Ikon + text, 36 px mellan. Telefonraden centreras, e-postraden linjeras i botten (som i Figma). */
+.contact-link {
+  display: flex;
+  gap: calc(36 * var(--u));
+  white-space: nowrap;
+}
+
+.contact-link--phone {
+  align-items: center;
+}
+
+.contact-link--email {
+  align-items: flex-end;
+}
+
+.contact-link:hover span {
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+  text-decoration-thickness: 1px;
+}
+
+.contact-link__icon {
+  flex: none;
+}
+
+/* Telefonikonen är 19,9×19,9 i Figma; SVG:en har 1 px luft runt om */
+.contact-link--phone .contact-link__icon {
+  width: calc(21.889 * var(--u));
+  height: calc(21.928 * var(--u));
+  margin: calc(-1 * var(--u));
+}
+
+.contact-link--email .contact-link__icon {
+  width: calc(24 * var(--u));
+  height: calc(24 * var(--u));
+}
+
+/* Teckning: mikrofon, spegelvänd och roterad 154,94° */
+.overlay--contact .overlay__art img {
+  transform: rotate(154.94deg) scaleY(-1);
+}
+
+@media not all and (min-aspect-ratio: 1/1) and (min-height: 500px) {
+  /* Mobil: teckningen börjar 16 px under innehållet (som slutar på 251) och når ramens nederkant */
+  .overlay--contact .overlay__art-slot {
+    min-height: calc(521 * var(--u));
+  }
+
+  /* Figma: box left −179,5 / top 421,5 i framen = −203,5 / 154,5 från platsen (24, 267) */
+  .overlay--contact .overlay__art {
+    left: calc(-203.5 * var(--u));
+    top: calc(154.5 * var(--u));
+    width: calc(742.37 * var(--u));
+    height: calc(571.163 * var(--u));
+  }
+
+  .overlay--contact .overlay__art img {
+    width: calc(671.527 * var(--u));
+    height: calc(316.496 * var(--u));
+  }
+}
+
+@media (min-aspect-ratio: 1/1) and (min-height: 500px) {
+  .overlay--contact .overlay__content {
+    width: calc(489 * var(--u));
+  }
+
+  .overlay--contact .overlay__art {
+    left: calc(-17 * var(--u));
+    top: calc(75 * var(--u));
+    width: calc(1799.121 * var(--u));
+    height: calc(1384.203 * var(--u));
+  }
+
+  .overlay--contact .overlay__art img {
+    width: calc(1627.433 * var(--u));
+    height: calc(767.023 * var(--u));
+  }
+}
