@@ -262,8 +262,9 @@
     padding-right: calc(40 * var(--u));
   }
 
+  /* Avvikelse: 60 px längre till höger än i Figma (767) */
   .overlay--book .overlay__art {
-    left: calc(767 * var(--u));
+    left: calc(827 * var(--u));
     top: calc(150 * var(--u));
     width: calc(706 * var(--u));
     height: calc(844 * var(--u));
