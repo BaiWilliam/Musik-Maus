@@ -141,11 +141,15 @@ a.lang__option:focus-visible {
 
   /* Språkväxlare */
 
+  /* Går alltid ut till skärmens högra kant: på breda stående skärmar (surfplattor) är
+     scenen smalare än skärmen och centrerad, så växlaren flyttas ut lika mycket som
+     marginalen. På telefoner är marginalen 0. */
   .lang {
     grid-column: 2;
     grid-row: 1;
     justify-content: space-between;
     padding: 0 calc(12 * var(--u));
+    transform: translateX(calc((100vw - 402 * var(--u)) / 2));
   }
 
   /* Radhöjd 23 som i Figma (webbläsarens ”normal” ger 23,5 för Indie Flower 16 px) */
@@ -294,12 +298,21 @@ a.lang__option:focus-visible {
 
   /* Språkväxlare */
 
+  /* Förankrad i skärmens högra kant (inte scenens), så att den alltid sitter ute i hörnet
+     även på breda skärmar. Samma avstånd som i Figma: 64 från höger, 36 från scenens topp.
+     position: fixed eftersom scenen klipper allt utanför sig (overflow: hidden); startsidan
+     scrollar aldrig på desktop. Vid 1440×1024 hamnar den exakt som i Figma. */
   .lang {
-    grid-column: 6;
-    grid-row: 1;
-    justify-self: end;
-    align-self: start;
+    position: fixed;
+    top: calc((100vh - 1024 * var(--u)) / 2 + 36 * var(--u));
+    right: calc(64 * var(--u));
     gap: calc(25 * var(--u));
+  }
+
+  @supports (height: 100svh) {
+    .lang {
+      top: calc((100svh - 1024 * var(--u)) / 2 + 36 * var(--u));
+    }
   }
 
   .lang__option {
