@@ -24,6 +24,10 @@
   overflow-y: auto;
   overscroll-behavior: contain;
   background: var(--color-bg);
+  /* Mjukare rörelse: undersidan blir ett eget lager som flyttas av grafikkortet, och
+     ändringar i den påverkar inte resten av sidan (bara medan den visas) */
+  will-change: transform;
+  contain: strict;
 }
 
 /* Undersidan glider upp från botten när den öppnas och ned igen när den stängs
@@ -40,6 +44,12 @@ html:not(.js) .overlay:target,
   display: block;
   pointer-events: none;
   animation: overlay-down 0.5s cubic-bezier(0.64, 0, 0.78, 0) both;
+}
+
+/* Första bildrutan efter öppning: rörelsen står still utanför skärmen medan webbläsaren
+   lägger ut och ritar undersidan (se open() i js/main.js) */
+.js .overlay.is-preparing {
+  animation-play-state: paused;
 }
 
 @keyframes overlay-up {

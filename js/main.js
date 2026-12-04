@@ -16,9 +16,25 @@
   /* Fliktiteln visar undersidan medan den är öppen, t.ex. "prices – musik maus" */
   var baseTitle = document.title;
 
+  /* true när senaste inmatningen var en tryckning/ett klick, false efter en tangent.
+     Används för att inte visa fokusramen på menylänken efter en tryckning (se hide). */
+  var usingPointer = false;
+
   Array.prototype.forEach.call(document.querySelectorAll(".overlay"), function (el) {
     overlays[el.id] = el;
   });
+
+  document.addEventListener("pointerdown", function () { usingPointer = true; }, true);
+  document.addEventListener("keydown", function () { usingPointer = false; }, true);
+
+  /* Teckningarna avkodas i förväg, så att de inte ritas upp mitt i öppningsrörelsen */
+  function predecode() {
+    Array.prototype.forEach.call(document.querySelectorAll(".overlay__art img"), function (img) {
+      if (img.decode) img.decode().catch(function () {});
+    });
+  }
+  if (document.readyState === "complete") predecode();
+  else window.addEventListener("load", predecode);
 
   function setBackgroundInert(on) {
     if (!home) return;
@@ -58,7 +74,15 @@
 
     current = el;
     stopClosing(el);
-    el.classList.add("is-open");
+    /* Två steg: först visas undersidan utanför skärmen med rörelsen pausad (.is-preparing),
+       så att webbläsaren hinner lägga ut och rita den. Rörelsen startar nästa bildruta.
+       Annars görs allt det arbetet i rörelsens första bildrutor, vilket ser hackigt ut. */
+    el.classList.add("is-open", "is-preparing");
+    requestAnimationFrame(function () {
+      requestAnimationFrame(function () {
+        el.classList.remove("is-preparing");
+      });
+    });
     var heading = el.querySelector(".overlay__title");
     if (heading) document.title = heading.textContent.trim() + " – musik maus";
     el.scrollTop = 0;
@@ -72,7 +96,7 @@
     var el = current;
     var id = el.id;
 
-    el.classList.remove("is-open");
+    el.classList.remove("is-open", "is-preparing");
     if (!instant) startClosing(el);
     current = null;
     document.title = baseTitle;
@@ -81,7 +105,17 @@
 
     if (restoreFocus !== false && home) {
       var link = home.querySelector('a[href="#' + id + '"]');
-      if (link) link.focus({ preventScroll: true });
+      if (link) {
+        /* Efter en tryckning/ett klick får länken fokus utan synlig ram (.no-focus-ring,
+           se base.css) tills fokus flyttas därifrån. Med tangentbordet syns ramen som vanligt. */
+        if (usingPointer) {
+          link.classList.add("no-focus-ring");
+          link.addEventListener("blur", function () {
+            link.classList.remove("no-focus-ring");
+          }, { once: true });
+        }
+        link.focus({ preventScroll: true, focusVisible: !usingPointer });
+      }
     }
   }
 

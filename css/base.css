@@ -116,6 +116,17 @@ h4 {
   border-radius: 4px;
 }
 
+/* Menylänken som får tillbaka fokus när en undersida stängs med en tryckning/ett klick
+   (sätts av js/main.js, tas bort när fokus flyttas) */
+.no-focus-ring:focus-visible {
+  outline: none;
+}
+
+/* Ingen grå ruta när man trycker på en länk på mobil (iOS/Android) */
+a {
+  -webkit-tap-highlight-color: transparent;
+}
+
 /* Hjälpklasser */
 
 .visually-hidden {

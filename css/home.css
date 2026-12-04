@@ -77,7 +77,7 @@ a.lang__option {
 
 /* Hover/fokus saknas i Figma: ikonen lyfter och lutar lite, inaktivt språk blir svart.
    Hover bara på enheter med mus, så att läget inte fastnar efter en tryckning på mobil. */
-.menu__item:focus-visible .menu__icon {
+.menu__item:focus-visible:not(.no-focus-ring) .menu__icon {
   transform: translateY(calc(-6 * var(--u))) rotate(-3deg);
 }
 
