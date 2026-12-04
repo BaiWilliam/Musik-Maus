@@ -147,3 +147,135 @@
 .intro-seen .home .menu {
   animation: none;
 }
+
+/* ---------- Noterna vid musen (Figma-ramen "Animation") ----------
+   Loopar hela tiden, 1,566 s. Varje not har tre lager så att varje rörelse kan ha sin
+   egen kurva, precis som i Figma: .hero__note = upp (Y), .hero__note-x = sidled (X),
+   img = tona in/ut. Sidled och toning är Figmas uträknade punkter (linjärt mellan dem).
+   Måtten är px i teckningen (--k, se home.css).
+   Not 1 stiger snett åt vänster under första 64 %. Not 2 startar vid 36 % och
+   glider åt höger. */
+
+.hero__note--1 {
+  animation: note-1-y 1.566s linear infinite;
+}
+
+.hero__note--1 .hero__note-x {
+  animation: note-1-x 1.566s linear infinite;
+}
+
+.hero__note--1 img {
+  animation: note-1-fade 1.566s linear infinite;
+}
+
+.hero__note--2 {
+  animation: note-2-y 1.566s linear infinite;
+}
+
+.hero__note--2 .hero__note-x {
+  animation: note-2-x 1.566s linear infinite;
+}
+
+.hero__note--2 img {
+  animation: note-2-fade 1.566s linear infinite;
+}
+
+@keyframes note-1-y {
+  0% {
+    transform: translateY(calc(80 * var(--k)));
+    animation-timing-function: cubic-bezier(0.15, 0.55, 0.7, 1);
+  }
+  63.856%,
+  100% {
+    transform: translateY(0);
+  }
+}
+
+@keyframes note-1-x {
+  0% { transform: translateX(calc(40 * var(--k))); }
+  6.386% { transform: translateX(calc(36.13 * var(--k))); }
+  12.771% { transform: translateX(calc(21.468 * var(--k))); }
+  19.157% { transform: translateX(calc(-1.468 * var(--k))); }
+  25.543% { transform: translateX(calc(-16.13 * var(--k))); }
+  31.928% { transform: translateX(calc(-20 * var(--k))); }
+  38.314% { transform: translateX(calc(-18.71 * var(--k))); }
+  44.699% { transform: translateX(calc(-13.823 * var(--k))); }
+  51.085% { transform: translateX(calc(-6.177 * var(--k))); }
+  57.471% { transform: translateX(calc(-1.29 * var(--k))); }
+  63.856%, 100% { transform: translateX(0); }
+}
+
+@keyframes note-1-fade {
+  0% { opacity: 0; }
+  6.386% { opacity: 0.308; }
+  12.771% { opacity: 0.571; }
+  19.157% { opacity: 0.785; }
+  25.543% { opacity: 0.938; }
+  31.928% { opacity: 1; }
+  38.314% { opacity: 0.692; }
+  44.699% { opacity: 0.429; }
+  51.085% { opacity: 0.215; }
+  57.471% { opacity: 0.062; }
+  63.856%, 100% { opacity: 0; }
+}
+
+@keyframes note-2-y {
+  0% {
+    transform: translateY(calc(80 * var(--k)));
+  }
+  36.144% {
+    transform: translateY(calc(80 * var(--k)));
+    animation-timing-function: cubic-bezier(0.15, 0.55, 0.7, 1);
+  }
+  100% {
+    transform: translateY(0);
+  }
+}
+
+@keyframes note-2-x {
+  0%, 36.144% { transform: translateX(0); }
+  38.314% { transform: translateX(calc(0.393 * var(--k))); }
+  44.699% { transform: translateX(calc(7.429 * var(--k))); }
+  51.085% { transform: translateX(calc(26.175 * var(--k))); }
+  57.471% { transform: translateX(calc(47.89 * var(--k))); }
+  63.856% { transform: translateX(calc(58.423 * var(--k))); }
+  68.072% { transform: translateX(calc(60 * var(--k))); }
+  70.242% { transform: translateX(calc(59.869 * var(--k))); }
+  76.628% { transform: translateX(calc(57.524 * var(--k))); }
+  83.013% { transform: translateX(calc(51.275 * var(--k))); }
+  89.399% { transform: translateX(calc(44.037 * var(--k))); }
+  95.785% { transform: translateX(calc(40.526 * var(--k))); }
+  100% { transform: translateX(calc(40 * var(--k))); }
+}
+
+@keyframes note-2-fade {
+  0%, 36.144% { opacity: 0; }
+  38.314% { opacity: 0.112; }
+  44.699% { opacity: 0.403; }
+  51.085% { opacity: 0.65; }
+  57.471% { opacity: 0.845; }
+  63.856% { opacity: 0.974; }
+  68.062% { opacity: 1; }
+  70.242% { opacity: 0.888; }
+  76.628% { opacity: 0.597; }
+  83.013% { opacity: 0.35; }
+  89.399% { opacity: 0.155; }
+  95.785% { opacity: 0.029; }
+  100% { opacity: 0; }
+}
+
+/* Pausas medan en undersida täcker startsidan (sparar arbete åt webbläsaren) */
+.overlay-open .hero__note,
+.overlay-open .hero__note-x,
+.overlay-open .hero__note img {
+  animation-play-state: paused;
+}
+
+/* "Minska rörelse": noterna står still på sina platser, som i Figma-ramen */
+@media (prefers-reduced-motion: reduce) {
+  .hero__note,
+  .hero__note-x,
+  .hero__note img {
+    animation: none !important;
+  }
+}

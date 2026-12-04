@@ -70,6 +70,44 @@ a.lang__option {
   text-align: center;
 }
 
+/* Musen med radion (Figma-ramen "Animation"): själva teckningen plus två noter som
+   animeras ovanpå (se motion.css). Rutan har teckningens mått 384×290; noterna placeras
+   i procent av den, och --k (1 px i teckningen) används för deras rörelse. */
+.hero__mouse {
+  position: relative;
+  flex: none;
+}
+
+.hero__mouse-img,
+.hero__note-x,
+.hero__note img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+}
+
+.hero__note {
+  position: absolute;
+  display: block;
+}
+
+/* Figma: noterna står på (544, 403) 44×33 och (594, 389) 19×27 i ramen, där teckningen
+   börjar på (530,667, 322) = (13,333, 81) och (63,333, 67) i teckningen */
+.hero__note--1 {
+  left: 3.4722%;
+  top: 27.931%;
+  width: 11.4583%;
+  height: 11.3793%;
+}
+
+.hero__note--2 {
+  left: 16.4931%;
+  top: 23.1034%;
+  width: 4.9479%;
+  height: 9.3103%;
+}
+
 .menu__icon {
   display: block;
   transition: transform 0.2s ease;
@@ -177,10 +215,11 @@ a.lang__option:focus-visible {
     gap: calc(8 * var(--u));
   }
 
+  /* Samma teckning som desktop, lika bred som hero-rutan (402 − 2 × 56 = 290) */
   .hero__mouse {
+    --k: calc(var(--u) * 290 / 384);
     width: 100%;
-    height: auto;
-    aspect-ratio: 1101 / 815;
+    aspect-ratio: 384 / 290;
   }
 
   .hero__text {
@@ -340,9 +379,9 @@ a.lang__option:focus-visible {
   }
 
   .hero__mouse {
+    --k: var(--u);
     width: calc(384 * var(--u));
     height: calc(290 * var(--u));
-    max-width: none;
   }
 
   /* Undertiteln står på en rad i Figma (även den tyska). Vår Indie Flower är något bredare,

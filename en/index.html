@@ -63,10 +63,11 @@
       </nav>
 
       <header class="hero">
-        <picture>
-          <source media="(min-aspect-ratio: 1/1) and (min-height: 500px)" srcset="../assets/img/home/mouse-radio.svg" width="384" height="290">
-          <img class="hero__mouse" src="../assets/img/home/mouse-radio-mobile.png" alt="" width="1101" height="815">
-        </picture>
+        <div class="hero__mouse" aria-hidden="true">
+          <img class="hero__mouse-img" src="../assets/img/home/mouse-radio.svg" alt="" width="384" height="290">
+          <span class="hero__note hero__note--1"><span class="hero__note-x"><img src="../assets/img/home/note-1.svg" alt="" width="44" height="33"></span></span>
+          <span class="hero__note hero__note--2"><span class="hero__note-x"><img src="../assets/img/home/note-2.svg" alt="" width="19" height="27"></span></span>
+        </div>
         <div class="hero__text">
           <h1 class="title">musik maus</h1>
           <p class="subtitle">Music lessons online and in Berlin</p>

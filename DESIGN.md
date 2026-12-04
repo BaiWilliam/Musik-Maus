@@ -113,8 +113,8 @@ About me-texten och Book a session-ingressen är lorem ipsum på båda språken.
 
 | Fil | Används i |
 | --- | --- |
-| `home/mouse-radio.svg` | Hero desktop |
-| `home/mouse-radio-mobile.png` | Hero mobil (annan teckning, 1101×815) |
+| `home/mouse-radio.svg` | Hero: musen med radion utan noter (384×290, desktop och mobil), från ramen "Animation" (76:169) |
+| `home/note-1.svg`, `home/note-2.svg` | De två animerade noterna (44×33 och 19×27) |
 | `home/doodles.svg`, `doodles-mobile.svg` | Bakgrundsklotter desktop / mobil |
 | `home/divider.svg`, `divider-mobile.svg` | Språkväxlarens avdelare |
 | `icons/{about,book,prices,contact}.svg` | Nav-ikoner desktop |
