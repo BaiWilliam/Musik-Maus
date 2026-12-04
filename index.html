@@ -1,35 +1,257 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="de">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>musik maus</title>
-  <link rel="alternate" hreflang="en" href="https://baiwilliam.github.io/Musik-Maus/en/">
-  <link rel="alternate" hreflang="de" href="https://baiwilliam.github.io/Musik-Maus/de/">
-  <link rel="alternate" hreflang="x-default" href="https://baiwilliam.github.io/Musik-Maus/">
+  <title>musik maus – Musikunterricht online und in Berlin</title>
+  <meta name="description" content="Klavier- und Gesangsunterricht online und in Berlin. Buche eine Stunde per E-Mail.">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="color-scheme" content="light">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="musik maus">
+  <meta property="og:title" content="musik maus – Musikunterricht online und in Berlin">
+  <meta property="og:description" content="Klavier- und Gesangsunterricht online und in Berlin. Buche eine Stunde per E-Mail.">
+  <meta property="og:locale" content="de_DE">
+  <meta property="og:locale:alternate" content="en_GB">
+  <meta property="og:url" content="https://musikmaus.de/">
+  <meta property="og:image" content="https://musikmaus.de/assets/og/og-image.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Eine handgezeichnete Maus singt neben einem Radio in ein Mikrofon">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="assets/favicon/favicon-32.png" sizes="32x32" type="image/png">
   <link rel="icon" href="assets/favicon/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="assets/favicon/apple-touch-icon.png">
-  <!-- Skickar vidare till /de/ om webbläsaren föredrar tyska, annars till /en/.
-       En #hash (t.ex. #prices) följer med, så att länkar till undersidor fungerar. -->
+  <link rel="canonical" href="https://musikmaus.de/">
+  <link rel="alternate" hreflang="en" href="https://musikmaus.de/en/">
+  <link rel="alternate" hreflang="de" href="https://musikmaus.de/">
+  <link rel="alternate" hreflang="x-default" href="https://musikmaus.de/">
+  <link rel="preload" href="assets/fonts/indie-flower-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/home.css">
+  <link rel="stylesheet" href="css/motion.css">
+  <link rel="stylesheet" href="css/overlay.css">
+  <link rel="stylesheet" href="css/pages.css">
+  <link rel="stylesheet" href="css/forms.css">
   <script>
-    (function () {
-      var langs = navigator.languages || [navigator.language || ""];
-      var lang = "en";
-      for (var i = 0; i < langs.length; i++) {
-        var code = String(langs[i]).toLowerCase().slice(0, 2);
-        if (code === "de" || code === "en") { lang = code; break; }
-      }
-      location.replace(lang + "/" + location.hash);
-    })();
+    document.documentElement.classList.add("js");
+    /* Intro-animationen visas bara första gången per flik (inte efter språkbyte eller omladdning). */
+    try {
+      if (sessionStorage.getItem("mm-intro")) document.documentElement.classList.add("intro-seen");
+      sessionStorage.setItem("mm-intro", "1");
+    } catch (e) {}
   </script>
-  <noscript><meta http-equiv="refresh" content="0; url=en/"></noscript>
-  <style>
-    body { font-family: system-ui, sans-serif; margin: 2rem; }
-    a { color: inherit; }
-  </style>
+  <script src="js/main.js" defer></script>
 </head>
 <body>
-  <p><a href="en/">musik maus – English</a> · <a href="de/" lang="de">musik maus – Deutsch</a></p>
+  <!-- Bildkällor: <source> = desktop, <img> = mobil.
+       Media-villkoret måste vara samma som desktop-villkoret i css/home.css. -->
+  <div class="home">
+    <div class="home__stage">
+
+      <nav class="lang" aria-label="Sprache">
+        <span class="lang__option lang__option--current" aria-current="true">deutsch</span>
+        <span class="lang__divider" aria-hidden="true">
+          <picture>
+            <source media="(min-aspect-ratio: 1/1) and (min-height: 500px)" srcset="assets/img/home/divider.svg" width="46" height="2">
+            <img src="assets/img/home/divider-mobile.svg" alt="" width="24" height="1">
+          </picture>
+        </span>
+        <a class="lang__option" href="en/" hreflang="en" lang="en">english</a>
+      </nav>
+
+      <header class="hero">
+        <picture>
+          <source media="(min-aspect-ratio: 1/1) and (min-height: 500px)" srcset="assets/img/home/mouse-radio.svg" width="384" height="290">
+          <img class="hero__mouse" src="assets/img/home/mouse-radio-mobile.png" alt="" width="1101" height="815">
+        </picture>
+        <div class="hero__text">
+          <h1 class="title">musik maus</h1>
+          <p class="subtitle">Musikunterricht online und in Berlin</p>
+        </div>
+      </header>
+
+      <nav class="menu" aria-label="Hauptmenü">
+        <a class="menu__item menu__item--about" href="#about">
+          <span class="menu__icon">
+            <picture>
+              <source media="(min-aspect-ratio: 1/1) and (min-height: 500px)" srcset="assets/img/icons/about.svg" width="151" height="137">
+              <img src="assets/img/icons/about-mobile.svg" alt="" width="117" height="107">
+            </picture>
+          </span>
+          <span class="menu__label">über mich</span>
+        </a>
+        <a class="menu__item menu__item--book" href="#book">
+          <span class="menu__icon">
+            <picture>
+              <source media="(min-aspect-ratio: 1/1) and (min-height: 500px)" srcset="assets/img/icons/book.svg" width="171" height="120">
+              <img src="assets/img/icons/book-mobile.svg" alt="" width="137" height="102">
+            </picture>
+          </span>
+          <span class="menu__label">stunde buchen</span>
+        </a>
+        <a class="menu__item menu__item--prices" href="#prices">
+          <span class="menu__icon">
+            <picture>
+              <source media="(min-aspect-ratio: 1/1) and (min-height: 500px)" srcset="assets/img/icons/prices.svg" width="116" height="145">
+              <img src="assets/img/icons/prices-mobile.svg" alt="" width="87" height="109">
+            </picture>
+          </span>
+          <span class="menu__label">preise</span>
+        </a>
+        <a class="menu__item menu__item--contact" href="#contact">
+          <span class="menu__icon">
+            <picture>
+              <source media="(min-aspect-ratio: 1/1) and (min-height: 500px)" srcset="assets/img/icons/contact.svg" width="131" height="137">
+              <img src="assets/img/icons/contact-mobile.svg" alt="" width="101" height="105">
+            </picture>
+          </span>
+          <span class="menu__label">kontakt</span>
+        </a>
+      </nav>
+
+      <picture>
+        <source media="(min-aspect-ratio: 1/1) and (min-height: 500px)" srcset="assets/img/home/doodles.svg" width="1444" height="1035">
+        <img class="doodles" src="assets/img/home/doodles-mobile.svg" alt="" aria-hidden="true" width="790" height="566">
+      </picture>
+
+    </div>
+  </div>
+
+  <!-- Undersidor (overlays). Öppnas via #about, #book, #prices, #contact. -->
+
+  <section class="overlay overlay--about" id="about" role="dialog" aria-modal="true" aria-labelledby="about-title" tabindex="-1">
+    <div class="overlay__frame">
+      <a class="overlay__close" href="#" aria-label="Schließen">
+        <img src="assets/img/icons/close.svg" alt="" width="48" height="48">
+      </a>
+      <div class="overlay__content">
+        <h2 class="overlay__title" id="about-title">über mich</h2>
+        <div class="overlay__body overlay__text">
+          <p>Lorem ipsum dolor sit amet consectetur. Commodo id diam habitant elit nascetur est. Adipiscing maecenas pretium eleifend nulla. At amet consequat lacus ante convallis in. At dui nisl feugiat diam erat suspendisse ac praesent. Suspendisse lacus morbi enim sit vitae id neque orci. Facilisis neque turpis neque leo bibendum sit pellentesque sed. Turpis feugiat aliquet id at. Arcu tincidunt vitae elit ut. Cursus et massa augue fusce rhoncus ut ac venenatis.</p>
+          <p>Lorem ipsum dolor sit amet consectetur. Commodo id diam habitant elit nascetur est. Adipiscing maecenas pretium eleifend nulla. At amet consequat lacus ante convallis in. At dui nisl feugiat diam erat suspendisse ac praesent. Suspendisse lacus morbi enim sit vitae id neque orci. Facilisis neque turpis neque leo bibendum sit pellentesque sed. Turpis feugiat aliquet id at. Arcu tincidunt vitae elit ut. Cursus et massa augue fusce rhoncus ut ac venenatis.</p>
+        </div>
+      </div>
+      <div class="overlay__art-slot" aria-hidden="true">
+        <div class="overlay__art">
+          <picture><source media="(min-aspect-ratio: 1/1) and (min-height: 500px)" srcset="assets/img/pages/about.svg" width="1009" height="944"><img src="assets/img/pages/about-mobile.svg" alt="" width="307" height="287" decoding="async"></picture>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="overlay overlay--book" id="book" role="dialog" aria-modal="true" aria-labelledby="book-title" tabindex="-1">
+    <div class="overlay__frame">
+      <a class="overlay__close" href="#" aria-label="Schließen">
+        <img src="assets/img/icons/close.svg" alt="" width="48" height="48">
+      </a>
+      <div class="overlay__content">
+        <div class="book__header">
+          <h2 class="overlay__title" id="book-title">stunde buchen</h2>
+          <p class="overlay__text">Lorem ipsum dolor sit amet consectetur. Molestie id tortor pretium sed cursus feugiat eu. Sed sem consequat duis nullam leo.</p>
+        </div>
+        <!-- Formspree: byt YOUR_FORM_ID mot formulärets id från formspree.io (samma id på /de/) -->
+        <form class="book-form" action="https://formspree.io/f/YOUR_FORM_ID" method="POST" aria-labelledby="book-form-title"
+              data-msg-email-missing="Bitte gib deine E-Mail-Adresse ein."
+              data-msg-email-invalid="Bitte gib eine gültige E-Mail-Adresse ein, z. B. name@beispiel.de."
+              data-msg-message-missing="Bitte schreib mir kurz, was du lernen möchtest."
+              data-msg-sending="wird gesendet…">
+          <h3 class="overlay__subtitle" id="book-form-title">schreib mir</h3>
+          <div class="book-form__fields">
+            <input type="hidden" name="_subject" value="Neue Anfrage über musikmaus (DE)">
+            <!-- Fälla för spam-robotar: dold för människor, Formspree kastar meddelanden där den är ifylld -->
+            <input class="book-form__trap" type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true">
+            <label class="visually-hidden" for="book-email">Deine E-Mail-Adresse</label>
+            <input class="field field--email" id="book-email" name="email" type="email" autocomplete="email" placeholder="deine e-mail-adresse" required>
+            <p class="field-error" id="book-email-error" hidden></p>
+            <div class="book-form__message">
+              <label class="visually-hidden" for="book-message">Deine Nachricht</label>
+              <textarea class="field field--message" id="book-message" name="message" placeholder="Beschreibe, was du lernen möchtest, wie dein aktuelles Niveau ist und wann du Zeit hast." required></textarea>
+              <button class="form-button" type="submit">senden</button>
+            </div>
+            <p class="field-error" id="book-message-error" hidden></p>
+          </div>
+          <div class="book-form__status book-form__status--success" tabindex="-1" hidden>
+            <p>Danke! Deine Nachricht wurde gesendet. Ich melde mich bald bei dir.</p>
+          </div>
+          <div class="book-form__status book-form__status--error" tabindex="-1" hidden>
+            <p>Leider ist etwas schiefgegangen und deine Nachricht wurde nicht gesendet. Bitte versuch es noch einmal oder schreib mir an <a href="mailto:musikmaus@gmail.com">musikmaus@gmail.com</a>.</p>
+          </div>
+        </form>
+      </div>
+      <div class="overlay__art-slot" aria-hidden="true">
+        <div class="overlay__art">
+          <picture><source media="(min-aspect-ratio: 1/1) and (min-height: 500px)" srcset="assets/img/pages/book.svg" width="706" height="844"><img src="assets/img/pages/book-mobile.svg" alt="" width="242" height="289" decoding="async"></picture>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="overlay overlay--prices" id="prices" role="dialog" aria-modal="true" aria-labelledby="prices-title" tabindex="-1">
+    <div class="overlay__frame">
+      <a class="overlay__close" href="#" aria-label="Schließen">
+        <img src="assets/img/icons/close.svg" alt="" width="48" height="48">
+      </a>
+      <div class="overlay__content">
+        <h2 class="overlay__title" id="prices-title">preise</h2>
+        <div class="price-list">
+          <h3 class="overlay__subtitle" id="prices-piano">klavier und gesang</h3>
+          <!-- Tabellen visas som CSS-grid; role-attributen behåller tabellsemantiken för skärmläsare -->
+          <table class="price-table overlay__text" role="table" aria-labelledby="prices-piano">
+            <thead role="rowgroup">
+              <tr role="row">
+                <th role="columnheader" scope="col">Dauer</th>
+                <th role="columnheader" scope="col">Preis</th>
+              </tr>
+            </thead>
+            <tbody role="rowgroup">
+              <tr role="row"><td role="cell">30min</td><td role="cell">25€</td></tr>
+              <tr role="row"><td role="cell">45 min</td><td role="cell">45€</td></tr>
+              <tr role="row"><td role="cell">60 min</td><td role="cell">55€</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <div class="overlay__art-slot" aria-hidden="true">
+        <div class="overlay__art">
+          <picture><source media="(min-aspect-ratio: 1/1) and (min-height: 500px)" srcset="assets/img/pages/prices.svg" width="1056" height="769"><img src="assets/img/pages/prices-mobile.svg" alt="" width="390" height="284" decoding="async"></picture>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="overlay overlay--contact" id="contact" role="dialog" aria-modal="true" aria-labelledby="contact-title" tabindex="-1">
+    <div class="overlay__frame">
+      <a class="overlay__close" href="#" aria-label="Schließen">
+        <img src="assets/img/icons/close.svg" alt="" width="48" height="48">
+      </a>
+      <div class="overlay__content">
+        <h2 class="overlay__title" id="contact-title">kontakt</h2>
+        <ul class="contact-list overlay__text">
+          <li>
+            <a class="contact-link contact-link--phone" href="tel:+45235682984">
+              <img class="contact-link__icon" src="assets/img/icons/phone.svg" alt="Telefon" width="22" height="22">
+              <span>+45 235682984</span>
+            </a>
+          </li>
+          <li>
+            <a class="contact-link contact-link--email" href="mailto:musikmaus@gmail.com">
+              <img class="contact-link__icon" src="assets/img/icons/email.svg" alt="E-Mail" width="24" height="24">
+              <span>musikmaus@gmail.com</span>
+            </a>
+          </li>
+        </ul>
+      </div>
+      <div class="overlay__art-slot" aria-hidden="true">
+        <div class="overlay__art">
+          <picture>
+            <source media="(min-aspect-ratio: 1/1) and (min-height: 500px)" srcset="assets/img/pages/contact.svg" width="1627" height="767">
+            <img src="assets/img/pages/contact-mobile.svg" alt="" width="672" height="316" decoding="async">
+          </picture>
+        </div>
+      </div>
+    </div>
+  </section>
 </body>
 </html>

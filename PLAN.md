@@ -44,9 +44,9 @@ Alla mått, texter och filer per frame finns i [DESIGN.md](DESIGN.md).
 ## Filstruktur
 
 ```
-index.html            – skickar vidare till rätt språk
+index.html            – startsida + overlays på tyska (förstasidan, se "Ändringar efter publicering")
 en/index.html         – startsida + overlays på engelska
-de/index.html         – startsida + overlays på tyska
+de/index.html         – skickar vidare till / (gamla länkar)
 css/
   tokens.css          – variabler från Figma (färg, typografi, storlekar)
   base.css            – reset, @font-face, typografi
@@ -81,7 +81,7 @@ Varje steg avslutas med en kontroll i webbläsaren mot Figma (402 och 1440 px) o
 - [x] **10. Contact:** telefon (`tel:`) och e-post (`mailto:`) med ikoner – desktop + mobil. Varje rad är en hel länk (ikon + text). Ikonerna har alt-texten "Phone"/"Email" så att skärmläsare säger vad det är. Understrykning vid hover (saknas i Figma). Mikrofonteckningen har en egen mobilfil som väljs med `<picture>`.
 - [x] **11. Formulär:** skicka-knapp (saknas i Figma), Formspree-koppling (platshållare tills du har ett konto), validering, tack- och felmeddelande.
   - *Skicka-knappen* ("send") ligger i meddelandefältets tomma nedre högra hörn, i fältens stil (ram, hörnradie 14, Indie Flower). Den blir svart vid hover/fokus. Då ändras inget i Figmas layout.
-  - *Formspree:* `action="https://formspree.io/f/YOUR_FORM_ID"` i `en/index.html` (och `de/index.html`). **Byt `YOUR_FORM_ID`** mot id:t från formspree.io. Tills dess visas felmeddelandet när man skickar. Med JavaScript skickas formuläret med `fetch` utan omladdning. Utan JavaScript skickas det vanligt och Formspree visar sin tack-sida. Ämnesrad via `_subject` och en dold spamfälla (`_gotcha`).
+  - *Formspree:* `action="https://formspree.io/f/YOUR_FORM_ID"` i `en/index.html` (och rot-`index.html`, tyska). **Byt `YOUR_FORM_ID`** mot id:t från formspree.io. Tills dess visas felmeddelandet när man skickar. Med JavaScript skickas formuläret med `fetch` utan omladdning. Utan JavaScript skickas det vanligt och Formspree visar sin tack-sida. Ämnesrad via `_subject` och en dold spamfälla (`_gotcha`).
   - *Validering:* egna meddelanden under fälten (tomt fält, ogiltig e-post) med `aria-invalid` och `aria-describedby`. Fokus flyttas till första felet, och felet försvinner när man rättar. Texterna står i formulärets `data-msg-*`, så att varje språk har sina egna.
   - *Tack:* fälten döljs och ett tack visas i H3-stil. *Fel:* ett meddelande med e-postadressen som alternativ.
   - *Avvikelse:* meddelandefältets högerpadding på desktop är 40 i stället för 64, eftersom vår Indie Flower är lite bredare och platshållaren annars bröts på två rader (den står på en rad i Figma).
@@ -115,6 +115,8 @@ Varje steg avslutas med en kontroll i webbläsaren mot Figma (402 och 1440 px) o
 - **Undersidorna glider upp från botten** när de öppnas (0,5 s, mjuk inbromsning). De stängs direkt. Vid "minska rörelse" visas de utan animation.
 - **Undersidorna glider ned igen när de stängs** (X, Esc eller bakåt): samma tid, spegelvänd kurva. Byter man direkt från en undersida till en annan försvinner den gamla utan animation. Utan JavaScript stängs de direkt.
 - **Teckningarna på undersidorna laddas direkt** (inte längre `loading="lazy"`), så att de redan finns när undersidan glider upp. Det är fyra små SVG:er, så det kostar lite.
+- **Tyska är förstasidan, utan /de/ i adressen.** Den tyska sidan ligger nu i rot-`index.html` (https://musikmaus.de/) och engelska kvar under `/en/`. Ingen språkkontroll längre: alla kommer till tyska först. `de/index.html` skickar gamla länkar vidare till `/` (en `#hash` följer med). Språkväxlaren på engelska länkar till `../`.
+- **Egen domän musikmaus.de** (`CNAME`, satt av användaren): `canonical`, `hreflang`, `og:url` och `og:image` pekar dit, och `404.html` använder sökvägar från domänens rot i stället för `/Musik-Maus/`. 404-sidan visar tyska först.
 - **Mobil: teckningarna står i mitten.** De är förankrade i ramens mitt i stället för i vänsterkanten, så på bredare mobilformat (surfplatta, liggande telefon) står de kvar i mitten. Vid 402 px ligger de exakt som i Figma.
 - **Book a session och Prices, desktop:** teckningarna står längre till höger än i Figma, på önskemål: metronomen 100 px (left 867 i stället för 767), osten 60 px (left 396 i stället för 336). Mobil är som i Figma.
 - **Ingen fokusram efter en tryckning:** när en undersida stängs med en tryckning eller ett klick får menylänken tillbaka fokus utan synlig ram (`.no-focus-ring`). Med tangentbordet syns ramen som förut. Den grå tryckmarkeringen på länkar (iOS/Android) är borttagen.
