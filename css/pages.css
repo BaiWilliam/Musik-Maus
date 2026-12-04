@@ -134,8 +134,7 @@
 
   /* Figma: box left −26,5 / top 514,5 i framen = −50,5 / 100 från platsen (24, 414,5) */
   .overlay--prices .overlay__art {
-    /* Avvikelse: 20 px längre till höger än i Figma (−227,5) */
-    left: calc(50% - 207.5 * var(--u));
+    left: calc(50% - 227.5 * var(--u));
     top: calc(100 * var(--u));
     width: calc(453.272 * var(--u));
     height: calc(380.451 * var(--u));
@@ -161,8 +160,9 @@
     gap: calc(18 * var(--u));
   }
 
+  /* Avvikelse: 60 px längre till höger än i Figma (336) */
   .overlay--prices .overlay__art {
-    left: calc(336 * var(--u));
+    left: calc(396 * var(--u));
     top: calc(99 * var(--u));
     width: calc(1226.582 * var(--u));
     height: calc(1029.524 * var(--u));
@@ -231,8 +231,7 @@
   /* Teckning: metronom (SVG, egen fil för mobil), ej roterad.
      Figma: left 79,5 / top 581,5 i framen = 55,5 / 13,5 från platsen (24, 568) */
   .overlay--book .overlay__art {
-    /* Avvikelse: 20 px längre till höger än i Figma (−121,5) */
-    left: calc(50% - 101.5 * var(--u));
+    left: calc(50% - 121.5 * var(--u));
     top: calc(13.5 * var(--u));
     width: calc(242 * var(--u));
     height: calc(289 * var(--u));
@@ -264,9 +263,9 @@
     padding-right: calc(40 * var(--u));
   }
 
-  /* Avvikelse: 60 px längre till höger än i Figma (767) */
+  /* Avvikelse: 100 px längre till höger än i Figma (767) */
   .overlay--book .overlay__art {
-    left: calc(827 * var(--u));
+    left: calc(867 * var(--u));
     top: calc(150 * var(--u));
     width: calc(706 * var(--u));
     height: calc(844 * var(--u));
