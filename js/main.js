@@ -27,12 +27,37 @@
     else home.removeAttribute("aria-hidden");
   }
 
+  /* Nedåtrörelsen när en undersida stängs: .is-closing (se overlay.css) tas bort när
+     animationen är klar, eller efter 0,7 s om animationend uteblir. */
+  function startClosing(el) {
+    var timer;
+    function done(event) {
+      if (event && event.target !== el) return;
+      stopClosing(el);
+    }
+    el.classList.add("is-closing");
+    el.addEventListener("animationend", done);
+    timer = setTimeout(done, 700);
+    el._stopClosing = function () {
+      el.removeEventListener("animationend", done);
+      clearTimeout(timer);
+    };
+  }
+
+  function stopClosing(el) {
+    if (el._stopClosing) el._stopClosing();
+    el._stopClosing = null;
+    el.classList.remove("is-closing");
+  }
+
   function open(id) {
     var el = overlays[id];
     if (!el || el === current) return;
-    if (current) hide(false);
+    /* Byte direkt från en undersida till en annan: den gamla försvinner utan animation */
+    if (current) hide(false, true);
 
     current = el;
+    stopClosing(el);
     el.classList.add("is-open");
     var heading = el.querySelector(".overlay__title");
     if (heading) document.title = heading.textContent.trim() + " – musik maus";
@@ -42,11 +67,13 @@
     el.focus({ preventScroll: true });
   }
 
-  function hide(restoreFocus) {
+  function hide(restoreFocus, instant) {
     if (!current) return;
-    var id = current.id;
+    var el = current;
+    var id = el.id;
 
-    current.classList.remove("is-open");
+    el.classList.remove("is-open");
+    if (!instant) startClosing(el);
     current = null;
     document.title = baseTitle;
     root.classList.remove("overlay-open");

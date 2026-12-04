@@ -113,6 +113,8 @@ Varje steg avslutas med en kontroll i webbläsaren mot Figma (402 och 1440 px) o
 - **Contact, desktop:** mikrofonteckningen är förankrad i högerkanten (`right` i stället för `left`). Den går alltid ut till ramens högra kant, även på breda skärmar. Vid 1440×908 ligger den exakt som i Figma.
 - **Krysset** har ingen animation längre (vridningen vid hover/fokus från steg 13 är borttagen).
 - **Undersidorna glider upp från botten** när de öppnas (0,5 s, mjuk inbromsning). De stängs direkt. Vid "minska rörelse" visas de utan animation.
+- **Undersidorna glider ned igen när de stängs** (X, Esc eller bakåt): samma tid, spegelvänd kurva. Byter man direkt från en undersida till en annan försvinner den gamla utan animation. Utan JavaScript stängs de direkt.
+- **Teckningarna på undersidorna laddas direkt** (inte längre `loading="lazy"`), så att de redan finns när undersidan glider upp. Det är fyra små SVG:er, så det kostar lite.
 - **About me och Book a session:** pianot och metronomen är nu också SVG från Figma (egen fil för desktop och mobil) i stället för PNG. Båda är mindre och har nya platser: pianot sitter uppe till höger (desktop box 563/−77) och är roterat −15,47°. Metronomen är inte längre spegelvänd och står nere till höger (desktop 767/150). På tyska mobil ligger metronomen 11 px lägre, som i Figma. Alla undersidor har nu SVG-teckningar. Musen på startsidan (mobil) är fortfarande PNG, som i Figma.
 - **Prices:** osten är nu SVG från Figma (`prices.svg` för desktop, `prices-mobile.svg` för mobil) i stället för `prices.png`. Den är mindre och ligger längre ned till höger: desktop box 336/99, mobil 26,5 px utanför vänsterkanten och 100 px under tabellen. Rotationen är −164,03°. Samma på engelska och tyska.
 

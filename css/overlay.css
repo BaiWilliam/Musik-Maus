@@ -26,12 +26,20 @@
   background: var(--color-bg);
 }
 
-/* Undersidan glider upp från botten när den öppnas (stängs direkt).
-   Vid "minska rörelse" blir animationen i praktiken av (se base.css). */
+/* Undersidan glider upp från botten när den öppnas och ned igen när den stängs
+   (samma tid, spegelvänd kurva). .is-closing sätts av js/main.js under nedåtrörelsen.
+   Utan JavaScript stängs den direkt. Vid "minska rörelse" blir animationerna i praktiken
+   av (se base.css). */
 html:not(.js) .overlay:target,
 .js .overlay.is-open {
   display: block;
   animation: overlay-up 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.js .overlay.is-closing {
+  display: block;
+  pointer-events: none;
+  animation: overlay-down 0.5s cubic-bezier(0.64, 0, 0.78, 0) both;
 }
 
 @keyframes overlay-up {
@@ -40,6 +48,15 @@ html:not(.js) .overlay:target,
   }
   to {
     transform: none;
+  }
+}
+
+@keyframes overlay-down {
+  from {
+    transform: none;
+  }
+  to {
+    transform: translateY(100%);
   }
 }
 
