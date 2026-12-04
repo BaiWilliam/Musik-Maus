@@ -99,6 +99,10 @@ Varje steg avslutas med en kontroll i webbläsaren mot Figma (402 och 1440 px) o
   - *Favicon:* musens huvud från hero-teckningen med tjockare linjer, `assets/favicon/` (SVG + 32 px PNG + 180 px apple-touch-icon).
   - *Meta:* beskrivning, `theme-color`, Open Graph (titel, beskrivning, språk) och `twitter:card` på båda språken. **`og:image`, `canonical` och absoluta hreflang-adresser kräver sajtens slutliga adress: läggs till i steg 14.**
 - [ ] **14. GitHub:** publicera repot via GitHub Desktop och ev. GitHub Pages. Lägg sedan till `og:image`, `canonical` och absoluta hreflang-adresser när adressen är känd.
+  - *Förberett:* GitHub Pages som portfolion (beslut). Adressen blir **https://baiwilliam.github.io/Musik-Maus/** (repot heter `Musik-Maus`, som GitHub Desktop döper mappen). Den står i `canonical`, absoluta `hreflang` (en, de, x-default), `og:url` och `og:image` på båda språken, i rot-`index.html` och i `404.html`.
+  - *Delningsbild* `assets/og/og-image.jpg` (1200×630): hero-musen på vit bakgrund. Ingen genomskinlighet, eftersom den annars blir svart i vissa förhandsvisningar. `twitter:card` är nu `summary_large_image`.
+  - `404.html` för adresser som inte finns (båda språken, absoluta länkar). README med struktur, förhandsvisning, Formspree och publicering.
+  - *Kvar:* publicera i GitHub Desktop, slå på Pages och kontrollera den publicerade sajten.
 
 ## Öppna frågor för senare
 
@@ -107,4 +111,3 @@ Varje steg avslutas med en kontroll i webbläsaren mot Figma (402 och 1440 px) o
 - Prislistan: "30min" saknar mellanslag (de andra är "45 min", "60 min") – stavfel i Figma?
 - Skicka-knappen saknas i Figma: nu "send" i meddelandefältets hörn (steg 11) – okej så?
 - Formspree-konto: byt `YOUR_FORM_ID` i formulärets action när kontot finns.
-- Hosting: GitHub Pages som portfolion, eller egen domän?
