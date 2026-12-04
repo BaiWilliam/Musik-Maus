@@ -123,7 +123,8 @@
 }
 
 /* Ingen intro: vid ”minska rörelse”, eller när introt redan har visats i den här
-   webbläsarflikens session (t.ex. efter byte av språk, se skriptet i <head>). */
+   webbläsarflikens session (t.ex. efter omladdning, se skriptet i <head>). Språkbyte spelar
+   introt igen (js/main.js). */
 
 @media (prefers-reduced-motion: reduce) {
   .doodles {

@@ -267,3 +267,18 @@
     });
   }
 })();
+
+/* Språkbyte: intro-animationen spelas igen på den andra språksidan.
+   Skriptet i <head> visar introt bara en gång per flik ("mm-intro" i sessionStorage);
+   när man klickar på språklänken tas markeringen bort, så att nästa sida spelar det. */
+
+(function () {
+  "use strict";
+
+  document.addEventListener("click", function (event) {
+    if (!event.target.closest("a.lang__option")) return;
+    try {
+      sessionStorage.removeItem("mm-intro");
+    } catch (e) {}
+  });
+})();

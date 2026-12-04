@@ -36,7 +36,8 @@
   <link rel="stylesheet" href="css/forms.css">
   <script>
     document.documentElement.classList.add("js");
-    /* Intro-animationen visas bara första gången per flik (inte efter språkbyte eller omladdning). */
+    /* Intro-animationen visas första gången per flik och efter språkbyte (se js/main.js),
+       men inte vid omladdning eller bakåt. */
     try {
       if (sessionStorage.getItem("mm-intro")) document.documentElement.classList.add("intro-seen");
       sessionStorage.setItem("mm-intro", "1");
