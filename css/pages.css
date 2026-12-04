@@ -109,9 +109,9 @@
   white-space: nowrap;
 }
 
-/* Teckning: ost på en gaffel – spegelvänd och roterad −164,16° */
+/* Teckning: ost på en gaffel (SVG, egen fil för mobil) – spegelvänd och roterad −164,03° */
 .overlay--prices .overlay__art img {
-  transform: rotate(-164.16deg) scaleY(-1);
+  transform: rotate(-164.03deg) scaleY(-1);
 }
 
 @media not all and (min-aspect-ratio: 1/1) and (min-height: 500px) {
@@ -132,17 +132,17 @@
     min-height: calc(373.5 * var(--u));
   }
 
-  /* Figma: box left −246,5 / top 372,5 i framen = −270,5 / −42 från platsen (24, 414,5) */
+  /* Figma: box left −26,5 / top 514,5 i framen = −50,5 / 100 från platsen (24, 414,5) */
   .overlay--prices .overlay__art {
-    left: calc(-270.5 * var(--u));
-    top: calc(-42 * var(--u));
-    width: calc(972.573 * var(--u));
-    height: calc(709.701 * var(--u));
+    left: calc(-50.5 * var(--u));
+    top: calc(100 * var(--u));
+    width: calc(453.272 * var(--u));
+    height: calc(380.451 * var(--u));
   }
 
   .overlay--prices .overlay__art img {
-    width: calc(871.839 * var(--u));
-    height: calc(490.409 * var(--u));
+    width: calc(390.172 * var(--u));
+    height: calc(284.054 * var(--u));
   }
 }
 
@@ -161,15 +161,15 @@
   }
 
   .overlay--prices .overlay__art {
-    left: calc(-332 * var(--u));
-    top: calc(-293 * var(--u));
-    width: calc(2723.595 * var(--u));
-    height: calc(1987.449 * var(--u));
+    left: calc(336 * var(--u));
+    top: calc(99 * var(--u));
+    width: calc(1226.582 * var(--u));
+    height: calc(1029.524 * var(--u));
   }
 
   .overlay--prices .overlay__art img {
-    width: calc(2441.5 * var(--u));
-    height: calc(1373.344 * var(--u));
+    width: calc(1055.828 * var(--u));
+    height: calc(768.668 * var(--u));
   }
 }
 

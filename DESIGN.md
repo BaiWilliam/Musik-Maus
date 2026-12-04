@@ -72,7 +72,7 @@ Gemensamt: vit bakgrund, ram 2 px `#3B3B3B`, padding 64, `space-between` mellan 
 | Sida | Innehåll | Illustration |
 | --- | --- | --- |
 | About me | bredd 589, gap 36. H2 + två stycken brödtext (gap 24) | `about.png` (piano), 2134×1200, rotate −17.29°, box left −98 top −351 (2394×1780) |
-| Prices | bredd 490, gap 64. H2, sedan block 185 brett, gap 18: H3 ”piano and singing” + pristabell | `prices.png` (ost), 2441.5×1373, `scaleY(-1) rotate(-164.16°)`, box left −332 top −293 (2724×1987) |
+| Prices | bredd 490, gap 64. H2, sedan block 185 brett, gap 18: H3 ”piano and singing” + pristabell | `prices.svg` (ost), 1055.8×768.7, `scaleY(-1) rotate(-164.03°)`, box left 336 top 99 (1226.6×1029.5). Mobil: `prices-mobile.svg`, 390.2×284.1, box left −26.5 top 514.5 (453.3×380.5) |
 | Book a session | gap 64. Header 489 brett (H2 + ingress, gap 36), formulär gap 24: H3 ”email me”, fält gap 18 | `book.png` (metronom), 2531×1424, `scaleY(-1) rotate(180°)`, box left −160 top −111 |
 | Contact | bredd 489, gap 36. H2 + uppgifter (252 brett, gap 36): ikon + text, gap 36 | `contact.svg` (mikrofon), 1627×767, `scaleY(-1) rotate(154.94°)`, box left −17 top 75 (1799×1384) |
 
@@ -121,7 +121,8 @@ About me-texten och Book a session-ingressen är lorem ipsum på båda språken.
 | `icons/{about,book,prices,contact}-mobile.svg` | Nav-ikoner mobil (något tjockare linje, 0,5 px kontur) |
 | `icons/close.svg` | Stängknapp (samma på alla undersidor) |
 | `icons/phone.svg`, `icons/email.svg` | Contact |
-| `pages/about.png`, `prices.png`, `book.png` | Undersidornas illustrationer (1920×1080, samma fil desktop/mobil) |
+| `pages/about.png`, `book.png` | Undersidornas illustrationer (1920×1080, samma fil desktop/mobil) |
+| `pages/prices.svg`, `prices-mobile.svg` | Prices-illustrationen |
 | `pages/contact.svg`, `contact-mobile.svg` | Contact-illustrationen |
 
 ## Saknas i designen

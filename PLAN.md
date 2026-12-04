@@ -113,6 +113,7 @@ Varje steg avslutas med en kontroll i webbläsaren mot Figma (402 och 1440 px) o
 - **Contact, desktop:** mikrofonteckningen är förankrad i högerkanten (`right` i stället för `left`). Den går alltid ut till ramens högra kant, även på breda skärmar. Vid 1440×908 ligger den exakt som i Figma.
 - **Krysset** har ingen animation längre (vridningen vid hover/fokus från steg 13 är borttagen).
 - **Undersidorna glider upp från botten** när de öppnas (0,5 s, mjuk inbromsning). De stängs direkt. Vid "minska rörelse" visas de utan animation.
+- **Prices:** osten är nu SVG från Figma (`prices.svg` för desktop, `prices-mobile.svg` för mobil) i stället för `prices.png`. Den är mindre och ligger längre ned till höger: desktop box 336/99, mobil 26,5 px utanför vänsterkanten och 100 px under tabellen. Rotationen är −164,03°. Samma på engelska och tyska.
 
 ## Öppna frågor för senare
 
