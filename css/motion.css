@@ -149,119 +149,127 @@
 }
 
 /* ---------- Noterna vid musen (Figma-ramen "Animation") ----------
-   Loopar hela tiden, 1,566 s. Varje not har tre lager så att varje rörelse kan ha sin
+   Loopar hela tiden, 2,997 s. Varje not har tre lager så att varje rörelse kan ha sin
    egen kurva, precis som i Figma: .hero__note = upp (Y), .hero__note-x = sidled (X),
    img = tona in/ut. Sidled och toning är Figmas uträknade punkter (linjärt mellan dem).
    Måtten är px i teckningen (--k, se home.css).
-   Not 1 stiger snett åt vänster under första 64 %. Not 2 startar vid 36 % och
-   glider åt höger. */
+   Not 1 stiger snett åt vänster mellan 8,7 % och 42 %. Not 2 stiger och glider åt
+   höger mellan 54,7 % och 88 %. Resten av loopen är paus. */
 
 .hero__note--1 {
-  animation: note-1-y 1.566s linear infinite;
+  animation: note-1-y 2.997s linear infinite;
 }
 
 .hero__note--1 .hero__note-x {
-  animation: note-1-x 1.566s linear infinite;
+  animation: note-1-x 2.997s linear infinite;
 }
 
 .hero__note--1 img {
-  animation: note-1-fade 1.566s linear infinite;
+  animation: note-1-fade 2.997s linear infinite;
 }
 
 .hero__note--2 {
-  animation: note-2-y 1.566s linear infinite;
+  animation: note-2-y 2.997s linear infinite;
 }
 
 .hero__note--2 .hero__note-x {
-  animation: note-2-x 1.566s linear infinite;
+  animation: note-2-x 2.997s linear infinite;
 }
 
 .hero__note--2 img {
-  animation: note-2-fade 1.566s linear infinite;
+  animation: note-2-fade 2.997s linear infinite;
 }
 
 @keyframes note-1-y {
   0% {
     transform: translateY(calc(80 * var(--k)));
+  }
+  8.706% {
+    transform: translateY(calc(80 * var(--k)));
     animation-timing-function: cubic-bezier(0.15, 0.55, 0.7, 1);
   }
-  63.856%,
+  42.076%,
   100% {
     transform: translateY(0);
   }
 }
 
 @keyframes note-1-x {
-  0% { transform: translateX(calc(40 * var(--k))); }
-  6.386% { transform: translateX(calc(36.13 * var(--k))); }
-  12.771% { transform: translateX(calc(21.468 * var(--k))); }
-  19.157% { transform: translateX(calc(-1.468 * var(--k))); }
-  25.543% { transform: translateX(calc(-16.13 * var(--k))); }
-  31.928% { transform: translateX(calc(-20 * var(--k))); }
-  38.314% { transform: translateX(calc(-18.71 * var(--k))); }
-  44.699% { transform: translateX(calc(-13.823 * var(--k))); }
-  51.085% { transform: translateX(calc(-6.177 * var(--k))); }
-  57.471% { transform: translateX(calc(-1.29 * var(--k))); }
-  63.856%, 100% { transform: translateX(0); }
+  0%, 8.706% { transform: translateX(calc(40 * var(--k))); }
+  10.011% { transform: translateX(calc(39.474 * var(--k))); }
+  13.348% { transform: translateX(calc(31.912 * var(--k))); }
+  16.685% { transform: translateX(calc(12.608 * var(--k))); }
+  20.022% { transform: translateX(calc(-8.729 * var(--k))); }
+  23.359% { transform: translateX(calc(-18.671 * var(--k))); }
+  25.391% { transform: translateX(calc(-20 * var(--k))); }
+  26.696% { transform: translateX(calc(-19.825 * var(--k))); }
+  30.033% { transform: translateX(calc(-17.304 * var(--k))); }
+  33.37% { transform: translateX(calc(-10.869 * var(--k))); }
+  36.707% { transform: translateX(calc(-3.757 * var(--k))); }
+  40.044% { transform: translateX(calc(-0.443 * var(--k))); }
+  42.076%, 100% { transform: translateX(0); }
 }
 
 @keyframes note-1-fade {
-  0% { opacity: 0; }
-  6.386% { opacity: 0.308; }
-  12.771% { opacity: 0.571; }
-  19.157% { opacity: 0.785; }
-  25.543% { opacity: 0.938; }
-  31.928% { opacity: 1; }
-  38.314% { opacity: 0.692; }
-  44.699% { opacity: 0.429; }
-  51.085% { opacity: 0.215; }
-  57.471% { opacity: 0.062; }
-  63.856%, 100% { opacity: 0; }
+  0%, 8.706% { opacity: 0; }
+  10.011% { opacity: 0.127; }
+  13.348% { opacity: 0.416; }
+  16.685% { opacity: 0.661; }
+  20.022% { opacity: 0.853; }
+  23.359% { opacity: 0.978; }
+  25.391% { opacity: 1; }
+  26.696% { opacity: 0.873; }
+  30.033% { opacity: 0.584; }
+  33.37% { opacity: 0.339; }
+  36.707% { opacity: 0.147; }
+  40.044% { opacity: 0.025; }
+  42.076%, 100% { opacity: 0; }
 }
 
 @keyframes note-2-y {
   0% {
     transform: translateY(calc(80 * var(--k)));
   }
-  36.144% {
+  54.681% {
     transform: translateY(calc(80 * var(--k)));
     animation-timing-function: cubic-bezier(0.15, 0.55, 0.7, 1);
   }
+  88.051%,
   100% {
     transform: translateY(0);
   }
 }
 
 @keyframes note-2-x {
-  0%, 36.144% { transform: translateX(0); }
-  38.314% { transform: translateX(calc(0.393 * var(--k))); }
-  44.699% { transform: translateX(calc(7.429 * var(--k))); }
-  51.085% { transform: translateX(calc(26.175 * var(--k))); }
-  57.471% { transform: translateX(calc(47.89 * var(--k))); }
-  63.856% { transform: translateX(calc(58.423 * var(--k))); }
-  68.072% { transform: translateX(calc(60 * var(--k))); }
-  70.242% { transform: translateX(calc(59.869 * var(--k))); }
-  76.628% { transform: translateX(calc(57.524 * var(--k))); }
-  83.013% { transform: translateX(calc(51.275 * var(--k))); }
-  89.399% { transform: translateX(calc(44.037 * var(--k))); }
-  95.785% { transform: translateX(calc(40.526 * var(--k))); }
-  100% { transform: translateX(calc(40 * var(--k))); }
+  0%, 54.681% { transform: translateX(0); }
+  56.73% { transform: translateX(calc(1.352 * var(--k))); }
+  60.067% { transform: translateX(calc(11.35 * var(--k))); }
+  63.404% { transform: translateX(calc(32.726 * var(--k))); }
+  66.741% { transform: translateX(calc(51.977 * var(--k))); }
+  70.078% { transform: translateX(calc(59.488 * var(--k))); }
+  71.366% { transform: translateX(calc(60 * var(--k))); }
+  73.415% { transform: translateX(calc(59.549 * var(--k))); }
+  76.752% { transform: translateX(calc(56.217 * var(--k))); }
+  80.089% { transform: translateX(calc(49.091 * var(--k))); }
+  83.426% { transform: translateX(calc(42.674 * var(--k))); }
+  86.763% { transform: translateX(calc(40.171 * var(--k))); }
+  88.051%, 100% { transform: translateX(calc(40 * var(--k))); }
 }
 
 @keyframes note-2-fade {
-  0%, 36.144% { opacity: 0; }
-  38.314% { opacity: 0.112; }
-  44.699% { opacity: 0.403; }
-  51.085% { opacity: 0.65; }
-  57.471% { opacity: 0.845; }
-  63.856% { opacity: 0.974; }
-  68.062% { opacity: 1; }
-  70.242% { opacity: 0.888; }
-  76.628% { opacity: 0.597; }
-  83.013% { opacity: 0.35; }
-  89.399% { opacity: 0.155; }
-  95.785% { opacity: 0.029; }
-  100% { opacity: 0; }
+  0%, 54.681% { opacity: 0; }
+  56.73% { opacity: 0.196; }
+  60.067% { opacity: 0.476; }
+  63.404% { opacity: 0.709; }
+  66.741% { opacity: 0.888; }
+  70.078% { opacity: 0.991; }
+  71.361% { opacity: 1; }
+  73.415% { opacity: 0.804; }
+  76.752% { opacity: 0.524; }
+  80.089% { opacity: 0.291; }
+  83.426% { opacity: 0.112; }
+  86.763% { opacity: 0.01; }
+  88.042%, 100% { opacity: 0; }
 }
 
 /* Pausas medan en undersida täcker startsidan (sparar arbete åt webbläsaren) */

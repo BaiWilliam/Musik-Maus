@@ -92,8 +92,8 @@ a.lang__option {
   display: block;
 }
 
-/* Figma: noterna står på (544, 403) 44×33 och (594, 389) 19×27 i ramen, där teckningen
-   börjar på (530,667, 322) = (13,333, 81) och (63,333, 67) i teckningen */
+/* Figma: noterna står på (544, 403) 44×33 och (561, 389) 19×27 i ramen, där teckningen
+   börjar på (530,667, 322) = (13,333, 81) och (30,333, 67) i teckningen */
 .hero__note--1 {
   left: 3.4722%;
   top: 27.931%;
@@ -102,7 +102,7 @@ a.lang__option {
 }
 
 .hero__note--2 {
-  left: 16.4931%;
+  left: 7.8993%;
   top: 23.1034%;
   width: 4.9479%;
   height: 9.3103%;
