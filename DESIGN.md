@@ -71,9 +71,9 @@ Gemensamt: vit bakgrund, ram 2 px `#3B3B3B`, padding 64, `space-between` mellan 
 
 | Sida | Innehåll | Illustration |
 | --- | --- | --- |
-| About me | bredd 589, gap 36. H2 + två stycken brödtext (gap 24) | `about.png` (piano), 2134×1200, rotate −17.29°, box left −98 top −351 (2394×1780) |
+| About me | bredd 589, gap 36. H2 + två stycken brödtext (gap 24) | `about.svg` (piano), 1009×943.6, rotate −15.47°, box left 563 top −77 (1224.1×1178.6) |
 | Prices | bredd 490, gap 64. H2, sedan block 185 brett, gap 18: H3 ”piano and singing” + pristabell | `prices.svg` (ost), 1055.8×768.7, `scaleY(-1) rotate(-164.03°)`, box left 336 top 99 (1226.6×1029.5). Mobil: `prices-mobile.svg`, 390.2×284.1, box left −26.5 top 514.5 (453.3×380.5) |
-| Book a session | gap 64. Header 489 brett (H2 + ingress, gap 36), formulär gap 24: H3 ”email me”, fält gap 18 | `book.png` (metronom), 2531×1424, `scaleY(-1) rotate(180°)`, box left −160 top −111 |
+| Book a session | gap 64. Header 489 brett (H2 + ingress, gap 36), formulär gap 24: H3 ”email me”, fält gap 18 | `book.svg` (metronom), 706×844, ej roterad, left 767 top 150 |
 | Contact | bredd 489, gap 36. H2 + uppgifter (252 brett, gap 36): ikon + text, gap 36 | `contact.svg` (mikrofon), 1627×767, `scaleY(-1) rotate(154.94°)`, box left −17 top 75 (1799×1384) |
 
 **Pristabell:** grid 2 kolumner (fit-content), gap 120 / 24, padding 0 48. Rubrikrad över båda kolumnerna med linje 1 px under (0,5 px på mobil), padding 8 0, `space-between`. Rader: 30min · 25€, 45 min · 45€, 60 min · 55€.
@@ -88,9 +88,9 @@ Gemensamt: ram 1 px, padding 24, grid 2 kolumner (gap 10/16). Stängknapp kolumn
 
 | Sida | Illustration (mobil) |
 | --- | --- |
-| About me | 626×352, rotate −17.29°, box left −150.5 top 447.5 (702.7×522.5) |
-| Prices | 871.8×490.4, `scaleY(-1) rotate(-164.16°)`, box left −246.5 top 372.5 (972.6×709.7). Innehåll gap 36, block gap 24 |
-| Book a session | 714×402, `scaleY(-1) rotate(180°)`, box left −156.5 top 521.5. Meddelandefältet är 100 % brett |
+| About me | `about-mobile.svg`, 306.9×287, rotate −15.47°, box left 14.5 top 529.5 (372.4×358.5) |
+| Prices | `prices-mobile.svg`, 390.2×284.1, `scaleY(-1) rotate(-164.03°)`, box left −26.5 top 514.5 (453.3×380.5). Innehåll gap 36, block gap 24 |
+| Book a session | `book-mobile.svg`, 242×289, ej roterad, left 79.5 top 581.5 (DE: top 592.5). Meddelandefältet är 100 % brett |
 | Contact | `contact-mobile.svg`, 671.5×316.5, `scaleY(-1) rotate(154.94°)`, box left −179.5 top 421.5 (742.4×571.2) |
 
 ## Texter
@@ -121,7 +121,8 @@ About me-texten och Book a session-ingressen är lorem ipsum på båda språken.
 | `icons/{about,book,prices,contact}-mobile.svg` | Nav-ikoner mobil (något tjockare linje, 0,5 px kontur) |
 | `icons/close.svg` | Stängknapp (samma på alla undersidor) |
 | `icons/phone.svg`, `icons/email.svg` | Contact |
-| `pages/about.png`, `book.png` | Undersidornas illustrationer (1920×1080, samma fil desktop/mobil) |
+| `pages/about.svg`, `about-mobile.svg` | About me-illustrationen |
+| `pages/book.svg`, `book-mobile.svg` | Book a session-illustrationen |
 | `pages/prices.svg`, `prices-mobile.svg` | Prices-illustrationen |
 | `pages/contact.svg`, `contact-mobile.svg` | Contact-illustrationen |
 

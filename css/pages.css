@@ -14,9 +14,9 @@
   gap: calc(24 * var(--u));
 }
 
-/* Teckning: piano och mus, roterad −17,29° */
+/* Teckning: piano och mus (SVG, egen fil för mobil), roterad −15,47° */
 .overlay--about .overlay__art img {
-  transform: rotate(-17.29deg);
+  transform: rotate(-15.47deg);
 }
 
 @media not all and (min-aspect-ratio: 1/1) and (min-height: 500px) {
@@ -25,17 +25,17 @@
     min-height: calc(217 * var(--u));
   }
 
-  /* Figma: box left −150,5 / top 447,5 i framen = −174,5 / −123,5 från platsen (24, 571) */
+  /* Figma: box left 14,5 / top 529,5 i framen = −9,5 / −41,5 från platsen (24, 571) */
   .overlay--about .overlay__art {
-    left: calc(-174.5 * var(--u));
-    top: calc(-123.5 * var(--u));
-    width: calc(702.667 * var(--u));
-    height: calc(522.472 * var(--u));
+    left: calc(-9.5 * var(--u));
+    top: calc(-41.5 * var(--u));
+    width: calc(372.363 * var(--u));
+    height: calc(358.506 * var(--u));
   }
 
   .overlay--about .overlay__art img {
-    width: calc(626.273 * var(--u));
-    height: calc(352.279 * var(--u));
+    width: calc(306.921 * var(--u));
+    height: calc(287.043 * var(--u));
   }
 }
 
@@ -45,15 +45,15 @@
   }
 
   .overlay--about .overlay__art {
-    left: calc(-98 * var(--u));
-    top: calc(-351 * var(--u));
-    width: calc(2394.354 * var(--u));
-    height: calc(1780.336 * var(--u));
+    left: calc(563 * var(--u));
+    top: calc(-77 * var(--u));
+    width: calc(1224.119 * var(--u));
+    height: calc(1178.566 * var(--u));
   }
 
   .overlay--about .overlay__art img {
-    width: calc(2134.04 * var(--u));
-    height: calc(1200.398 * var(--u));
+    width: calc(1008.984 * var(--u));
+    height: calc(943.634 * var(--u));
   }
 }
 
@@ -209,11 +209,6 @@
   gap: calc(18 * var(--u));
 }
 
-/* Teckning: metronom, spegelvänd */
-.overlay--book .overlay__art img {
-  transform: rotate(180deg) scaleY(-1);
-}
-
 @media not all and (min-aspect-ratio: 1/1) and (min-height: 500px) {
   .overlay--book {
     --message-h: 173;
@@ -232,17 +227,23 @@
     min-height: calc(220 * var(--u));
   }
 
-  /* Figma: box left −156,5 / top 521,5 i framen = −180,5 / −46,5 från platsen (24, 568) */
+  /* Teckning: metronom (SVG, egen fil för mobil), ej roterad.
+     Figma: left 79,5 / top 581,5 i framen = 55,5 / 13,5 från platsen (24, 568) */
   .overlay--book .overlay__art {
-    left: calc(-180.5 * var(--u));
-    top: calc(-46.5 * var(--u));
-    width: calc(714 * var(--u));
-    height: calc(402 * var(--u));
+    left: calc(55.5 * var(--u));
+    top: calc(13.5 * var(--u));
+    width: calc(242 * var(--u));
+    height: calc(289 * var(--u));
+  }
+
+  /* På tyska ligger den 11 px lägre i Figma (top 592,5) */
+  .overlay--book:lang(de) .overlay__art {
+    top: calc(24.5 * var(--u));
   }
 
   .overlay--book .overlay__art img {
-    width: calc(714 * var(--u));
-    height: calc(402 * var(--u));
+    width: calc(242 * var(--u));
+    height: calc(289 * var(--u));
   }
 }
 
@@ -262,15 +263,15 @@
   }
 
   .overlay--book .overlay__art {
-    left: calc(-160 * var(--u));
-    top: calc(-111 * var(--u));
-    width: calc(2531 * var(--u));
-    height: calc(1424 * var(--u));
+    left: calc(767 * var(--u));
+    top: calc(150 * var(--u));
+    width: calc(706 * var(--u));
+    height: calc(844 * var(--u));
   }
 
   .overlay--book .overlay__art img {
-    width: calc(2531 * var(--u));
-    height: calc(1424 * var(--u));
+    width: calc(706 * var(--u));
+    height: calc(844 * var(--u));
   }
 }
 
