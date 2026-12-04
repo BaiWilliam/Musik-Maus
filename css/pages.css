@@ -351,8 +351,11 @@
     width: calc(489 * var(--u));
   }
 
+  /* Förankrad i högerkanten, så att mikrofonen alltid går ut till ramens högra kant
+     även på breda skärmar. Figma: box left −17 + bredd 1799,121 i en 1440 bred frame
+     = right −342,121. Vid 1440×908 hamnar den exakt som i Figma. */
   .overlay--contact .overlay__art {
-    left: calc(-17 * var(--u));
+    right: calc(-342.121 * var(--u));
     top: calc(75 * var(--u));
     width: calc(1799.121 * var(--u));
     height: calc(1384.203 * var(--u));

@@ -108,6 +108,12 @@ Varje steg avslutas med en kontroll i webbläsaren mot Figma (402 och 1440 px) o
     - Mobilen (402×812) fungerar, och 404-sidan visas för adresser som inte finns.
     - Typsnitt, favicon, delningsbild och meta-adresser laddas (200).
 
+## Ändringar efter publicering
+
+- **Contact, desktop:** mikrofonteckningen är förankrad i högerkanten (`right` i stället för `left`). Den går alltid ut till ramens högra kant, även på breda skärmar. Vid 1440×908 ligger den exakt som i Figma.
+- **Krysset** har ingen animation längre (vridningen vid hover/fokus från steg 13 är borttagen).
+- **Undersidorna glider upp från botten** när de öppnas (0,5 s, mjuk inbromsning). De stängs direkt. Vid "minska rörelse" visas de utan animation.
+
 ## Öppna frågor för senare
 
 - Riktiga texter: About me och ingressen på Book a session är lorem ipsum på båda språken.

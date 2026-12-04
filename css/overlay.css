@@ -26,9 +26,21 @@
   background: var(--color-bg);
 }
 
+/* Undersidan glider upp från botten när den öppnas (stängs direkt).
+   Vid "minska rörelse" blir animationen i praktiken av (se base.css). */
 html:not(.js) .overlay:target,
 .js .overlay.is-open {
   display: block;
+  animation: overlay-up 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes overlay-up {
+  from {
+    transform: translateY(100%);
+  }
+  to {
+    transform: none;
+  }
 }
 
 /* Fokus hamnar på själva overlayen när den öppnas (för skärmläsare) – ingen ram runt hela sidan */
@@ -71,18 +83,6 @@ html:not(.js) .overlay:target,
 .overlay__close img {
   width: 100%;
   height: 100%;
-  transition: transform 0.2s ease;
-}
-
-/* Hover/fokus saknas i Figma: krysset vrids ett kvarts varv */
-.overlay__close:focus-visible img {
-  transform: rotate(90deg);
-}
-
-@media (hover: hover) {
-  .overlay__close:hover img {
-    transform: rotate(90deg);
-  }
 }
 
 .overlay__content {
