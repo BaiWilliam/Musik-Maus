@@ -98,11 +98,15 @@ Varje steg avslutas med en kontroll i webbläsaren mot Figma (402 och 1440 px) o
   - *Tillgänglighet:* rubrikordning h1 → h2 → h3. Dekorativa bilder har tom alt. Ikoner som bär betydelse har alt (Phone/Email). Fälten har etiketter och felen kopplas med `aria-describedby`. Pilen framför felmeddelanden läses inte upp. Kontrast: inaktivt språk 5,6:1, övrig text svart på vitt. Tangentbord: Tab, Enter, Esc och fokus tillbaka är testat. Fliktiteln visar öppen undersida ("prices – musik maus").
   - *Favicon:* musens huvud från hero-teckningen med tjockare linjer, `assets/favicon/` (SVG + 32 px PNG + 180 px apple-touch-icon).
   - *Meta:* beskrivning, `theme-color`, Open Graph (titel, beskrivning, språk) och `twitter:card` på båda språken. **`og:image`, `canonical` och absoluta hreflang-adresser kräver sajtens slutliga adress: läggs till i steg 14.**
-- [ ] **14. GitHub:** publicera repot via GitHub Desktop och ev. GitHub Pages. Lägg sedan till `og:image`, `canonical` och absoluta hreflang-adresser när adressen är känd.
+- [x] **14. GitHub:** publicera repot via GitHub Desktop och ev. GitHub Pages. Lägg sedan till `og:image`, `canonical` och absoluta hreflang-adresser när adressen är känd.
   - *Förberett:* GitHub Pages som portfolion (beslut). Adressen blir **https://baiwilliam.github.io/Musik-Maus/** (repot heter `Musik-Maus`, som GitHub Desktop döper mappen). Den står i `canonical`, absoluta `hreflang` (en, de, x-default), `og:url` och `og:image` på båda språken, i rot-`index.html` och i `404.html`.
   - *Delningsbild* `assets/og/og-image.jpg` (1200×630): hero-musen på vit bakgrund. Ingen genomskinlighet, eftersom den annars blir svart i vissa förhandsvisningar. `twitter:card` är nu `summary_large_image`.
   - `404.html` för adresser som inte finns (båda språken, absoluta länkar). README med struktur, förhandsvisning, Formspree och publicering.
-  - *Kvar:* publicera i GitHub Desktop, slå på Pages och kontrollera den publicerade sajten.
+  - *Publicerat:* repot `BaiWilliam/Musik-Maus` (publikt), Pages från `main` / root. Den publicerade sajten är kontrollerad:
+    - Roten skickar till `/en/#prices` med undersidan öppen.
+    - Båda språken och språkbytet fungerar. Undersidorna öppnas och stängs med X, och adress och titel återställs.
+    - Mobilen (402×812) fungerar, och 404-sidan visas för adresser som inte finns.
+    - Typsnitt, favicon, delningsbild och meta-adresser laddas (200).
 
 ## Öppna frågor för senare
 
