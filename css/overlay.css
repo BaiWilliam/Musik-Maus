@@ -188,7 +188,10 @@ html:not(.js) .overlay:target,
 
   /* Teckningen hänger efter innehållet på mobil, så att längre text aldrig hamnar
      under den. Platsen (.overlay__art-slot) är en rad i griden; teckningen placeras
-     relativt den (se pages.css). */
+     relativt den (se pages.css). Den förankras i mitten: left = 50 % − (177 − x) u,
+     där x är avståndet från platsens vänsterkant i Figma och 177 är halva platsens
+     bredd vid 402 px (402 − 2 × 24). Vid 402 px hamnar den exakt som i Figma, och på
+     bredare skärmar (surfplatta, liggande telefon) står den kvar i mitten. */
   .overlay__art-slot {
     position: relative;
     grid-column: 1 / -1;

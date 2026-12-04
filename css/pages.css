@@ -27,7 +27,7 @@
 
   /* Figma: box left 14,5 / top 529,5 i framen = −9,5 / −41,5 från platsen (24, 571) */
   .overlay--about .overlay__art {
-    left: calc(-9.5 * var(--u));
+    left: calc(50% - 186.5 * var(--u));
     top: calc(-41.5 * var(--u));
     width: calc(372.363 * var(--u));
     height: calc(358.506 * var(--u));
@@ -134,7 +134,7 @@
 
   /* Figma: box left −26,5 / top 514,5 i framen = −50,5 / 100 från platsen (24, 414,5) */
   .overlay--prices .overlay__art {
-    left: calc(-50.5 * var(--u));
+    left: calc(50% - 227.5 * var(--u));
     top: calc(100 * var(--u));
     width: calc(453.272 * var(--u));
     height: calc(380.451 * var(--u));
@@ -230,7 +230,7 @@
   /* Teckning: metronom (SVG, egen fil för mobil), ej roterad.
      Figma: left 79,5 / top 581,5 i framen = 55,5 / 13,5 från platsen (24, 568) */
   .overlay--book .overlay__art {
-    left: calc(55.5 * var(--u));
+    left: calc(50% - 121.5 * var(--u));
     top: calc(13.5 * var(--u));
     width: calc(242 * var(--u));
     height: calc(289 * var(--u));
@@ -335,7 +335,7 @@
 
   /* Figma: box left −179,5 / top 421,5 i framen = −203,5 / 154,5 från platsen (24, 267) */
   .overlay--contact .overlay__art {
-    left: calc(-203.5 * var(--u));
+    left: calc(50% - 380.5 * var(--u));
     top: calc(154.5 * var(--u));
     width: calc(742.37 * var(--u));
     height: calc(571.163 * var(--u));
