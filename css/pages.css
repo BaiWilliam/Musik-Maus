@@ -74,13 +74,23 @@
   white-space: nowrap;
 }
 
-/* Pristabellen: två kolumner (fit-content), 120 px mellan, 48 px in från kanten.
-   Rubrikraden spänner över båda kolumnerna med en linje under. */
+/* Pristabellerna (fyra: regelbunden undervisning, 5er-/10er-kort, enstaka lektioner).
+   Varje tabell: rubrikrad över båda kolumnerna med en linje under, sedan rader med
+   längd till vänster och pris till höger. Tabellerna är lika breda och 48 px (mobil 24)
+   in från kanten på båda sidor. Figma har bara en tabell (Length/Price, 3 rader, 24
+   mellan raderna); här är raderna tätare (6) så att alla fyra får plats på desktop. */
+.price-groups {
+  align-self: stretch;
+  display: flex;
+  flex-direction: column;
+  gap: calc(24 * var(--u));
+}
+
 .price-table {
   display: grid;
-  grid-template-columns: auto auto;
-  column-gap: calc(120 * var(--u));
-  row-gap: calc(24 * var(--u));
+  grid-template-columns: 1fr auto;
+  column-gap: calc(24 * var(--u));
+  row-gap: calc(6 * var(--u));
   padding: 0 calc(48 * var(--u));
   border-collapse: separate;
   border-spacing: 0;
@@ -95,10 +105,8 @@
 .price-table thead tr {
   grid-column: 1 / -1;
   display: flex;
-  justify-content: space-between;
-  padding: calc(8 * var(--u)) 0;
+  padding-bottom: calc(6 * var(--u));
   border-bottom: var(--table-line) solid var(--color-line);
-  white-space: nowrap;
 }
 
 .price-table th,
@@ -107,6 +115,10 @@
   font-weight: inherit;
   text-align: left;
   white-space: nowrap;
+}
+
+.price-table td:last-child {
+  text-align: right;
 }
 
 /* Teckning: ost på en gaffel (SVG, egen fil för mobil) – spegelvänd och roterad −164,03° */
@@ -127,9 +139,9 @@
     gap: calc(24 * var(--u));
   }
 
-  /* Avvikelse: tabellen är centrerad på mobil (Figma har den vänsterställd) */
+  /* Tabellerna 24 in från kanten på båda sidor, så att de står i mitten */
   .price-table {
-    align-self: center;
+    padding: 0 calc(24 * var(--u));
   }
 
   /* Mobil: teckningen börjar 16 px under innehållet (som slutar på 398,5) och når ramens nederkant */

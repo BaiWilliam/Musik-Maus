@@ -199,20 +199,49 @@
         <h2 class="overlay__title" id="prices-title">prices</h2>
         <div class="price-list">
           <h3 class="overlay__subtitle" id="prices-piano">piano and singing</h3>
-          <!-- Tabellen visas som CSS-grid; role-attributen behåller tabellsemantiken för skärmläsare -->
-          <table class="price-table overlay__text" role="table" aria-labelledby="prices-piano">
-            <thead role="rowgroup">
-              <tr role="row">
-                <th role="columnheader" scope="col">Length</th>
-                <th role="columnheader" scope="col">Price</th>
-              </tr>
-            </thead>
-            <tbody role="rowgroup">
-              <tr role="row"><td role="cell">30min</td><td role="cell">25€</td></tr>
-              <tr role="row"><td role="cell">45 min</td><td role="cell">45€</td></tr>
-              <tr role="row"><td role="cell">60 min</td><td role="cell">55€</td></tr>
-            </tbody>
-          </table>
+          <!-- Tabellerna visas som CSS-grid; role-attributen behåller tabellsemantiken för skärmläsare -->
+          <div class="price-groups">
+            <table class="price-table overlay__text" role="table" aria-labelledby="prices-regular">
+              <thead role="rowgroup">
+                <tr role="row"><th role="columnheader" scope="colgroup" colspan="2" id="prices-regular">Regular lessons</th></tr>
+              </thead>
+              <tbody role="rowgroup">
+                <tr role="row"><td role="cell">30 minutes weekly</td><td role="cell">€98 per month</td></tr>
+                <tr role="row"><td role="cell">45 minutes weekly</td><td role="cell">€138 per month</td></tr>
+                <tr role="row"><td role="cell">60 minutes weekly</td><td role="cell">€178 per month</td></tr>
+              </tbody>
+            </table>
+            <table class="price-table overlay__text" role="table" aria-labelledby="prices-card-5">
+              <thead role="rowgroup">
+                <tr role="row"><th role="columnheader" scope="colgroup" colspan="2" id="prices-card-5">5-lesson card</th></tr>
+              </thead>
+              <tbody role="rowgroup">
+                <tr role="row"><td role="cell">30 minutes</td><td role="cell">€175</td></tr>
+                <tr role="row"><td role="cell">45 minutes</td><td role="cell">€212</td></tr>
+                <tr role="row"><td role="cell">60 minutes</td><td role="cell">€250</td></tr>
+              </tbody>
+            </table>
+            <table class="price-table overlay__text" role="table" aria-labelledby="prices-card-10">
+              <thead role="rowgroup">
+                <tr role="row"><th role="columnheader" scope="colgroup" colspan="2" id="prices-card-10">10-lesson card</th></tr>
+              </thead>
+              <tbody role="rowgroup">
+                <tr role="row"><td role="cell">30 minutes</td><td role="cell">€350</td></tr>
+                <tr role="row"><td role="cell">45 minutes</td><td role="cell">€425</td></tr>
+                <tr role="row"><td role="cell">60 minutes</td><td role="cell">€500</td></tr>
+              </tbody>
+            </table>
+            <table class="price-table overlay__text" role="table" aria-labelledby="prices-single">
+              <thead role="rowgroup">
+                <tr role="row"><th role="columnheader" scope="colgroup" colspan="2" id="prices-single">Single lessons</th></tr>
+              </thead>
+              <tbody role="rowgroup">
+                <tr role="row"><td role="cell">30 minutes</td><td role="cell">€40</td></tr>
+                <tr role="row"><td role="cell">45 minutes</td><td role="cell">€55</td></tr>
+                <tr role="row"><td role="cell">60 minutes</td><td role="cell">€65</td></tr>
+              </tbody>
+            </table>
+          </div>
         </div>
       </div>
       <div class="overlay__art-slot" aria-hidden="true">
