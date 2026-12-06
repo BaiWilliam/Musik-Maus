@@ -51,4 +51,6 @@ Formuläret på *book a session* / *probestunde buchen* skickas via [FormSubmit]
 
 Sajten publiceras med GitHub Pages från grenen `main`, mappen `/` (root). `.nojekyll` gör att GitHub visar filerna som de är.
 
+**Versionsnummer på CSS och JS:** länkarna i `index.html` och `en/index.html` har `?v=ÅÅÅÅMMDD` (t.ex. `css/forms.css?v=20261206`). Ändra numret på båda sidorna när CSS eller JS ändras, annars kan besökare få den nya HTML:en men en gammal sparad CSS-fil (då blev t.ex. telefonfältet fel storlek).
+
 Domänen `musikmaus.de` står i `CNAME` och i `canonical`, `hreflang`, `og:url` och `og:image` i `index.html`, `en/index.html` och `de/index.html`. `404.html` använder sökvägar från domänens rot (`/css/…`). Byter sajten domän behöver de uppdateras.
