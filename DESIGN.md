@@ -107,7 +107,7 @@ Gemensamt: ram 1 px, padding 24, grid 2 kolumner (gap 10/16). Stängknapp kolumn
 | Book H3 | email me | schreib mir |
 | E-postfält | enter your email | deine e-mail-adresse |
 | Meddelandefält | Describe what you want to learn, your current level and when you are available. | Beschreibe, was du lernen möchtest, wie dein aktuelles Niveau ist und wann du Zeit hast. |
-| Kontakt | +45 235682984 · musikmaus@gmail.com | samma |
+| Kontakt | +49 1781673433 · musikmausberlin@gmail.com (Figma: +45 235682984 · musikmaus@gmail.com) | samma |
 
 About me har riktig text på båda språken (engelskan översatt från tyskan). Book a session har riktig ingress på båda språken. På tyska heter rubriken ”probestunde buchen”, och menyn säger likadant (på mobil bryts etiketten på två rader, ”probestunde” / ”buchen”, med radavstånd 1,1).
 

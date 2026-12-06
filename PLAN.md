@@ -130,7 +130,6 @@ Varje steg avslutas med en kontroll i webbläsaren mot Figma (402 och 1440 px) o
 ## Öppna frågor för senare
 
 - Riktiga texter: About me och ingressen på Book a session är lorem ipsum på båda språken.
-- Telefonnumret +45 är ett danskt nummer – stämmer det?
 - Prislistan: "30min" saknar mellanslag (de andra är "45 min", "60 min") – stavfel i Figma?
 - Skicka-knappen saknas i Figma: nu "send" i meddelandefältets hörn (steg 11) – okej så?
 - Formspree-konto: byt `YOUR_FORM_ID` i formulärets action när kontot finns.
