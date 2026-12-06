@@ -105,7 +105,9 @@
 .price-table thead tr {
   grid-column: 1 / -1;
   display: flex;
-  padding-bottom: calc(6 * var(--u));
+  /* 10 mellan rubriken och linjen och 10 (6 + 4) mellan linjen och första raden */
+  padding-bottom: calc(10 * var(--u));
+  margin-bottom: calc(4 * var(--u));
   border-bottom: var(--table-line) solid var(--color-line);
 }
 
@@ -168,14 +170,20 @@
     --table-line: 1px;
   }
 
+  /* Avvikelse: 44 under rubriken (Figma: 64), så att alla fyra pristabellerna får plats */
   .overlay--prices .overlay__content {
     width: calc(490 * var(--u));
-    gap: calc(64 * var(--u));
+    gap: calc(44 * var(--u));
   }
 
   /* Avvikelse: 24 mellan "piano and singing" och tabellen (Figma: 18), som på mobil */
   .price-list {
     gap: calc(24 * var(--u));
+  }
+
+  /* 20 mellan tabellerna (mobil 24), så att alla fyra får plats på en skärm */
+  .price-groups {
+    gap: calc(20 * var(--u));
   }
 
   /* Avvikelse: 60 px längre till höger än i Figma (336) */

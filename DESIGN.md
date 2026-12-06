@@ -78,7 +78,7 @@ Gemensamt: vit bakgrund, ram 2 px `#3B3B3B`, padding 64, `space-between` mellan 
 
 **Pristabell i Figma:** grid 2 kolumner (fit-content), gap 120 / 24, padding 0 48. Rubrikrad över båda kolumnerna med linje 1 px under (0,5 px på mobil), padding 8 0, `space-between`. Rader: 30min · 25€, 45 min · 45€, 60 min · 55€.
 
-**Pristabeller på sidan (riktiga priser):** fyra tabeller under ”piano and singing”: regelbunden undervisning (€98 / 138 / 178 i månaden för 30 / 45 / 60 min i veckan), 5er-kort (€175 / 212 / 250), 10er-kort (€350 / 425 / 500) och enstaka lektioner (€40 / 55 / 65). Varje tabell: rubrikrad med linje under (padding-bottom 6), längd till vänster, pris högerställt, radavstånd 6, 24 mellan tabellerna, padding 0 48 (mobil 0 24, så att de står i mitten).
+**Pristabeller på sidan (riktiga priser):** fyra tabeller under ”piano and singing”: regelbunden undervisning (€98 / 138 / 178 i månaden för 30 / 45 / 60 min i veckan), 5er-kort (€175 / 212 / 250), 10er-kort (€350 / 425 / 500) och enstaka lektioner (€40 / 55 / 65). Varje tabell: rubrikrad med linje under (10 mellan rubriken och linjen, 10 mellan linjen och första raden), längd till vänster, pris högerställt, radavstånd 6, padding 0 48 (mobil 0 24, så att de står i mitten). Mellan tabellerna 20 på desktop, 24 på mobil. På desktop är det 44 under ”preise”/”prices” (Figma 64) så att allt får plats utan att scrolla.
 
 **Fält:** kant 1 px svart, radie 14. E-post: padding 5 200 5 10. Meddelande: padding 5 64 120 10.
 
