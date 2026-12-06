@@ -257,10 +257,17 @@ a.lang__option:focus-visible {
     font-size: calc(24 * var(--u));
   }
 
-  /* Avvikelse: "probestunde buchen" är 203 px bred i storlek 24 men kolumnen bara 189,
-     så den tyska etiketten är 22 px på mobil */
+  /* Avvikelse: "probestunde buchen" är 203 px bred men kolumnen bara 189, så den tyska
+     etiketten bryts på två rader. Tätare radavstånd (1,1) så att rutan blir nästan lika
+     hög som "über mich" och sidan inte börjar scrolla. Raden ställs mot överkanten, så
+     att ikonerna i den står i jämnhöjd. */
+  .menu:lang(de) {
+    align-items: start;
+  }
+
   .menu__item--book:lang(de) .menu__label {
-    font-size: calc(22 * var(--u));
+    white-space: normal;
+    line-height: 1.1;
   }
 
   /* SVG:erna är 0,25 px större än sin ruta åt alla håll (linjerna går utanför) */
