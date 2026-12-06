@@ -161,8 +161,9 @@
     gap: calc(64 * var(--u));
   }
 
+  /* Avvikelse: 24 mellan "piano and singing" och tabellen (Figma: 18), som på mobil */
   .price-list {
-    gap: calc(18 * var(--u));
+    gap: calc(24 * var(--u));
   }
 
   /* Avvikelse: 60 px längre till höger än i Figma (336) */

@@ -72,7 +72,7 @@ Gemensamt: vit bakgrund, ram 2 px `#3B3B3B`, padding 64, `space-between` mellan 
 | Sida | Innehåll | Illustration |
 | --- | --- | --- |
 | About me | bredd 589, gap 36. H2 + två stycken brödtext (gap 24) | `about.svg` (piano), 1009×943.6, rotate −15.47°, box left 563 top −77 (1224.1×1178.6) |
-| Prices | bredd 490, gap 64. H2, sedan block 185 brett, gap 18: H3 ”piano and singing” + pristabell | `prices.svg` (ost), 1055.8×768.7, `scaleY(-1) rotate(-164.03°)`, box left 336 top 99 (1226.6×1029.5). Mobil: `prices-mobile.svg`, 390.2×284.1, box left −26.5 top 514.5 (453.3×380.5) |
+| Prices | bredd 490, gap 64. H2, sedan block 185 brett, gap 18 (på sidan 24): H3 ”piano and singing” + pristabell | `prices.svg` (ost), 1055.8×768.7, `scaleY(-1) rotate(-164.03°)`, box left 336 top 99 (1226.6×1029.5). Mobil: `prices-mobile.svg`, 390.2×284.1, box left −26.5 top 514.5 (453.3×380.5) |
 | Book a session | gap 64. Header 489 brett (H2 + ingress, gap 36), formulär gap 24: H3 ”email me”, fält gap 18 | `book.svg` (metronom), 706×844, ej roterad, left 767 top 150 |
 | Contact | bredd 489, gap 36. H2 + uppgifter (252 brett, gap 36): ikon + text, gap 36 | `contact.svg` (mikrofon), 1627×767, `scaleY(-1) rotate(154.94°)`, box left −17 top 75 (1799×1384) |
 
