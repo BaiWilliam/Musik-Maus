@@ -127,6 +127,11 @@
     gap: calc(24 * var(--u));
   }
 
+  /* Avvikelse: tabellen är centrerad på mobil (Figma har den vänsterställd) */
+  .price-table {
+    align-self: center;
+  }
+
   /* Mobil: teckningen börjar 16 px under innehållet (som slutar på 398,5) och når ramens nederkant */
   .overlay--prices .overlay__art-slot {
     min-height: calc(373.5 * var(--u));

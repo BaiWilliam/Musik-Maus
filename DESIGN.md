@@ -89,7 +89,7 @@ Gemensamt: ram 1 px, padding 24, grid 2 kolumner (gap 10/16). Stängknapp kolumn
 | Sida | Illustration (mobil) |
 | --- | --- |
 | About me | `about-mobile.svg`, 306.9×287, rotate −15.47°, box left 14.5 top 529.5 (372.4×358.5) |
-| Prices | `prices-mobile.svg`, 390.2×284.1, `scaleY(-1) rotate(-164.03°)`, box left −26.5 top 514.5 (453.3×380.5). Innehåll gap 36, block gap 24 |
+| Prices | `prices-mobile.svg`, 390.2×284.1, `scaleY(-1) rotate(-164.03°)`, box left −26.5 top 514.5 (453.3×380.5). Innehåll gap 36, block gap 24. Pristabellen är centrerad (avvikelse från Figma) |
 | Book a session | `book-mobile.svg`, 242×289, ej roterad, left 79.5 top 581.5 (DE: top 592.5). Meddelandefältet är 100 % brett |
 | Contact | `contact-mobile.svg`, 671.5×316.5, `scaleY(-1) rotate(154.94°)`, box left −179.5 top 421.5 (742.4×571.2) |
 
