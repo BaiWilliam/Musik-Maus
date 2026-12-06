@@ -131,7 +131,7 @@
       <div class="overlay__content">
         <h2 class="overlay__title" id="about-title">über mich</h2>
         <div class="overlay__body overlay__text">
-          <p>Die Musikmaus kommt zu euch nach Hause und bringt die Freude an der Musik gleich mit!</p>
+          <p>Die Musik Maus kommt zu euch nach Hause und bringt die Freude an der Musik gleich mit!</p>
           <p>Mit viel Feingefühl, fachlicher Expertise und einer großen Portion Begeisterung begleite ich Kinder und Erwachsene auf ihrer ganz persönlichen musikalischen Reise.</p>
           <p>Dabei geht es um weit mehr als das Erlernen von Klavier und Gesang: Durch eine ganzheitliche musikalische Grundausbildung werden Gehör, Rhythmusgefühl, Stimme und Körperbewusstsein geschult und die Freude am eigenen musikalischen Ausdruck entdeckt.</p>
           <p>In einer wertschätzenden und vertrauensvollen Atmosphäre schaffen wir Raum zum Ausprobieren, Wachsen und Entfalten. Dabei stärken wir nicht nur musikalische Fähigkeiten, sondern auch Selbstvertrauen, Körperwahrnehmung und die individuelle Persönlichkeitsentfaltung.</p>
@@ -155,24 +155,28 @@
       <div class="overlay__content">
         <div class="book__header">
           <h2 class="overlay__title" id="book-title">probestunde buchen</h2>
-          <p class="overlay__text">Melde dich gerne, um eine kostenlose Probestunde zu vereinbaren. Hinterlasse dazu deine Verfügbarkeiten, Email und/oder Telefonnummer.</p>
+          <p class="overlay__text">Melde dich gerne, um eine kostenlose Probestunde zu vereinbaren. Hinterlasse dazu deine Verfügbarkeiten, E-Mail und/oder Telefonnummer.</p>
         </div>
         <!-- FormSubmit (formsubmit.co) skickar meddelandet vidare till e-postadressen i action.
              Med JavaScript skickas det via formsubmit.co/ajax/ (se main.js), utan visas FormSubmits egen sida. -->
         <form class="book-form" action="https://formsubmit.co/musikmausberlin@gmail.com" method="POST" aria-labelledby="book-form-title"
-              data-msg-email-missing="Bitte gib deine E-Mail-Adresse ein."
+              data-msg-contact-missing="Bitte gib deine E-Mail-Adresse oder Telefonnummer ein."
+              data-msg-phone-invalid="Bitte gib eine gültige Telefonnummer ein, z. B. +49&nbsp;170&nbsp;1234567."
               data-msg-email-invalid="Bitte gib eine gültige E-Mail-Adresse ein, z. B. name@beispiel.de."
               data-msg-message-missing="Bitte schreib mir kurz, was du lernen möchtest."
               data-msg-sending="wird gesendet…">
           <h3 class="overlay__subtitle" id="book-form-title">schreib mir</h3>
           <div class="book-form__fields">
-            <input type="hidden" name="_subject" value="Neue Anfrage über musikmaus (DE)">
+            <input type="hidden" name="_subject" value="Neue Anfrage über musik maus (DE)">
             <input type="hidden" name="_template" value="table">
             <!-- Fälla för spam-robotar: dold för människor, FormSubmit kastar meddelanden där den är ifylld -->
             <input class="book-form__trap" type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true">
             <label class="visually-hidden" for="book-email">Deine E-Mail-Adresse</label>
-            <input class="field field--email" id="book-email" name="email" type="email" autocomplete="email" placeholder="Deine E-Mail-Adresse" required>
+            <input class="field field--email" id="book-email" name="email" type="email" autocomplete="email" placeholder="Deine E-Mail-Adresse">
             <p class="field-error" id="book-email-error" hidden></p>
+            <label class="visually-hidden" for="book-phone">Deine Telefonnummer</label>
+            <input class="field field--phone" id="book-phone" name="phone" type="tel" autocomplete="tel" placeholder="Deine Telefonnummer">
+            <p class="field-error" id="book-phone-error" hidden></p>
             <div class="book-form__message">
               <label class="visually-hidden" for="book-message">Deine Nachricht</label>
               <textarea class="field field--message" id="book-message" name="message" placeholder="Beschreibe, was du lernen möchtest, wie dein aktuelles Niveau ist und wann du Zeit hast." required></textarea>
@@ -212,29 +216,29 @@
                 <tr role="row"><th role="columnheader" scope="colgroup" colspan="2" id="prices-regular">Regelmäßiger Unterricht</th></tr>
               </thead>
               <tbody role="rowgroup">
-                <tr role="row"><td role="cell">30 Minuten wöchentlich</td><td role="cell">€98 monatlich</td></tr>
-                <tr role="row"><td role="cell">45 Minuten wöchentlich</td><td role="cell">€138 monatlich</td></tr>
-                <tr role="row"><td role="cell">60 Minuten wöchentlich</td><td role="cell">€178 monatlich</td></tr>
+                <tr role="row"><td role="cell">30 Minuten wöchentlich</td><td role="cell">98&nbsp;€ monatlich</td></tr>
+                <tr role="row"><td role="cell">45 Minuten wöchentlich</td><td role="cell">138&nbsp;€ monatlich</td></tr>
+                <tr role="row"><td role="cell">60 Minuten wöchentlich</td><td role="cell">178&nbsp;€ monatlich</td></tr>
               </tbody>
             </table>
             <table class="price-table overlay__text" role="table" aria-labelledby="prices-card-5">
               <thead role="rowgroup">
-                <tr role="row"><th role="columnheader" scope="colgroup" colspan="2" id="prices-card-5">5er Karte</th></tr>
+                <tr role="row"><th role="columnheader" scope="colgroup" colspan="2" id="prices-card-5">5er-Karte</th></tr>
               </thead>
               <tbody role="rowgroup">
-                <tr role="row"><td role="cell">30 Minuten</td><td role="cell">€175</td></tr>
-                <tr role="row"><td role="cell">45 Minuten</td><td role="cell">€212</td></tr>
-                <tr role="row"><td role="cell">60 Minuten</td><td role="cell">€250</td></tr>
+                <tr role="row"><td role="cell">30 Minuten</td><td role="cell">175&nbsp;€</td></tr>
+                <tr role="row"><td role="cell">45 Minuten</td><td role="cell">212&nbsp;€</td></tr>
+                <tr role="row"><td role="cell">60 Minuten</td><td role="cell">250&nbsp;€</td></tr>
               </tbody>
             </table>
             <table class="price-table overlay__text" role="table" aria-labelledby="prices-card-10">
               <thead role="rowgroup">
-                <tr role="row"><th role="columnheader" scope="colgroup" colspan="2" id="prices-card-10">10er Karte</th></tr>
+                <tr role="row"><th role="columnheader" scope="colgroup" colspan="2" id="prices-card-10">10er-Karte</th></tr>
               </thead>
               <tbody role="rowgroup">
-                <tr role="row"><td role="cell">30 Minuten</td><td role="cell">€350</td></tr>
-                <tr role="row"><td role="cell">45 Minuten</td><td role="cell">€425</td></tr>
-                <tr role="row"><td role="cell">60 Minuten</td><td role="cell">€500</td></tr>
+                <tr role="row"><td role="cell">30 Minuten</td><td role="cell">350&nbsp;€</td></tr>
+                <tr role="row"><td role="cell">45 Minuten</td><td role="cell">425&nbsp;€</td></tr>
+                <tr role="row"><td role="cell">60 Minuten</td><td role="cell">500&nbsp;€</td></tr>
               </tbody>
             </table>
             <table class="price-table overlay__text" role="table" aria-labelledby="prices-single">
@@ -242,9 +246,10 @@
                 <tr role="row"><th role="columnheader" scope="colgroup" colspan="2" id="prices-single">Einzelstunden</th></tr>
               </thead>
               <tbody role="rowgroup">
-                <tr role="row"><td role="cell">30 Minuten</td><td role="cell">€40</td></tr>
-                <tr role="row"><td role="cell">45 Minuten</td><td role="cell">€55</td></tr>
-                <tr role="row"><td role="cell">60 Minuten</td><td role="cell">€65</td></tr>
+                <tr role="row"><td role="cell">Probestunde</td><td role="cell">kostenlos</td></tr>
+                <tr role="row"><td role="cell">30 Minuten</td><td role="cell">40&nbsp;€</td></tr>
+                <tr role="row"><td role="cell">45 Minuten</td><td role="cell">55&nbsp;€</td></tr>
+                <tr role="row"><td role="cell">60 Minuten</td><td role="cell">65&nbsp;€</td></tr>
               </tbody>
             </table>
           </div>
@@ -269,7 +274,7 @@
           <li>
             <a class="contact-link contact-link--phone" href="tel:+491781673433">
               <img class="contact-link__icon" src="assets/img/icons/phone.svg" alt="Telefon" width="22" height="22">
-              <span>+49 1781673433</span>
+              <span>+49 178 1673433</span>
             </a>
           </li>
           <li>

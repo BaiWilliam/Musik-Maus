@@ -173,7 +173,8 @@
    - Skickas till FormSubmit (formsubmit.co) med fetch, så att sidan inte laddas om.
      FormSubmit skickar det vidare till e-postadressen i formulärets action. Utan
      JavaScript skickas det som vanligt och FormSubmit visar sin egen sida.
-   - Egen validering med tydliga meddelanden under fälten (texterna står i formulärets
+   - Egen validering med tydliga meddelanden under fälten: e-post eller telefon (minst ett
+     av dem) och ett meddelande (texterna står i formulärets
      data-msg-*-attribut, så att varje språksida har sina egna).
    - Lyckas det döljs fälten och ett tack visas; annars visas ett felmeddelande med e-postadressen. */
 
@@ -184,6 +185,7 @@
 
   function setup(form) {
     var email = form.elements.email;
+    var phone = form.elements.phone;
     var message = form.elements.message;
     var button = form.querySelector(".form-button");
     var buttonText = button.textContent;
@@ -193,11 +195,22 @@
 
     form.noValidate = true;
 
+    /* Telefon: siffror med valfria +, mellanslag, -, /, punkt och parenteser, minst 6 siffror */
+    function phoneLooksValid(value) {
+      return /^[+\d][\d\s\-\/().]*$/.test(value) && value.replace(/\D/g, "").length >= 6;
+    }
+
+    /* E-post eller telefon (eller båda) måste fyllas i. Saknas båda visas felet under e-posten. */
     function problem(input) {
-      if (!input.value.trim()) {
-        return input === email ? form.dataset.msgEmailMissing : form.dataset.msgMessageMissing;
+      var value = input.value.trim();
+      if (input === message) return value ? "" : form.dataset.msgMessageMissing;
+      if (input === email) {
+        if (!value) return phone.value.trim() ? "" : form.dataset.msgContactMissing;
+        return input.validity.typeMismatch ? form.dataset.msgEmailInvalid : "";
       }
-      if (input.validity.typeMismatch) return form.dataset.msgEmailInvalid;
+      if (input === phone) {
+        return !value || phoneLooksValid(value) ? "" : form.dataset.msgPhoneInvalid;
+      }
       return "";
     }
 
@@ -217,9 +230,11 @@
     }
 
     /* Ett fält som har fått ett fel kontrolleras igen medan man skriver */
-    [email, message].forEach(function (input) {
+    [email, phone, message].forEach(function (input) {
       input.addEventListener("input", function () {
         if (input.hasAttribute("aria-invalid")) check(input);
+        /* Skriver man ett telefonnummer försvinner felet "e-post eller telefon saknas" */
+        if (input === phone && email.hasAttribute("aria-invalid")) check(email);
       });
     });
 
@@ -232,21 +247,28 @@
       event.preventDefault();
       failure.hidden = true;
 
-      var emailOk = check(email);
-      var messageOk = check(message);
-      if (!emailOk || !messageOk) {
-        (emailOk ? message : email).focus();
+      var results = [email, phone, message].map(function (input) {
+        return { input: input, ok: check(input) };
+      });
+      var firstBad = results.filter(function (r) { return !r.ok; })[0];
+      if (firstBad) {
+        firstBad.input.focus();
         return;
       }
 
       button.disabled = true;
       button.textContent = form.dataset.msgSending;
 
+      /* Tomma kontaktfält skickas inte med (FormSubmit använder fältet "email" som svarsadress) */
+      var data = new FormData(form);
+      if (!email.value.trim()) data.delete("email");
+      if (!phone.value.trim()) data.delete("phone");
+
       /* FormSubmits AJAX-adress: formsubmit.co/ajax/<adress>. Svaret är JSON med
          success "true" eller "false" (t.ex. innan adressen är aktiverad) och ett meddelande. */
       fetch(form.action.replace("formsubmit.co/", "formsubmit.co/ajax/"), {
         method: "POST",
-        body: new FormData(form),
+        body: data,
         headers: { Accept: "application/json" }
       })
         .then(function (response) {

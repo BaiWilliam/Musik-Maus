@@ -130,8 +130,9 @@ Varje steg avslutas med en kontroll i webbläsaren mot Figma (402 och 1440 px) o
 - **Riktiga texter (december 2026):** About me på båda språken (engelskan översatt från tyskan), ingressen på Book a session på båda språken, tyska rubriken och menyn ”probestunde buchen” (på mobil två rader, på desktop centrerad under ikonen).
 - **Prices:** fyra tabeller med riktiga priser (regelbunden undervisning, 5er-/10er-kort, enstaka lektioner) i stället för Figmas enda tabell. Tabellen är centrerad på mobil. På desktop är avstånden tätare än i Figma så att allt får plats utan att scrolla.
 - **Formulärfälten** har Clash Grotesk Light i samma storlek och radavstånd som brödtexten (Figma: Indie Flower 16).
-- **Kontakt:** +49 1781673433 och musikmausberlin@gmail.com (även i formulärets felmeddelande).
+- **Kontakt:** +49 178 1673433 och musikmausberlin@gmail.com (även i formulärets felmeddelande).
 - **Formuläret skickas via FormSubmit** (formsubmit.co) till musikmausberlin@gmail.com i stället för Formspree. Inget konto, men adressen måste aktiveras en gång via länken FormSubmit mejlar efter första meddelandet. Se README.
+- **Genomgång (december 2026):** ”Die Musik Maus” / ”The Musik Maus” i brödtext. Engelska rubriken och menyn ”book a trial lesson” (två rader på mobil, centrerad på desktop, som på tyska). ”E-Mail” på tyska. Formuläret har ett telefonfält: e-post eller telefon (minst ett) måste fyllas i. Prices: ”5er-Karte”/”10er-Karte”, tyska priser som ”98 €”, och en rad ”Probestunde – kostenlos” / ”Trial lesson – free”; på desktop är det därför 30 under rubriken och 14 mellan tabellerna.
 
 ## Öppna frågor för senare
 

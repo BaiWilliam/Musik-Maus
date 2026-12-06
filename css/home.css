@@ -257,17 +257,23 @@ a.lang__option:focus-visible {
     font-size: calc(24 * var(--u));
   }
 
-  /* Avvikelse: "probestunde buchen" är 203 px bred men kolumnen bara 189, så den tyska
-     etiketten bryts på två rader. Tätare radavstånd (1,1) så att rutan blir nästan lika
+  /* Avvikelse: "probestunde buchen" (203 px) och "book a trial lesson" är bredare än
+     kolumnen (189), så etiketten bryts på två rader. Tätare radavstånd (1,1) så att rutan blir nästan lika
      hög som "über mich" och sidan inte börjar scrolla. Raden ställs mot överkanten, så
      att ikonerna i den står i jämnhöjd. */
-  .menu:lang(de) {
+  .menu {
     align-items: start;
   }
 
-  .menu__item--book:lang(de) .menu__label {
+  .menu__item--book .menu__label {
     white-space: normal;
     line-height: 1.1;
+  }
+
+  /* Engelska: "book a trial lesson" ryms nästan på en rad (189) men når då skärmkanten,
+     så "trial lesson" läggs alltid på en egen rad, som på tyska. */
+  .menu__line {
+    display: block;
   }
 
   /* SVG:erna är 0,25 px större än sin ruta åt alla håll (linjerna går utanför) */
@@ -472,14 +478,14 @@ a.lang__option:focus-visible {
     height: calc(120 * var(--u));
   }
 
-  /* "probestunde buchen" är bredare än rutan (198): ikonen och etiketten centreras, så
+  /* "probestunde buchen" och "book a trial lesson" är bredare än rutan (198): ikonen och etiketten centreras, så
      att texten sticker ut lika mycket åt båda hållen i stället för bara åt höger.
      Rutans bredd är densamma, så de andra menyknapparna står kvar. */
-  .menu__item--book:lang(de) {
+  .menu__item--book {
     align-items: center;
   }
 
-  .menu__item--book:lang(de) .menu__label {
+  .menu__item--book .menu__label {
     width: max-content;
   }
 

@@ -170,10 +170,10 @@
     --table-line: 1px;
   }
 
-  /* Avvikelse: 44 under rubriken (Figma: 64), så att alla fyra pristabellerna får plats */
+  /* Avvikelse: 30 under rubriken (Figma: 64), så att alla fyra pristabellerna får plats */
   .overlay--prices .overlay__content {
     width: calc(490 * var(--u));
-    gap: calc(44 * var(--u));
+    gap: calc(30 * var(--u));
   }
 
   /* Avvikelse: 24 mellan "piano and singing" och tabellen (Figma: 18), som på mobil */
@@ -181,9 +181,9 @@
     gap: calc(24 * var(--u));
   }
 
-  /* 20 mellan tabellerna (mobil 24), så att alla fyra får plats på en skärm */
+  /* 14 mellan tabellerna (mobil 24), så att alla fyra får plats på en skärm */
   .price-groups {
-    gap: calc(20 * var(--u));
+    gap: calc(14 * var(--u));
   }
 
   /* Avvikelse: 60 px längre till höger än i Figma (336) */
@@ -283,8 +283,7 @@
     width: calc(489 * var(--u));
   }
 
-  /* Platshållaren står på en rad i Figma. Vår Indie Flower är lite bredare (532 mot 518 px),
-     så högerpaddingen är 40 i stället för 64 för att den ska få plats. */
+  /* Avvikelse: högerpadding 40 (Figma: 64), så att platshållaren får mer plats per rad */
   .overlay--book .field--message {
     padding-right: calc(40 * var(--u));
   }

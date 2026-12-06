@@ -44,6 +44,7 @@ Formuläret på *book a session* / *probestunde buchen* skickas via [FormSubmit]
 - **Aktivering:** första gången någon skickar formuläret från musikmaus.de mejlar FormSubmit en aktiveringslänk till adressen. Tills länken är klickad kommer inga meddelanden fram och formuläret visar felmeddelandet med e-postadressen.
 - **Byta adress:** ändra adressen i `action` på båda sidorna (och aktivera igen).
 - **Dölja adressen:** efter aktiveringen skickar FormSubmit en slumpad sträng som kan ersätta e-postadressen i `action`.
+- **Fält:** e-post och telefon (minst ett av dem måste fyllas i) och meddelande. Tomma kontaktfält skickas inte med. FormSubmit använder fältet `email` som svarsadress.
 - Med JavaScript skickas formuläret till `formsubmit.co/ajax/…` utan omladdning (`js/main.js`). Dolda fält: `_subject` (ämnesrad), `_template=table` (mejlets layout) och spamfällan `_honey`.
 
 ## Publicering

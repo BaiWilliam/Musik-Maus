@@ -91,7 +91,7 @@
               <img src="../assets/img/icons/book-mobile.svg" alt="" width="137" height="102">
             </picture>
           </span>
-          <span class="menu__label">book a session</span>
+          <span class="menu__label">book a <span class="menu__line">trial&nbsp;lesson</span></span>
         </a>
         <a class="menu__item menu__item--prices" href="#prices">
           <span class="menu__icon">
@@ -131,7 +131,7 @@
       <div class="overlay__content">
         <h2 class="overlay__title" id="about-title">about me</h2>
         <div class="overlay__body overlay__text">
-          <p>Musik Maus comes to your home and brings the joy of music along!</p>
+          <p>The Musik Maus comes to your home and brings the joy of music along!</p>
           <p>With sensitivity, professional expertise and a big dose of enthusiasm, I accompany children and adults on their very own musical journey.</p>
           <p>It is about much more than learning piano and singing: a holistic musical foundation trains the ear, the sense of rhythm, the voice and body awareness, and opens up the joy of your own musical expression.</p>
           <p>In an appreciative and trusting atmosphere, we create space to try things out, grow and flourish. Along the way, we strengthen not only musical skills but also self-confidence, body awareness and personal development.</p>
@@ -154,25 +154,29 @@
       </a>
       <div class="overlay__content">
         <div class="book__header">
-          <h2 class="overlay__title" id="book-title">book a session</h2>
-          <p class="overlay__text">To arrange a free trial lesson, please message us with your availabilities, email and/or phone number.</p>
+          <h2 class="overlay__title" id="book-title">book a trial lesson</h2>
+          <p class="overlay__text">Please write a message with your availability, contact number and/or email below.</p>
         </div>
         <!-- FormSubmit (formsubmit.co) skickar meddelandet vidare till e-postadressen i action.
              Med JavaScript skickas det via formsubmit.co/ajax/ (se main.js), utan visas FormSubmits egen sida. -->
         <form class="book-form" action="https://formsubmit.co/musikmausberlin@gmail.com" method="POST" aria-labelledby="book-form-title"
-              data-msg-email-missing="Please enter your email address."
+              data-msg-contact-missing="Please enter your email address or phone number."
+              data-msg-phone-invalid="Please enter a valid phone number, e.g. +49&nbsp;170&nbsp;1234567."
               data-msg-email-invalid="Please enter a valid email address, e.g. name@example.com."
               data-msg-message-missing="Please tell me a little about what you want to learn."
               data-msg-sending="sending…">
           <h3 class="overlay__subtitle" id="book-form-title">email me</h3>
           <div class="book-form__fields">
-            <input type="hidden" name="_subject" value="New request from musikmaus (EN)">
+            <input type="hidden" name="_subject" value="New request from musik maus (EN)">
             <input type="hidden" name="_template" value="table">
             <!-- Fälla för spam-robotar: dold för människor, FormSubmit kastar meddelanden där den är ifylld -->
             <input class="book-form__trap" type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true">
             <label class="visually-hidden" for="book-email">Your email address</label>
-            <input class="field field--email" id="book-email" name="email" type="email" autocomplete="email" placeholder="Enter your email" required>
+            <input class="field field--email" id="book-email" name="email" type="email" autocomplete="email" placeholder="Enter your email">
             <p class="field-error" id="book-email-error" hidden></p>
+            <label class="visually-hidden" for="book-phone">Your phone number</label>
+            <input class="field field--phone" id="book-phone" name="phone" type="tel" autocomplete="tel" placeholder="Enter your phone number">
+            <p class="field-error" id="book-phone-error" hidden></p>
             <div class="book-form__message">
               <label class="visually-hidden" for="book-message">Your message</label>
               <textarea class="field field--message" id="book-message" name="message" placeholder="Describe what you want to learn, your current level and when you are available." required></textarea>
@@ -242,6 +246,7 @@
                 <tr role="row"><th role="columnheader" scope="colgroup" colspan="2" id="prices-single">Single lessons</th></tr>
               </thead>
               <tbody role="rowgroup">
+                <tr role="row"><td role="cell">Trial lesson</td><td role="cell">free</td></tr>
                 <tr role="row"><td role="cell">30 minutes</td><td role="cell">€40</td></tr>
                 <tr role="row"><td role="cell">45 minutes</td><td role="cell">€55</td></tr>
                 <tr role="row"><td role="cell">60 minutes</td><td role="cell">€65</td></tr>
@@ -269,7 +274,7 @@
           <li>
             <a class="contact-link contact-link--phone" href="tel:+491781673433">
               <img class="contact-link__icon" src="../assets/img/icons/phone.svg" alt="Phone" width="22" height="22">
-              <span>+49 1781673433</span>
+              <span>+49 178 1673433</span>
             </a>
           </li>
           <li>

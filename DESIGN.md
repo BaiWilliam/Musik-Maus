@@ -78,7 +78,7 @@ Gemensamt: vit bakgrund, ram 2 px `#3B3B3B`, padding 64, `space-between` mellan 
 
 **Pristabell i Figma:** grid 2 kolumner (fit-content), gap 120 / 24, padding 0 48. Rubrikrad över båda kolumnerna med linje 1 px under (0,5 px på mobil), padding 8 0, `space-between`. Rader: 30min · 25€, 45 min · 45€, 60 min · 55€.
 
-**Pristabeller på sidan (riktiga priser):** fyra tabeller under ”piano and singing”: regelbunden undervisning (€98 / 138 / 178 i månaden för 30 / 45 / 60 min i veckan), 5er-kort (€175 / 212 / 250), 10er-kort (€350 / 425 / 500) och enstaka lektioner (€40 / 55 / 65). Varje tabell: rubrikrad med linje under (10 mellan rubriken och linjen, 10 mellan linjen och första raden), längd till vänster, pris högerställt, radavstånd 6, padding 0 48 (mobil 0 24, så att de står i mitten). Mellan tabellerna 20 på desktop, 24 på mobil. På desktop är det 44 under ”preise”/”prices” (Figma 64) så att allt får plats utan att scrolla.
+**Pristabeller på sidan (riktiga priser):** fyra tabeller under ”piano and singing”: regelbunden undervisning (98 / 138 / 178 € i månaden för 30 / 45 / 60 min i veckan), 5er-Karte (175 / 212 / 250 €), 10er-Karte (350 / 425 / 500 €) och enstaka lektioner (provlektion gratis, 40 / 55 / 65 €). Priserna skrivs ”98 €” på tyska och ”€98” på engelska. Varje tabell: rubrikrad med linje under (10 mellan rubriken och linjen, 10 mellan linjen och första raden), längd till vänster, pris högerställt, radavstånd 6, padding 0 48 (mobil 0 24, så att de står i mitten). Mellan tabellerna 14 på desktop, 24 på mobil. På desktop är det 30 under ”preise”/”prices” (Figma 64) så att allt får plats utan att scrolla.
 
 **Fält:** kant 1 px svart, radie 14. E-post: padding 5 200 5 10. Meddelande: padding 5 64 120 10.
 
@@ -100,16 +100,17 @@ Gemensamt: ram 1 px, padding 24, grid 2 kolumner (gap 10/16). Stängknapp kolumn
 | | EN | DE |
 | --- | --- | --- |
 | Undertitel | Music lessons online and in Berlin | Musikunterricht online und in Berlin |
-| Nav | about me · book a session · prices · contact | über mich · probestunde buchen · preise · kontakt |
+| Nav | about me · book a trial lesson (Figma: book a session) · prices · contact | über mich · probestunde buchen · preise · kontakt |
 | Språk | deutsch · english | deutsch · english |
 | Prices H3 | piano and singing | klavier und gesang |
 | Tabellrubriker | Length · Price | Dauer · Preis |
 | Book H3 | email me | schreib mir |
 | E-postfält | Enter your email (Figma: enter your email) | Deine E-Mail-Adresse (Figma: deine e-mail-adresse) |
+| Telefonfält (inte i Figma) | Enter your phone number | Deine Telefonnummer |
 | Meddelandefält | Describe what you want to learn, your current level and when you are available. | Beschreibe, was du lernen möchtest, wie dein aktuelles Niveau ist und wann du Zeit hast. |
-| Kontakt | +49 1781673433 · musikmausberlin@gmail.com (Figma: +45 235682984 · musikmaus@gmail.com) | samma |
+| Kontakt | +49 178 1673433 · musikmausberlin@gmail.com (Figma: +45 235682984 · musikmaus@gmail.com) | samma |
 
-About me har riktig text på båda språken (engelskan översatt från tyskan). Book a session har riktig ingress på båda språken. På tyska heter rubriken ”probestunde buchen”, och menyn säger likadant (på mobil bryts etiketten på två rader, ”probestunde” / ”buchen”, med radavstånd 1,1).
+About me har riktig text på båda språken (engelskan översatt från tyskan). Book a session har riktig ingress på båda språken. Rubriken och menyn heter ”probestunde buchen” / ”book a trial lesson”. På mobil bryts menyetiketten på två rader (”probestunde” / ”buchen”, ”book a” / ”trial lesson”) med radavstånd 1,1; på desktop står den centrerad under ikonen. I brödtext heter sajten ”Die Musik Maus” / ”The Musik Maus”, som namn ”musik maus”.
 
 ## Grafik (`assets/img/`)
 

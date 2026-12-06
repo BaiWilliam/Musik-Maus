@@ -1,7 +1,8 @@
 /* Formulär (Book a session). Mått i --u (se overlay.css).
-   Figma: 1 px svart ram, hörnradie 14, ingen fyllning, Indie Flower 16 px (radhöjd 23),
-   svart platshållartext, padding 5 / 10 till texten.
-   Skicka-knappen, felmeddelanden och tack-meddelandet finns inte i Figma: de följer fältens stil. */
+   Figma: 1 px svart ram, hörnradie 14, ingen fyllning, svart platshållartext, padding 5 / 10
+   till texten. Texten är Clash Grotesk som brödtexten (Figma: Indie Flower 16).
+   Inte i Figma: telefonfältet (samma stil som e-postfältet), skicka-knappen, felmeddelanden
+   och tack-meddelandet. De följer fältens stil. */
 
 .field {
   display: block;
@@ -25,8 +26,9 @@
   opacity: 1;
 }
 
-/* E-post: en rad, 35 hög */
-.field--email {
+/* E-post och telefon: en rad, 35 hög */
+.field--email,
+.field--phone {
   width: calc(var(--email-w) * var(--u));
   max-width: 100%;
   height: calc(10 * var(--u) + 2px + max(23px, calc(23 * var(--u))));  /* 35 vid 1 --u */
