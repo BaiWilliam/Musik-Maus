@@ -105,7 +105,7 @@ Gemensamt: ram 1 px, padding 24, grid 2 kolumner (gap 10/16). Stängknapp kolumn
 | Prices H3 | piano and singing | klavier und gesang |
 | Tabellrubriker | Length · Price | Dauer · Preis |
 | Book H3 | email me | schreib mir |
-| E-postfält | Enter your email (Figma: enter your email) | deine e-mail-adresse |
+| E-postfält | Enter your email (Figma: enter your email) | Deine E-Mail-Adresse (Figma: deine e-mail-adresse) |
 | Meddelandefält | Describe what you want to learn, your current level and when you are available. | Beschreibe, was du lernen möchtest, wie dein aktuelles Niveau ist und wann du Zeit hast. |
 | Kontakt | +49 1781673433 · musikmausberlin@gmail.com (Figma: +45 235682984 · musikmaus@gmail.com) | samma |
 
