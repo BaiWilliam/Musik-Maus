@@ -78,7 +78,7 @@
    Varje tabell: rubrikrad över båda kolumnerna med en linje under, sedan rader med
    längd till vänster och pris till höger. Tabellerna är lika breda och 48 px (mobil 24)
    in från kanten på båda sidor. Figma har bara en tabell (Length/Price, 3 rader, 24
-   mellan raderna); här är raderna tätare (6) så att alla fyra får plats på desktop. */
+   mellan raderna); här är raderna tätare (6, desktop 4) så att alla fyra får plats på desktop. */
 .price-groups {
   align-self: stretch;
   display: flex;
@@ -141,6 +141,10 @@
     gap: calc(24 * var(--u));
   }
 
+  .price-groups {
+    gap: calc(32 * var(--u));
+  }
+
   /* Tabellerna 24 in från kanten på båda sidor, så att de står i mitten */
   .price-table {
     padding: 0 calc(24 * var(--u));
@@ -170,10 +174,10 @@
     --table-line: 1px;
   }
 
-  /* Avvikelse: 30 under rubriken (Figma: 64), så att alla fyra pristabellerna får plats */
+  /* Avvikelse: 24 under rubriken (Figma: 64), så att alla fyra pristabellerna får plats */
   .overlay--prices .overlay__content {
     width: calc(490 * var(--u));
-    gap: calc(30 * var(--u));
+    gap: calc(24 * var(--u));
   }
 
   /* Avvikelse: 24 mellan "piano and singing" och tabellen (Figma: 18), som på mobil */
@@ -181,9 +185,14 @@
     gap: calc(24 * var(--u));
   }
 
-  /* 14 mellan tabellerna (mobil 24), så att alla fyra får plats på en skärm */
+  /* 25 mellan tabellerna (mobil 32). För att allt ska få plats på en skärm är raderna
+     i tabellerna tätare än på mobil (4 i stället för 6). */
   .price-groups {
-    gap: calc(14 * var(--u));
+    gap: calc(25 * var(--u));
+  }
+
+  .price-table {
+    row-gap: calc(4 * var(--u));
   }
 
   /* Avvikelse: 60 px längre till höger än i Figma (336) */
