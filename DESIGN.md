@@ -76,7 +76,9 @@ Gemensamt: vit bakgrund, ram 2 px `#3B3B3B`, padding 64, `space-between` mellan 
 | Book a session | gap 64. Header 489 brett (H2 + ingress, gap 36), formulär gap 24: H3 ”email me”, fält gap 18 | `book.svg` (metronom), 706×844, ej roterad, left 767 top 150 |
 | Contact | bredd 489, gap 36. H2 + uppgifter (252 brett, gap 36): ikon + text, gap 36 | `contact.svg` (mikrofon), 1627×767, `scaleY(-1) rotate(154.94°)`, box left −17 top 75 (1799×1384) |
 
-**Pristabell:** grid 2 kolumner (fit-content), gap 120 / 24, padding 0 48. Rubrikrad över båda kolumnerna med linje 1 px under (0,5 px på mobil), padding 8 0, `space-between`. Rader: 30min · 25€, 45 min · 45€, 60 min · 55€.
+**Pristabell i Figma:** grid 2 kolumner (fit-content), gap 120 / 24, padding 0 48. Rubrikrad över båda kolumnerna med linje 1 px under (0,5 px på mobil), padding 8 0, `space-between`. Rader: 30min · 25€, 45 min · 45€, 60 min · 55€.
+
+**Pristabeller på sidan (riktiga priser):** fyra tabeller under ”piano and singing”: regelbunden undervisning (€98 / 138 / 178 i månaden för 30 / 45 / 60 min i veckan), 5er-kort (€175 / 212 / 250), 10er-kort (€350 / 425 / 500) och enstaka lektioner (€40 / 55 / 65). Varje tabell: rubrikrad med linje under (padding-bottom 6), längd till vänster, pris högerställt, radavstånd 6, 24 mellan tabellerna, padding 0 48 (mobil 0 24, så att de står i mitten).
 
 **Fält:** kant 1 px svart, radie 14. E-post: padding 5 200 5 10. Meddelande: padding 5 64 120 10.
 
@@ -89,7 +91,7 @@ Gemensamt: ram 1 px, padding 24, grid 2 kolumner (gap 10/16). Stängknapp kolumn
 | Sida | Illustration (mobil) |
 | --- | --- |
 | About me | `about-mobile.svg`, 306.9×287, rotate −15.47°, box left 14.5 top 529.5 (372.4×358.5) |
-| Prices | `prices-mobile.svg`, 390.2×284.1, `scaleY(-1) rotate(-164.03°)`, box left −26.5 top 514.5 (453.3×380.5). Innehåll gap 36, block gap 24. Pristabellen är centrerad (avvikelse från Figma) |
+| Prices | `prices-mobile.svg`, 390.2×284.1, `scaleY(-1) rotate(-164.03°)`, box left −26.5 top 514.5 (453.3×380.5). Innehåll gap 36, block gap 24. |
 | Book a session | `book-mobile.svg`, 242×289, ej roterad, left 79.5 top 581.5 (DE: top 592.5). Meddelandefältet är 100 % brett |
 | Contact | `contact-mobile.svg`, 671.5×316.5, `scaleY(-1) rotate(154.94°)`, box left −179.5 top 421.5 (742.4×571.2) |
 
