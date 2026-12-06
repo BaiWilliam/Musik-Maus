@@ -14,7 +14,8 @@
   font-weight: 300;
   /* Samma storlek som brödtexten ovanför (.overlay__text): 20 på desktop, 16 på mobil */
   font-size: max(14px, calc(var(--fs-text-u) * var(--u)));
-  line-height: max(23px, calc(23 * var(--u)));
+  /* Samma radavstånd som brödtexten. Fältens höjd är satt för sig och ändras inte. */
+  line-height: 1.25;
   padding: calc(5 * var(--u)) calc(64 * var(--u)) calc(5 * var(--u)) calc(10 * var(--u));
   appearance: none;
 }
