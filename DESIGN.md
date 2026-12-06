@@ -107,7 +107,7 @@ Gemensamt: ram 1 px, padding 24, grid 2 kolumner (gap 10/16). Stängknapp kolumn
 | Meddelandefält | Describe what you want to learn, your current level and when you are available. | Beschreibe, was du lernen möchtest, wie dein aktuelles Niveau ist und wann du Zeit hast. |
 | Kontakt | +45 235682984 · musikmaus@gmail.com | samma |
 
-About me-texten är lorem ipsum på båda språken, liksom Book a session-ingressen på engelska. På tyska heter Book a session-rubriken ”probestunde buchen” med en riktig ingress, och menyn säger likadant (på mobil bryts etiketten på två rader, ”probestunde” / ”buchen”, med radavstånd 1,1).
+About me-texten är lorem ipsum på båda språken. Book a session har riktig ingress på båda språken. På tyska heter rubriken ”probestunde buchen”, och menyn säger likadant (på mobil bryts etiketten på två rader, ”probestunde” / ”buchen”, med radavstånd 1,1).
 
 ## Grafik (`assets/img/`)
 
