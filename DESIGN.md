@@ -98,7 +98,7 @@ Gemensamt: ram 1 px, padding 24, grid 2 kolumner (gap 10/16). Stängknapp kolumn
 | | EN | DE |
 | --- | --- | --- |
 | Undertitel | Music lessons online and in Berlin | Musikunterricht online und in Berlin |
-| Nav | about me · book a session · prices · contact | über mich · stunde buchen · preise · kontakt |
+| Nav | about me · book a session · prices · contact | über mich · probestunde buchen · preise · kontakt |
 | Språk | deutsch · english | deutsch · english |
 | Prices H3 | piano and singing | klavier und gesang |
 | Tabellrubriker | Length · Price | Dauer · Preis |
@@ -107,7 +107,7 @@ Gemensamt: ram 1 px, padding 24, grid 2 kolumner (gap 10/16). Stängknapp kolumn
 | Meddelandefält | Describe what you want to learn, your current level and when you are available. | Beschreibe, was du lernen möchtest, wie dein aktuelles Niveau ist und wann du Zeit hast. |
 | Kontakt | +45 235682984 · musikmaus@gmail.com | samma |
 
-About me-texten är lorem ipsum på båda språken, liksom Book a session-ingressen på engelska. På tyska heter Book a session-rubriken ”probestunde buchen” med en riktig ingress (menyn säger fortfarande ”stunde buchen”).
+About me-texten är lorem ipsum på båda språken, liksom Book a session-ingressen på engelska. På tyska heter Book a session-rubriken ”probestunde buchen” med en riktig ingress, och menyn säger likadant (etiketten är 22 px i stället för 24 på mobil för att få plats).
 
 ## Grafik (`assets/img/`)
 
