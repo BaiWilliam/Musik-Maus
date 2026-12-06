@@ -9,7 +9,9 @@
   border-radius: calc(14 * var(--u));
   background: transparent;
   color: var(--color-text);
-  font-family: var(--font-hand);
+  /* Avvikelse: Clash Grotesk Light som brödtexten (Figma har Indie Flower) */
+  font-family: var(--font-text);
+  font-weight: 300;
   /* Minst 16 px: mindre text i fält får iPhone att zooma in sidan när man skriver */
   font-size: max(16px, calc(16 * var(--u)));
   line-height: max(23px, calc(23 * var(--u)));
