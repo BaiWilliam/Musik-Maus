@@ -133,6 +133,7 @@ Varje steg avslutas med en kontroll i webbläsaren mot Figma (402 och 1440 px) o
 - **Kontakt:** +49 178 1673433 och musikmausberlin@gmail.com (även i formulärets felmeddelande).
 - **Formuläret skickas via FormSubmit** (formsubmit.co) till musikmausberlin@gmail.com i stället för Formspree. Inget konto, men adressen måste aktiveras en gång via länken FormSubmit mejlar efter första meddelandet. Se README.
 - **Genomgång (december 2026):** ”Die Musik Maus” / ”The Musik Maus” i brödtext. Engelska rubriken och menyn ”book a trial lesson” (två rader på mobil, centrerad på desktop, som på tyska). ”E-Mail” på tyska. Formuläret har ett telefonfält: e-post eller telefon (minst ett) måste fyllas i. Prices: ”5er-Karte”/”10er-Karte”, tyska priser som ”98 €”, och en rad ”Probestunde – kostenlos” / ”Trial lesson – free”; Mer luft mellan tabellerna: 25 på desktop och 32 på mobil; på desktop är det därför 24 under rubriken och 4 mellan raderna i tabellerna, så att allt får plats.
+- **Startsidan, engelska, desktop:** kalenderteckningen vid ”book a trial lesson” är flyttad 17,5 px åt höger, så att själva kalendern (utan pennan) står mitt under texten.
 
 ## Öppna frågor för senare
 

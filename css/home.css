@@ -489,6 +489,13 @@ a.lang__option:focus-visible {
     width: max-content;
   }
 
+  /* Engelska: kalendern (0–136 av teckningens 171) står mitt under "book a trial lesson".
+     Pennan till höger räknas inte, annars ser kalendern ut att stå för långt åt vänster.
+     Bara förskjutning (transform), så att inget annat flyttar sig. */
+  .menu__item--book:lang(en) .menu__icon {
+    transform: translateX(calc(17.5 * var(--u)));
+  }
+
   .menu__item--prices {
     width: calc(115 * var(--u));
     gap: calc(7 * var(--u));
