@@ -12,8 +12,8 @@
   /* Avvikelse: Clash Grotesk Light som brödtexten (Figma har Indie Flower) */
   font-family: var(--font-text);
   font-weight: 300;
-  /* Minst 16 px: mindre text i fält får iPhone att zooma in sidan när man skriver */
-  font-size: max(16px, calc(16 * var(--u)));
+  /* Samma storlek som brödtexten ovanför (.overlay__text): 20 på desktop, 16 på mobil */
+  font-size: max(14px, calc(var(--fs-text-u) * var(--u)));
   line-height: max(23px, calc(23 * var(--u)));
   padding: calc(5 * var(--u)) calc(64 * var(--u)) calc(5 * var(--u)) calc(10 * var(--u));
   appearance: none;
@@ -131,4 +131,13 @@
 /* hidden ska vinna över display: flex på fältgruppen */
 .book-form [hidden] {
   display: none;
+}
+
+/* På pekskärmar minst 16 px: mindre text i fält får iPhone att zooma in sidan när man
+   skriver. Påverkar bara telefoner smalare än 402 px, där fälten då blir upp till 1 px
+   större än brödtexten. */
+@media (pointer: coarse) {
+  .field {
+    font-size: max(16px, calc(var(--fs-text-u) * var(--u)));
+  }
 }

@@ -22,7 +22,7 @@ DE-framesen har samma layout och grafik som EN, bara andra texter.
 | H2 (undersidans rubrik) | Indie Flower 400, lh normal | 48 | 32 |
 | H3 (nav, ”email me”, ”piano and singing”) | Indie Flower 400 | 32 | 24 |
 | Undertitel, språkväxlare | Indie Flower 400 | 24 | 16 |
-| Fält-platshållare | Indie Flower 400 i Figma; på sidan **Clash Grotesk Light 300** som brödtexten | 16 | 16 |
+| Fält-platshållare | Indie Flower 400 i Figma; på sidan **Clash Grotesk Light 300** och samma storlek som brödtexten | 16 (sidan: 20) | 16 |
 | Brödtext, pristabell, kontaktuppgifter | **Clash Grotesk Light 300** | 20 | 16 |
 
 `line-height: normal` överallt utom titeln (`1`).
