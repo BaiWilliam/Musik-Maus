@@ -81,7 +81,7 @@ Varje steg avslutas med en kontroll i webbläsaren mot Figma (402 och 1440 px) o
 - [x] **10. Contact:** telefon (`tel:`) och e-post (`mailto:`) med ikoner – desktop + mobil. Varje rad är en hel länk (ikon + text). Ikonerna har alt-texten "Phone"/"Email" så att skärmläsare säger vad det är. Understrykning vid hover (saknas i Figma). Mikrofonteckningen har en egen mobilfil som väljs med `<picture>`.
 - [x] **11. Formulär:** skicka-knapp (saknas i Figma), Formspree-koppling (platshållare tills du har ett konto), validering, tack- och felmeddelande.
   - *Skicka-knappen* ("send") ligger i meddelandefältets tomma nedre högra hörn, i fältens stil (ram, hörnradie 14, Indie Flower). Den blir svart vid hover/fokus. Då ändras inget i Figmas layout.
-  - *Formspree:* `action="https://formspree.io/f/YOUR_FORM_ID"` i `en/index.html` (och rot-`index.html`, tyska). **Byt `YOUR_FORM_ID`** mot id:t från formspree.io. Tills dess visas felmeddelandet när man skickar. Med JavaScript skickas formuläret med `fetch` utan omladdning. Utan JavaScript skickas det vanligt och Formspree visar sin tack-sida. Ämnesrad via `_subject` och en dold spamfälla (`_gotcha`).
+  - *Formspree* (ursprungligen): ersatt av FormSubmit, se ”Ändringar efter publicering”.
   - *Validering:* egna meddelanden under fälten (tomt fält, ogiltig e-post) med `aria-invalid` och `aria-describedby`. Fokus flyttas till första felet, och felet försvinner när man rättar. Texterna står i formulärets `data-msg-*`, så att varje språk har sina egna.
   - *Tack:* fälten döljs och ett tack visas i H3-stil. *Fel:* ett meddelande med e-postadressen som alternativ.
   - *Avvikelse:* meddelandefältets högerpadding på desktop är 40 i stället för 64, eftersom vår Indie Flower är lite bredare och platshållaren annars bröts på två rader (den står på en rad i Figma).
@@ -127,9 +127,13 @@ Varje steg avslutas med en kontroll i webbläsaren mot Figma (402 och 1440 px) o
 - **About me och Book a session:** pianot och metronomen är nu också SVG från Figma (egen fil för desktop och mobil) i stället för PNG. Båda är mindre och har nya platser: pianot sitter uppe till höger (desktop box 563/−77) och är roterat −15,47°. Metronomen är inte längre spegelvänd och står nere till höger (desktop 767/150). På tyska mobil ligger metronomen 11 px lägre, som i Figma. Alla undersidor har nu SVG-teckningar. Musen på startsidan (mobil) är fortfarande PNG, som i Figma.
 - **Prices:** osten är nu SVG från Figma (`prices.svg` för desktop, `prices-mobile.svg` för mobil) i stället för `prices.png`. Den är mindre och ligger längre ned till höger: desktop box 336/99, mobil 26,5 px utanför vänsterkanten och 100 px under tabellen. Rotationen är −164,03°. Samma på engelska och tyska.
 
+- **Riktiga texter (december 2026):** About me på båda språken (engelskan översatt från tyskan), ingressen på Book a session på båda språken, tyska rubriken och menyn ”probestunde buchen” (på mobil två rader, på desktop centrerad under ikonen).
+- **Prices:** fyra tabeller med riktiga priser (regelbunden undervisning, 5er-/10er-kort, enstaka lektioner) i stället för Figmas enda tabell. Tabellen är centrerad på mobil. På desktop är avstånden tätare än i Figma så att allt får plats utan att scrolla.
+- **Formulärfälten** har Clash Grotesk Light i samma storlek och radavstånd som brödtexten (Figma: Indie Flower 16).
+- **Kontakt:** +49 1781673433 och musikmausberlin@gmail.com (även i formulärets felmeddelande).
+- **Formuläret skickas via FormSubmit** (formsubmit.co) till musikmausberlin@gmail.com i stället för Formspree. Inget konto, men adressen måste aktiveras en gång via länken FormSubmit mejlar efter första meddelandet. Se README.
+
 ## Öppna frågor för senare
 
-- Riktiga texter: About me och ingressen på Book a session är lorem ipsum på båda språken.
-- Prislistan: "30min" saknar mellanslag (de andra är "45 min", "60 min") – stavfel i Figma?
 - Skicka-knappen saknas i Figma: nu "send" i meddelandefältets hörn (steg 11) – okej så?
-- Formspree-konto: byt `YOUR_FORM_ID` i formulärets action när kontot finns.
+- Formuläret: klicka på FormSubmits aktiveringslänk (mejlas till musikmausberlin@gmail.com efter första meddelandet från musikmaus.de).

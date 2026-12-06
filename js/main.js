@@ -170,8 +170,9 @@
 })();
 
 /* Formuläret på Book a session
-   - Skickas till Formspree med fetch, så att sidan inte laddas om. Utan JavaScript
-     skickas det som vanligt och Formspree visar sin egen tack-sida.
+   - Skickas till FormSubmit (formsubmit.co) med fetch, så att sidan inte laddas om.
+     FormSubmit skickar det vidare till e-postadressen i formulärets action. Utan
+     JavaScript skickas det som vanligt och FormSubmit visar sin egen sida.
    - Egen validering med tydliga meddelanden under fälten (texterna står i formulärets
      data-msg-*-attribut, så att varje språksida har sina egna).
    - Lyckas det döljs fälten och ett tack visas; annars visas ett felmeddelande med e-postadressen. */
@@ -238,22 +239,24 @@
         return;
       }
 
-      if (form.action.indexOf("YOUR_FORM_ID") !== -1) {
-        console.warn("Formspree är inte inställt: byt YOUR_FORM_ID i formulärets action.");
-        showFailure();
-        return;
-      }
-
       button.disabled = true;
       button.textContent = form.dataset.msgSending;
 
-      fetch(form.action, {
+      /* FormSubmits AJAX-adress: formsubmit.co/ajax/<adress>. Svaret är JSON med
+         success "true" eller "false" (t.ex. innan adressen är aktiverad) och ett meddelande. */
+      fetch(form.action.replace("formsubmit.co/", "formsubmit.co/ajax/"), {
         method: "POST",
         body: new FormData(form),
         headers: { Accept: "application/json" }
       })
         .then(function (response) {
           if (!response.ok) throw new Error("HTTP " + response.status);
+          return response.json();
+        })
+        .then(function (data) {
+          if (String(data.success) !== "true") {
+            throw new Error("FormSubmit: " + (data.message || "inte skickat"));
+          }
           form.reset();
           fields.hidden = true;
           success.hidden = false;

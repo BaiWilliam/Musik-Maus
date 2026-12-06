@@ -157,8 +157,9 @@
           <h2 class="overlay__title" id="book-title">book a session</h2>
           <p class="overlay__text">To arrange a free trial lesson, please message us with your availabilities, email and/or phone number.</p>
         </div>
-        <!-- Formspree: byt YOUR_FORM_ID mot formulärets id från formspree.io (samma id på /de/) -->
-        <form class="book-form" action="https://formspree.io/f/YOUR_FORM_ID" method="POST" aria-labelledby="book-form-title"
+        <!-- FormSubmit (formsubmit.co) skickar meddelandet vidare till e-postadressen i action.
+             Med JavaScript skickas det via formsubmit.co/ajax/ (se main.js), utan visas FormSubmits egen sida. -->
+        <form class="book-form" action="https://formsubmit.co/musikmausberlin@gmail.com" method="POST" aria-labelledby="book-form-title"
               data-msg-email-missing="Please enter your email address."
               data-msg-email-invalid="Please enter a valid email address, e.g. name@example.com."
               data-msg-message-missing="Please tell me a little about what you want to learn."
@@ -166,8 +167,9 @@
           <h3 class="overlay__subtitle" id="book-form-title">email me</h3>
           <div class="book-form__fields">
             <input type="hidden" name="_subject" value="New request from musikmaus (EN)">
-            <!-- Fälla för spam-robotar: dold för människor, Formspree kastar meddelanden där den är ifylld -->
-            <input class="book-form__trap" type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true">
+            <input type="hidden" name="_template" value="table">
+            <!-- Fälla för spam-robotar: dold för människor, FormSubmit kastar meddelanden där den är ifylld -->
+            <input class="book-form__trap" type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true">
             <label class="visually-hidden" for="book-email">Your email address</label>
             <input class="field field--email" id="book-email" name="email" type="email" autocomplete="email" placeholder="enter your email" required>
             <p class="field-error" id="book-email-error" hidden></p>

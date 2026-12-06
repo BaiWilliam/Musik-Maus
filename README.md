@@ -37,9 +37,14 @@ ruby -run -e httpd . -p 8081
 
 Gå sedan till http://localhost:8081.
 
-## Formulär (Formspree)
+## Formulär (FormSubmit)
 
-Formuläret på *book a session* skickas via [Formspree](https://formspree.io). Skapa ett formulär där och byt sedan `YOUR_FORM_ID` i formulärets `action` i **både** `index.html` (tyska) och `en/index.html`. Tills dess visar formuläret ett felmeddelande med e-postadressen.
+Formuläret på *book a session* / *probestunde buchen* skickas via [FormSubmit](https://formsubmit.co) till `musikmausberlin@gmail.com` (formulärets `action` i **både** `index.html` och `en/index.html`). Inget konto behövs.
+
+- **Aktivering:** första gången någon skickar formuläret från musikmaus.de mejlar FormSubmit en aktiveringslänk till adressen. Tills länken är klickad kommer inga meddelanden fram och formuläret visar felmeddelandet med e-postadressen.
+- **Byta adress:** ändra adressen i `action` på båda sidorna (och aktivera igen).
+- **Dölja adressen:** efter aktiveringen skickar FormSubmit en slumpad sträng som kan ersätta e-postadressen i `action`.
+- Med JavaScript skickas formuläret till `formsubmit.co/ajax/…` utan omladdning (`js/main.js`). Dolda fält: `_subject` (ämnesrad), `_template=table` (mejlets layout) och spamfällan `_honey`.
 
 ## Publicering
 
