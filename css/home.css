@@ -472,6 +472,17 @@ a.lang__option:focus-visible {
     height: calc(120 * var(--u));
   }
 
+  /* "probestunde buchen" är bredare än rutan (198): ikonen och etiketten centreras, så
+     att texten sticker ut lika mycket åt båda hållen i stället för bara åt höger.
+     Rutans bredd är densamma, så de andra menyknapparna står kvar. */
+  .menu__item--book:lang(de) {
+    align-items: center;
+  }
+
+  .menu__item--book:lang(de) .menu__label {
+    width: max-content;
+  }
+
   .menu__item--prices {
     width: calc(115 * var(--u));
     gap: calc(7 * var(--u));
